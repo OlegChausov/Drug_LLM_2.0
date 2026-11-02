@@ -1,0 +1,7219 @@
+{
+  "5-гидроксилметаболит": {
+    "type": "ActiveIngredient",
+    "english_name": "5-hydroxymetabolite",
+    "chunks": [
+      40
+    ]
+  },
+  "cyp1a2": {
+    "type": "Organ",
+    "english_name": "CYP1A2",
+    "chunks": [
+      38,
+      39
+    ]
+  },
+  "cyp2c19": {
+    "type": "Organ",
+    "english_name": "CYP2C19",
+    "chunks": [
+      106
+    ]
+  },
+  "cyp2d6": {
+    "type": "Organ",
+    "english_name": "CYP2D6",
+    "chunks": [
+      39,
+      40
+    ]
+  },
+  "cyp3a": {
+    "type": "ActiveIngredient",
+    "english_name": "CYP3A",
+    "chunks": [
+      40
+    ]
+  },
+  "h2-гистаминоблокатор": {
+    "type": "Drug",
+    "english_name": "H2 histamine blocker",
+    "chunks": [
+      41
+    ]
+  },
+  "jubilant generics limited": {
+    "type": "Organ",
+    "english_name": "Jubilant Generics Limited",
+    "chunks": [
+      116
+    ]
+  },
+  "автомобиль": {
+    "type": "Entity",
+    "english_name": "car",
+    "chunks": [
+      11
+    ]
+  },
+  "агорафобия": {
+    "type": "Disease",
+    "english_name": "agoraphobia",
+    "chunks": [
+      46,
+      68,
+      94
+    ]
+  },
+  "агрессивное поведение": {
+    "type": "SideEffect",
+    "english_name": "aggressive behavior",
+    "chunks": [
+      4
+    ]
+  },
+  "агрессивность": {
+    "type": "SideEffect",
+    "english_name": "aggressiveness",
+    "chunks": [
+      51
+    ]
+  },
+  "агрессия": {
+    "type": "SideEffect",
+    "english_name": "aggression",
+    "chunks": [
+      6,
+      15,
+      17,
+      29,
+      44,
+      50,
+      63,
+      74,
+      87,
+      97
+    ]
+  },
+  "ажитация": {
+    "type": "SideEffect",
+    "english_name": "agitation",
+    "chunks": [
+      87
+    ]
+  },
+  "акатезия": {
+    "type": "SideEffect",
+    "english_name": "akathisia",
+    "chunks": [
+      87,
+      111
+    ]
+  },
+  "акатизия": {
+    "type": "SideEffect",
+    "english_name": "akathisia",
+    "chunks": [
+      34,
+      44,
+      50,
+      62,
+      72,
+      111
+    ]
+  },
+  "активированный уголь": {
+    "type": "ActiveIngredient",
+    "english_name": "activated charcoal",
+    "chunks": [
+      37
+    ]
+  },
+  "акушер": {
+    "type": "Organ",
+    "english_name": "obstetrician",
+    "chunks": [
+      54
+    ]
+  },
+  "акушерка": {
+    "type": "Entity",
+    "english_name": "midwife",
+    "chunks": [
+      78,
+      103
+    ]
+  },
+  "аланинаминотрансфераза": {
+    "type": "ActiveIngredient",
+    "english_name": "alanine aminotransferase",
+    "chunks": [
+      44
+    ]
+  },
+  "алкоголь": {
+    "type": "Drug",
+    "english_name": "alcohol",
+    "chunks": [
+      5,
+      9,
+      13,
+      39,
+      53,
+      77,
+      101
+    ]
+  },
+  "аллергическая реакция": {
+    "type": "SideEffect",
+    "english_name": "allergic reaction",
+    "chunks": [
+      62,
+      86,
+      87
+    ]
+  },
+  "аллергия": {
+    "type": "Disease",
+    "english_name": "allergy",
+    "chunks": [
+      3,
+      8,
+      47,
+      69,
+      86,
+      95
+    ]
+  },
+  "алюминиевая фольга": {
+    "type": "Organ",
+    "english_name": "aluminum foil",
+    "chunks": [
+      20
+    ]
+  },
+  "алюминий": {
+    "type": "ActiveIngredient",
+    "english_name": "aluminum",
+    "chunks": [
+      41
+    ]
+  },
+  "аминокислота триптофан": {
+    "type": "ActiveIngredient",
+    "english_name": "tryptophan amino acid",
+    "chunks": [
+      76
+    ]
+  },
+  "амиодарон": {
+    "type": "ActiveIngredient",
+    "english_name": "amiodarone",
+    "chunks": [
+      8
+    ]
+  },
+  "амитриптилин": {
+    "type": "ActiveIngredient",
+    "english_name": "amitriptyline",
+    "chunks": [
+      39,
+      40
+    ]
+  },
+  "аммония гидроксид": {
+    "type": "ActiveIngredient",
+    "english_name": "ammonium hydroxide",
+    "chunks": [
+      22
+    ]
+  },
+  "амнезия": {
+    "type": "Symptom",
+    "english_name": "amnesia",
+    "chunks": [
+      87
+    ]
+  },
+  "амфетамин": {
+    "type": "ActiveIngredient",
+    "english_name": "amphetamine",
+    "chunks": [
+      7,
+      76
+    ]
+  },
+  "анализ крови": {
+    "type": "Organ",
+    "english_name": "blood test",
+    "chunks": [
+      17
+    ]
+  },
+  "анальгетик": {
+    "type": "Drug",
+    "english_name": "analgesic",
+    "chunks": [
+      76
+    ]
+  },
+  "анамнез": {
+    "type": "Symptom",
+    "english_name": "medical history",
+    "chunks": [
+      103
+    ]
+  },
+  "анафилактическая реакция": {
+    "type": "SideEffect",
+    "english_name": "anaphylactic reaction",
+    "chunks": [
+      44
+    ]
+  },
+  "анафилактоидная реакция": {
+    "type": "SideEffect",
+    "english_name": "anaphylactoid reaction",
+    "chunks": [
+      87
+    ]
+  },
+  "ангионевротический отек": {
+    "type": "SideEffect",
+    "english_name": "angioedema",
+    "chunks": [
+      44,
+      87
+    ]
+  },
+  "анестезия": {
+    "type": "Organ",
+    "english_name": "anesthesia",
+    "chunks": [
+      52
+    ]
+  },
+  "анизокория": {
+    "type": "SideEffect",
+    "english_name": "anisocoria",
+    "chunks": [
+      87
+    ]
+  },
+  "аномальные сновидения": {
+    "type": "SideEffect",
+    "english_name": "abnormal dreams",
+    "chunks": [
+      35,
+      44
+    ]
+  },
+  "аноргазмия": {
+    "type": "SideEffect",
+    "english_name": "anorgasmia",
+    "chunks": [
+      63
+    ]
+  },
+  "анорексия": {
+    "type": "Disease",
+    "english_name": "anorexia",
+    "chunks": [
+      111
+    ]
+  },
+  "антагонизм": {
+    "type": "SideEffect",
+    "english_name": "antagonism",
+    "chunks": [
+      50
+    ]
+  },
+  "антагонист допамина": {
+    "type": "Drug",
+    "english_name": "dopamine antagonist",
+    "chunks": [
+      26
+    ]
+  },
+  "антацид": {
+    "type": "Drug",
+    "english_name": "antacid",
+    "chunks": [
+      41
+    ]
+  },
+  "антиагрегант": {
+    "type": "Drug",
+    "english_name": "antiplatelet agent",
+    "chunks": [
+      40
+    ]
+  },
+  "антиаритмическое средство": {
+    "type": "Drug",
+    "english_name": "antiarrhythmic agent",
+    "chunks": [
+      8,
+      95
+    ]
+  },
+  "антиаритмическое средство класса i и iii": {
+    "type": "Drug",
+    "english_name": "class I and III antiarrhythmic agent",
+    "chunks": [
+      95
+    ]
+  },
+  "антибактериальное средство": {
+    "type": "Drug",
+    "english_name": "antibacterial agent",
+    "chunks": [
+      52
+    ]
+  },
+  "антибиотик": {
+    "type": "Drug",
+    "english_name": "antibiotic",
+    "chunks": [
+      7,
+      8,
+      38,
+      76,
+      95,
+      99
+    ]
+  },
+  "антигистаминное средство": {
+    "type": "Drug",
+    "english_name": "antihistamine",
+    "chunks": [
+      95
+    ]
+  },
+  "антигистаминный препарат": {
+    "type": "Drug",
+    "english_name": "antihistamine",
+    "chunks": [
+      8
+    ]
+  },
+  "антидепрессант": {
+    "type": "Drug",
+    "english_name": "antidepressant",
+    "chunks": [
+      1,
+      2,
+      5,
+      27,
+      28,
+      29,
+      49,
+      52,
+      60,
+      73,
+      74,
+      99,
+      100
+    ]
+  },
+  "антидиабетический препарат": {
+    "type": "Drug",
+    "english_name": "antidiabetic drug",
+    "chunks": [
+      49
+    ]
+  },
+  "антидот": {
+    "type": "Drug",
+    "english_name": "antidote",
+    "chunks": [
+      37
+    ]
+  },
+  "антикоагулянт": {
+    "type": "Drug",
+    "english_name": "anticoagulant",
+    "chunks": [
+      29,
+      40,
+      52,
+      72,
+      99
+    ]
+  },
+  "антипсихотический препарат": {
+    "type": "Drug",
+    "english_name": "antipsychotic drug",
+    "chunks": [
+      26,
+      47,
+      48,
+      52,
+      76,
+      95,
+      100
+    ]
+  },
+  "апатия": {
+    "type": "Symptom",
+    "english_name": "apathy",
+    "chunks": [
+      44,
+      87
+    ]
+  },
+  "апрепитант": {
+    "type": "Drug",
+    "english_name": "aprepitant",
+    "chunks": [
+      76
+    ]
+  },
+  "аритмия": {
+    "type": "SideEffect",
+    "english_name": "arrhythmia",
+    "chunks": [
+      8,
+      52,
+      72,
+      87,
+      95,
+      96,
+      100,
+      111
+    ]
+  },
+  "артериальная гипертензия": {
+    "type": "Disease",
+    "english_name": "arterial hypertension",
+    "chunks": [
+      31,
+      32,
+      52,
+      87
+    ]
+  },
+  "артериальная гипотензия": {
+    "type": "Symptom",
+    "english_name": "arterial hypotension",
+    "chunks": [
+      42,
+      63
+    ]
+  },
+  "артериальное давление": {
+    "type": "Symptom",
+    "english_name": "blood pressure",
+    "chunks": [
+      4,
+      8,
+      16,
+      17,
+      26,
+      32,
+      86,
+      107
+    ]
+  },
+  "артрит": {
+    "type": "Disease",
+    "english_name": "arthritis",
+    "chunks": [
+      76
+    ]
+  },
+  "аспартатаминотрансфераза": {
+    "type": "ActiveIngredient",
+    "english_name": "aspartate aminotransferase",
+    "chunks": [
+      44
+    ]
+  },
+  "астемизол": {
+    "type": "ActiveIngredient",
+    "english_name": "astemizole",
+    "chunks": [
+      95
+    ]
+  },
+  "атаксия": {
+    "type": "SideEffect",
+    "english_name": "ataxia",
+    "chunks": [
+      62
+    ]
+  },
+  "атомоксетин": {
+    "type": "ActiveIngredient",
+    "english_name": "atomoxetine",
+    "chunks": [
+      52
+    ]
+  },
+  "ацетилсалициловая кислота": {
+    "type": "ActiveIngredient",
+    "english_name": "acetylsalicylic acid",
+    "chunks": [
+      29,
+      48,
+      52,
+      72,
+      76,
+      99
+    ]
+  },
+  "бактериальная инфекция": {
+    "type": "Disease",
+    "english_name": "bacterial infection",
+    "chunks": [
+      8,
+      76
+    ]
+  },
+  "баланопостит": {
+    "type": "Disease",
+    "english_name": "balanoposthitis",
+    "chunks": [
+      87
+    ]
+  },
+  "безопасность": {
+    "type": "SideEffect",
+    "english_name": "safety",
+    "chunks": [
+      36
+    ]
+  },
+  "безопасность препарата": {
+    "type": "Organ",
+    "english_name": "drug safety",
+    "chunks": [
+      112
+    ]
+  },
+  "белмедпрепараты": {
+    "type": "Organ",
+    "english_name": "Belmedpreparaty",
+    "chunks": [
+      116
+    ]
+  },
+  "бензодиазепин": {
+    "type": "ActiveIngredient",
+    "english_name": "benzodiazepine",
+    "chunks": [
+      39
+    ]
+  },
+  "беременность": {
+    "type": "Disease",
+    "english_name": "pregnancy",
+    "chunks": [
+      4,
+      10,
+      17,
+      41,
+      42,
+      43,
+      49,
+      54,
+      55,
+      63,
+      72,
+      78,
+      88,
+      96,
+      102,
+      103,
+      111
+    ]
+  },
+  "бесплодие": {
+    "type": "Disease",
+    "english_name": "infertility",
+    "chunks": [
+      48
+    ]
+  },
+  "беспокойство": {
+    "type": "Symptom",
+    "english_name": "restlessness",
+    "chunks": [
+      5,
+      8,
+      46,
+      50,
+      62,
+      72,
+      74,
+      87,
+      97,
+      109
+    ]
+  },
+  "бессонница": {
+    "type": "Symptom",
+    "english_name": "insomnia",
+    "chunks": [
+      7,
+      15,
+      35,
+      44,
+      88
+    ]
+  },
+  "бета-блокатор": {
+    "type": "Drug",
+    "english_name": "beta-blocker",
+    "chunks": [
+      8,
+      52
+    ]
+  },
+  "биполярное аффективное расстройство": {
+    "type": "Disease",
+    "english_name": "bipolar affective disorder",
+    "chunks": [
+      4,
+      32,
+      71,
+      96,
+      99
+    ]
+  },
+  "блистер": {
+    "type": "Organ",
+    "english_name": "blister pack",
+    "chunks": [
+      20
+    ]
+  },
+  "болезнь паркинсона": {
+    "type": "Disease",
+    "english_name": "Parkinson's disease",
+    "chunks": [
+      3,
+      7,
+      52,
+      95,
+      99
+    ]
+  },
+  "боль": {
+    "type": "Symptom",
+    "english_name": "pain",
+    "chunks": [
+      7,
+      76,
+      99,
+      100
+    ]
+  },
+  "боль в глазах": {
+    "type": "Symptom",
+    "english_name": "eye pain",
+    "chunks": [
+      62
+    ]
+  },
+  "боль в груди": {
+    "type": "Symptom",
+    "english_name": "chest pain",
+    "chunks": [
+      16
+    ]
+  },
+  "боль в грудной клетке": {
+    "type": "Symptom",
+    "english_name": "chest pain",
+    "chunks": [
+      76
+    ]
+  },
+  "боль в животе": {
+    "type": "SideEffect",
+    "english_name": "abdominal pain",
+    "chunks": [
+      51
+    ]
+  },
+  "боль в ухе": {
+    "type": "Symptom",
+    "english_name": "ear pain",
+    "chunks": [
+      44
+    ]
+  },
+  "большое депрессивное расстройство": {
+    "type": "Disease",
+    "english_name": "major depressive disorder",
+    "chunks": [
+      24,
+      25,
+      27,
+      28,
+      33,
+      34,
+      68
+    ]
+  },
+  "брадикардия": {
+    "type": "SideEffect",
+    "english_name": "bradycardia",
+    "chunks": [
+      48,
+      87
+    ]
+  },
+  "бронхоспазм": {
+    "type": "SideEffect",
+    "english_name": "bronchospasm",
+    "chunks": [
+      87
+    ]
+  },
+  "бруксизм": {
+    "type": "Symptom",
+    "english_name": "bruxism",
+    "chunks": [
+      44,
+      64
+    ]
+  },
+  "буллезный дерматит": {
+    "type": "SideEffect",
+    "english_name": "bullous dermatitis",
+    "chunks": [
+      87
+    ]
+  },
+  "бупренорфин": {
+    "type": "ActiveIngredient",
+    "english_name": "buprenorphine",
+    "chunks": [
+      7,
+      52
+    ]
+  },
+  "бупропион": {
+    "type": "ActiveIngredient",
+    "english_name": "bupropion",
+    "chunks": [
+      100
+    ]
+  },
+  "быстрый сердечный ритм": {
+    "type": "Symptom",
+    "english_name": "rapid heart rate",
+    "chunks": [
+      16
+    ]
+  },
+  "вагинальное кровотечение": {
+    "type": "Symptom",
+    "english_name": "vaginal bleeding",
+    "chunks": [
+      10,
+      17,
+      54,
+      63
+    ]
+  },
+  "вазодилатация": {
+    "type": "SideEffect",
+    "english_name": "vasodilation",
+    "chunks": [
+      87
+    ]
+  },
+  "вальпроевая кислота": {
+    "type": "ActiveIngredient",
+    "english_name": "valproic acid",
+    "chunks": [
+      52
+    ]
+  },
+  "варфарин": {
+    "type": "ActiveIngredient",
+    "english_name": "warfarin",
+    "chunks": [
+      4,
+      40,
+      48,
+      52,
+      72,
+      76,
+      100
+    ]
+  },
+  "вегетативная нестабильность": {
+    "type": "Symptom",
+    "english_name": "autonomic instability",
+    "chunks": [
+      26
+    ]
+  },
+  "веко": {
+    "type": "Organ",
+    "english_name": "eyelid",
+    "chunks": [
+      62
+    ]
+  },
+  "венлафаксин": {
+    "type": "Drug",
+    "english_name": "venlafaxine",
+    "chunks": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      16,
+      17,
+      19
+    ]
+  },
+  "верапамил": {
+    "type": "Drug",
+    "english_name": "verapamil",
+    "chunks": [
+      76
+    ]
+  },
+  "вертиго": {
+    "type": "Symptom",
+    "english_name": "vertigo",
+    "chunks": [
+      17
+    ]
+  },
+  "вздутие живота": {
+    "type": "Symptom",
+    "english_name": "abdominal bloating",
+    "chunks": [
+      44
+    ]
+  },
+  "вич-инфекция": {
+    "type": "Disease",
+    "english_name": "HIV infection",
+    "chunks": [
+      52,
+      76
+    ]
+  },
+  "вич-инфекция / спид": {
+    "type": "Disease",
+    "english_name": "HIV infection / AIDS",
+    "chunks": [
+      76
+    ]
+  },
+  "влагалищное кровотечение": {
+    "type": "Symptom",
+    "english_name": "vaginal bleeding",
+    "chunks": [
+      78
+    ]
+  },
+  "внутриглазное давление": {
+    "type": "Symptom",
+    "english_name": "intraocular pressure",
+    "chunks": [
+      72,
+      96
+    ]
+  },
+  "вода": {
+    "type": "ActiveIngredient",
+    "english_name": "water",
+    "chunks": [
+      22
+    ]
+  },
+  "водно-электролитный баланс": {
+    "type": "Organ",
+    "english_name": "fluid and electrolyte balance",
+    "chunks": [
+      107
+    ]
+  },
+  "возбудимость": {
+    "type": "SideEffect",
+    "english_name": "excitability",
+    "chunks": [
+      102
+    ]
+  },
+  "возбуждение": {
+    "type": "Symptom",
+    "english_name": "agitation",
+    "chunks": [
+      4,
+      26,
+      35,
+      44,
+      50,
+      107,
+      109
+    ]
+  },
+  "волдыри": {
+    "type": "SideEffect",
+    "english_name": "blisters",
+    "chunks": [
+      62
+    ]
+  },
+  "волдырь": {
+    "type": "Symptom",
+    "english_name": "blister",
+    "chunks": [
+      86
+    ]
+  },
+  "вориконазол": {
+    "type": "Drug",
+    "english_name": "voriconazole",
+    "chunks": [
+      76
+    ]
+  },
+  "воспаление печени": {
+    "type": "Disease",
+    "english_name": "liver inflammation",
+    "chunks": [
+      16,
+      87
+    ]
+  },
+  "враждебность": {
+    "type": "SideEffect",
+    "english_name": "hostility",
+    "chunks": [
+      6,
+      29,
+      50,
+      51,
+      74
+    ]
+  },
+  "врач": {
+    "type": "Entity",
+    "english_name": "physician",
+    "chunks": [
+      11,
+      14,
+      36,
+      54,
+      58,
+      65,
+      75,
+      78,
+      89,
+      97,
+      103,
+      112
+    ]
+  },
+  "врожденный порок развития": {
+    "type": "Disease",
+    "english_name": "congenital malformation",
+    "chunks": [
+      54
+    ]
+  },
+  "вульвовагинит": {
+    "type": "Disease",
+    "english_name": "vulvovaginitis",
+    "chunks": [
+      87
+    ]
+  },
+  "выделения из половых органов": {
+    "type": "Symptom",
+    "english_name": "genital discharge",
+    "chunks": [
+      87
+    ]
+  },
+  "высокая температура": {
+    "type": "Symptom",
+    "english_name": "high temperature",
+    "chunks": [
+      16
+    ]
+  },
+  "галакторея": {
+    "type": "SideEffect",
+    "english_name": "galactorrhea",
+    "chunks": [
+      87
+    ]
+  },
+  "галлюцинации": {
+    "type": "SideEffect",
+    "english_name": "hallucinations",
+    "chunks": [
+      50,
+      62
+    ]
+  },
+  "галлюцинация": {
+    "type": "SideEffect",
+    "english_name": "hallucination",
+    "chunks": [
+      7,
+      8,
+      26,
+      44,
+      63,
+      87
+    ]
+  },
+  "галоперидол": {
+    "type": "ActiveIngredient",
+    "english_name": "haloperidol",
+    "chunks": [
+      8,
+      95,
+      100
+    ]
+  },
+  "галофантрин": {
+    "type": "ActiveIngredient",
+    "english_name": "halofantrine",
+    "chunks": [
+      95
+    ]
+  },
+  "гастрит": {
+    "type": "Disease",
+    "english_name": "gastritis",
+    "chunks": [
+      44
+    ]
+  },
+  "гастроэнтерит": {
+    "type": "Disease",
+    "english_name": "gastroenteritis",
+    "chunks": [
+      87
+    ]
+  },
+  "гематома": {
+    "type": "SideEffect",
+    "english_name": "hematoma",
+    "chunks": [
+      17,
+      48
+    ]
+  },
+  "гематохезия": {
+    "type": "Symptom",
+    "english_name": "hematochezia",
+    "chunks": [
+      16,
+      87
+    ]
+  },
+  "гематурия": {
+    "type": "SideEffect",
+    "english_name": "hematuria",
+    "chunks": [
+      87
+    ]
+  },
+  "гемодиализ": {
+    "type": "Organ",
+    "english_name": "hemodialysis",
+    "chunks": [
+      26
+    ]
+  },
+  "генерализованное тревожное расстройство": {
+    "type": "Disease",
+    "english_name": "generalized anxiety disorder",
+    "chunks": [
+      2,
+      12,
+      23,
+      25,
+      27,
+      33,
+      34,
+      46,
+      57,
+      105
+    ]
+  },
+  "гениталии": {
+    "type": "Organ",
+    "english_name": "genitals",
+    "chunks": [
+      62
+    ]
+  },
+  "гепатит": {
+    "type": "Disease",
+    "english_name": "hepatitis",
+    "chunks": [
+      16,
+      34,
+      44,
+      87
+    ]
+  },
+  "гепатит c": {
+    "type": "Disease",
+    "english_name": "hepatitis C",
+    "chunks": [
+      76
+    ]
+  },
+  "гидроксипропилцеллюлоза": {
+    "type": "ActiveIngredient",
+    "english_name": "hydroxypropyl cellulose",
+    "chunks": [
+      19,
+      70
+    ]
+  },
+  "гинекомастия": {
+    "type": "SideEffect",
+    "english_name": "gynecomastia",
+    "chunks": [
+      87
+    ]
+  },
+  "гиперактивность": {
+    "type": "Symptom",
+    "english_name": "hyperactivity",
+    "chunks": [
+      16,
+      48,
+      51
+    ]
+  },
+  "гипервентиляция": {
+    "type": "Symptom",
+    "english_name": "hyperventilation",
+    "chunks": [
+      87
+    ]
+  },
+  "гипергидроз": {
+    "type": "SideEffect",
+    "english_name": "hyperhidrosis",
+    "chunks": [
+      44
+    ]
+  },
+  "гипергликемия": {
+    "type": "Symptom",
+    "english_name": "hyperglycemia",
+    "chunks": [
+      44,
+      87
+    ]
+  },
+  "гиперемия": {
+    "type": "SideEffect",
+    "english_name": "hyperemia",
+    "chunks": [
+      87
+    ]
+  },
+  "гиперестезия": {
+    "type": "SideEffect",
+    "english_name": "hyperesthesia",
+    "chunks": [
+      87
+    ]
+  },
+  "гиперкинезия": {
+    "type": "Symptom",
+    "english_name": "hyperkinesia",
+    "chunks": [
+      87
+    ]
+  },
+  "гиперпролактинемия": {
+    "type": "SideEffect",
+    "english_name": "hyperprolactinemia",
+    "chunks": [
+      87,
+      111
+    ]
+  },
+  "гиперрефлексия": {
+    "type": "SideEffect",
+    "english_name": "hyperreflexia",
+    "chunks": [
+      26,
+      102
+    ]
+  },
+  "гипертермия": {
+    "type": "SideEffect",
+    "english_name": "hyperthermia",
+    "chunks": [
+      26,
+      87
+    ]
+  },
+  "гипертонический криз": {
+    "type": "Disease",
+    "english_name": "hypertensive crisis",
+    "chunks": [
+      31,
+      32
+    ]
+  },
+  "гиперхолестеринемия": {
+    "type": "SideEffect",
+    "english_name": "hypercholesterolemia",
+    "chunks": [
+      87
+    ]
+  },
+  "гиперчувствительность": {
+    "type": "SideEffect",
+    "english_name": "hypersensitivity",
+    "chunks": [
+      31,
+      44,
+      87
+    ]
+  },
+  "гипестезия": {
+    "type": "Symptom",
+    "english_name": "hypoesthesia",
+    "chunks": [
+      87
+    ]
+  },
+  "гиповентиляция": {
+    "type": "SideEffect",
+    "english_name": "hypoventilation",
+    "chunks": [
+      87
+    ]
+  },
+  "гипогликемия": {
+    "type": "SideEffect",
+    "english_name": "hypoglycemia",
+    "chunks": [
+      87,
+      102
+    ]
+  },
+  "гипокалиемия": {
+    "type": "SideEffect",
+    "english_name": "hypokalemia",
+    "chunks": [
+      48
+    ]
+  },
+  "гипомагниемия": {
+    "type": "SideEffect",
+    "english_name": "hypomagnesemia",
+    "chunks": [
+      48
+    ]
+  },
+  "гипонатремия": {
+    "type": "SideEffect",
+    "english_name": "hyponatremia",
+    "chunks": [
+      4
+    ]
+  },
+  "гипонатриемия": {
+    "type": "SideEffect",
+    "english_name": "hyponatremia",
+    "chunks": [
+      30,
+      44,
+      62,
+      71,
+      87,
+      96,
+      111
+    ]
+  },
+  "гипотиреоз": {
+    "type": "Disease",
+    "english_name": "hypothyroidism",
+    "chunks": [
+      44,
+      87
+    ]
+  },
+  "гипромеллоза": {
+    "type": "ActiveIngredient",
+    "english_name": "hypromellose",
+    "chunks": [
+      22,
+      114
+    ]
+  },
+  "гипромеллозы ацетат сукцинат": {
+    "type": "ActiveIngredient",
+    "english_name": "hypromellose acetate succinate",
+    "chunks": [
+      22
+    ]
+  },
+  "глаз": {
+    "type": "Organ",
+    "english_name": "eye",
+    "chunks": [
+      62,
+      72
+    ]
+  },
+  "глаза": {
+    "type": "Organ",
+    "english_name": "eyes",
+    "chunks": [
+      16
+    ]
+  },
+  "глазное давление": {
+    "type": "Symptom",
+    "english_name": "intraocular pressure",
+    "chunks": [
+      4
+    ]
+  },
+  "глаукома": {
+    "type": "Disease",
+    "english_name": "glaucoma",
+    "chunks": [
+      4,
+      44,
+      49,
+      62,
+      72,
+      87,
+      96
+    ]
+  },
+  "гликированный гемоглобин": {
+    "type": "ActiveIngredient",
+    "english_name": "glycated hemoglobin",
+    "chunks": [
+      35
+    ]
+  },
+  "глюкоза": {
+    "type": "ActiveIngredient",
+    "english_name": "glucose",
+    "chunks": [
+      6,
+      36,
+      63,
+      72
+    ]
+  },
+  "глюкоза крови": {
+    "type": "Organ",
+    "english_name": "blood glucose",
+    "chunks": [
+      49
+    ]
+  },
+  "глюкоза крови натощак": {
+    "type": "Organ",
+    "english_name": "fasting blood glucose",
+    "chunks": [
+      35
+    ]
+  },
+  "глюкозо-галактозная мальабсорбция": {
+    "type": "Disease",
+    "english_name": "glucose-galactose malabsorption",
+    "chunks": [
+      38
+    ]
+  },
+  "гнев": {
+    "type": "SideEffect",
+    "english_name": "anger",
+    "chunks": [
+      6,
+      29,
+      50,
+      74
+    ]
+  },
+  "головная боль": {
+    "type": "SideEffect",
+    "english_name": "headache",
+    "chunks": [
+      15,
+      35,
+      43,
+      44,
+      85,
+      88,
+      109
+    ]
+  },
+  "головной мозг": {
+    "type": "Organ",
+    "english_name": "brain",
+    "chunks": [
+      2,
+      46,
+      94
+    ]
+  },
+  "головокружение": {
+    "type": "SideEffect",
+    "english_name": "dizziness",
+    "chunks": [
+      15,
+      16,
+      35,
+      43,
+      44,
+      56,
+      62,
+      63,
+      83,
+      85,
+      88,
+      96,
+      107,
+      109
+    ]
+  },
+  "горячая кожа": {
+    "type": "Symptom",
+    "english_name": "hot skin",
+    "chunks": [
+      79
+    ]
+  },
+  "грибковая инфекция": {
+    "type": "Disease",
+    "english_name": "fungal infection",
+    "chunks": [
+      76,
+      99
+    ]
+  },
+  "грудное вскармливание": {
+    "type": "Organ",
+    "english_name": "breastfeeding",
+    "chunks": [
+      4,
+      10,
+      17,
+      43,
+      55,
+      56,
+      72,
+      88,
+      103,
+      111
+    ]
+  },
+  "грудное молоко": {
+    "type": "Entity",
+    "english_name": "breast milk",
+    "chunks": [
+      10,
+      43,
+      55,
+      79
+    ]
+  },
+  "грыжа": {
+    "type": "Disease",
+    "english_name": "hernia",
+    "chunks": [
+      87
+    ]
+  },
+  "губа": {
+    "type": "Organ",
+    "english_name": "lip",
+    "chunks": [
+      62
+    ]
+  },
+  "гусиная кожа": {
+    "type": "Symptom",
+    "english_name": "goosebumps",
+    "chunks": [
+      87
+    ]
+  },
+  "двигательные расстройства": {
+    "type": "Disease",
+    "english_name": "movement disorders",
+    "chunks": [
+      16
+    ]
+  },
+  "дегидратация": {
+    "type": "Symptom",
+    "english_name": "dehydration",
+    "chunks": [
+      44
+    ]
+  },
+  "дезипрамин": {
+    "type": "ActiveIngredient",
+    "english_name": "desipramine",
+    "chunks": [
+      40,
+      52,
+      99
+    ]
+  },
+  "дезориентация": {
+    "type": "Symptom",
+    "english_name": "disorientation",
+    "chunks": [
+      44,
+      109
+    ]
+  },
+  "действие": {
+    "type": "Organ",
+    "english_name": "action",
+    "chunks": [
+      69
+    ]
+  },
+  "декстрометорфан": {
+    "type": "ActiveIngredient",
+    "english_name": "dextromethorphan",
+    "chunks": [
+      7
+    ]
+  },
+  "депрессивный симптом": {
+    "type": "Symptom",
+    "english_name": "depressive symptom",
+    "chunks": [
+      29,
+      87
+    ]
+  },
+  "депрессивный эпизод": {
+    "type": "Disease",
+    "english_name": "depressive episode",
+    "chunks": [
+      23,
+      94
+    ]
+  },
+  "депрессия": {
+    "type": "Disease",
+    "english_name": "depression",
+    "chunks": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      12,
+      27,
+      29,
+      46,
+      49,
+      52,
+      57,
+      68,
+      69,
+      70,
+      71,
+      73,
+      74,
+      76,
+      81,
+      94,
+      95,
+      99,
+      100
+    ]
+  },
+  "дефицит сахаразы-изомальтазы": {
+    "type": "Disease",
+    "english_name": "sucrase-isomaltase deficiency",
+    "chunks": [
+      38
+    ]
+  },
+  "диабетическая невропатическая боль": {
+    "type": "Disease",
+    "english_name": "diabetic neuropathic pain",
+    "chunks": [
+      34,
+      35
+    ]
+  },
+  "диабетическая периферическая нейропатическая боль": {
+    "type": "Disease",
+    "english_name": "diabetic peripheral neuropathic pain",
+    "chunks": [
+      23,
+      24,
+      28
+    ]
+  },
+  "диазепам": {
+    "type": "ActiveIngredient",
+    "english_name": "diazepam",
+    "chunks": [
+      76
+    ]
+  },
+  "диарея": {
+    "type": "SideEffect",
+    "english_name": "diarrhea",
+    "chunks": [
+      8,
+      15,
+      26,
+      35,
+      64,
+      86,
+      87,
+      88,
+      96,
+      109
+    ]
+  },
+  "диафорез": {
+    "type": "SideEffect",
+    "english_name": "diaphoresis",
+    "chunks": [
+      87
+    ]
+  },
+  "дибутилсебацинат": {
+    "type": "ActiveIngredient",
+    "english_name": "dibutyl sebacate",
+    "chunks": [
+      19
+    ]
+  },
+  "дивертикулит": {
+    "type": "Disease",
+    "english_name": "diverticulitis",
+    "chunks": [
+      87
+    ]
+  },
+  "диклофенак": {
+    "type": "ActiveIngredient",
+    "english_name": "diclofenac",
+    "chunks": [
+      48,
+      52
+    ]
+  },
+  "дилтиазем": {
+    "type": "Drug",
+    "english_name": "diltiazem",
+    "chunks": [
+      76
+    ]
+  },
+  "дипиридамол": {
+    "type": "ActiveIngredient",
+    "english_name": "dipyridamole",
+    "chunks": [
+      100
+    ]
+  },
+  "диплопия": {
+    "type": "SideEffect",
+    "english_name": "diplopia",
+    "chunks": [
+      87
+    ]
+  },
+  "дисгевзия": {
+    "type": "Symptom",
+    "english_name": "dysgeusia",
+    "chunks": [
+      44
+    ]
+  },
+  "дискинезия": {
+    "type": "Symptom",
+    "english_name": "dyskinesia",
+    "chunks": [
+      44,
+      63,
+      87
+    ]
+  },
+  "дискомфорт": {
+    "type": "Symptom",
+    "english_name": "discomfort",
+    "chunks": [
+      107
+    ]
+  },
+  "дискомфорт в грудной клетке": {
+    "type": "Symptom",
+    "english_name": "chest discomfort",
+    "chunks": [
+      87
+    ]
+  },
+  "дистресс": {
+    "type": "Symptom",
+    "english_name": "distress",
+    "chunks": [
+      69
+    ]
+  },
+  "дисфагия": {
+    "type": "Symptom",
+    "english_name": "dysphagia",
+    "chunks": [
+      44,
+      62
+    ]
+  },
+  "дисфония": {
+    "type": "SideEffect",
+    "english_name": "dysphonia",
+    "chunks": [
+      87
+    ]
+  },
+  "диуретик": {
+    "type": "Drug",
+    "english_name": "diuretic",
+    "chunks": [
+      30,
+      76,
+      96
+    ]
+  },
+  "доза": {
+    "type": "Entity",
+    "english_name": "dose",
+    "chunks": [
+      14,
+      58,
+      106,
+      108
+    ]
+  },
+  "дофаминергическая система": {
+    "type": "Organ",
+    "english_name": "dopaminergic system",
+    "chunks": [
+      27
+    ]
+  },
+  "дофетилид": {
+    "type": "ActiveIngredient",
+    "english_name": "dofetilide",
+    "chunks": [
+      8
+    ]
+  },
+  "дуксет": {
+    "type": "Drug",
+    "english_name": "Duxet",
+    "chunks": [
+      21
+    ]
+  },
+  "дулоксетин": {
+    "type": "ActiveIngredient",
+    "english_name": "duloxetine",
+    "chunks": [
+      21,
+      22,
+      23,
+      24,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "желатин": {
+    "type": "ActiveIngredient",
+    "english_name": "gelatin",
+    "chunks": [
+      19,
+      22
+    ]
+  },
+  "желатиновая капсула": {
+    "type": "Organ",
+    "english_name": "gelatin capsule",
+    "chunks": [
+      19,
+      21
+    ]
+  },
+  "желтуха": {
+    "type": "SideEffect",
+    "english_name": "jaundice",
+    "chunks": [
+      34,
+      44,
+      87
+    ]
+  },
+  "желтый цвет белков глаз": {
+    "type": "Symptom",
+    "english_name": "yellowing of the whites of the eyes",
+    "chunks": [
+      16
+    ]
+  },
+  "желтый цвет кожи": {
+    "type": "Symptom",
+    "english_name": "yellow discoloration of the skin",
+    "chunks": [
+      16
+    ]
+  },
+  "желудок": {
+    "type": "Organ",
+    "english_name": "stomach",
+    "chunks": [
+      99
+    ]
+  },
+  "желудочно-кишечное кровотечение": {
+    "type": "SideEffect",
+    "english_name": "gastrointestinal bleeding",
+    "chunks": [
+      29
+    ]
+  },
+  "желудочно-кишечный симптом": {
+    "type": "Symptom",
+    "english_name": "gastrointestinal symptom",
+    "chunks": [
+      26
+    ]
+  },
+  "желудочно-кишечный тракт": {
+    "type": "Organ",
+    "english_name": "gastrointestinal tract",
+    "chunks": [
+      17
+    ]
+  },
+  "желудочное кровотечение": {
+    "type": "SideEffect",
+    "english_name": "gastric bleeding",
+    "chunks": [
+      87
+    ]
+  },
+  "желчевыводящие пути": {
+    "type": "Organ",
+    "english_name": "biliary tract",
+    "chunks": [
+      44
+    ]
+  },
+  "жжение": {
+    "type": "SideEffect",
+    "english_name": "burning sensation",
+    "chunks": [
+      109
+    ]
+  },
+  "жидкость": {
+    "type": "Organ",
+    "english_name": "fluid",
+    "chunks": [
+      63
+    ]
+  },
+  "заболевание": {
+    "type": "Disease",
+    "english_name": "disease",
+    "chunks": [
+      1,
+      10,
+      45,
+      53,
+      69,
+      70,
+      93
+    ]
+  },
+  "заболевание глаз": {
+    "type": "Disease",
+    "english_name": "eye disease",
+    "chunks": [
+      72
+    ]
+  },
+  "заболевание печени": {
+    "type": "Disease",
+    "english_name": "liver disease",
+    "chunks": [
+      26,
+      31,
+      58,
+      72,
+      82
+    ]
+  },
+  "заболевание почки": {
+    "type": "Disease",
+    "english_name": "kidney disease",
+    "chunks": [
+      82
+    ]
+  },
+  "заболевание сердца": {
+    "type": "Disease",
+    "english_name": "heart disease",
+    "chunks": [
+      32,
+      48,
+      87
+    ]
+  },
+  "задержка жидкости": {
+    "type": "SideEffect",
+    "english_name": "fluid retention",
+    "chunks": [
+      64,
+      111
+    ]
+  },
+  "закрытоугольная глаукома": {
+    "type": "Disease",
+    "english_name": "angle-closure glaucoma",
+    "chunks": [
+      32
+    ]
+  },
+  "затруднение мочеиспускания": {
+    "type": "Symptom",
+    "english_name": "difficulty urinating",
+    "chunks": [
+      87
+    ]
+  },
+  "затрудненное дыхание": {
+    "type": "Symptom",
+    "english_name": "difficulty breathing",
+    "chunks": [
+      10,
+      55
+    ]
+  },
+  "зверобой": {
+    "type": "ActiveIngredient",
+    "english_name": "St. John's wort",
+    "chunks": [
+      7,
+      27,
+      39,
+      52,
+      76,
+      99
+    ]
+  },
+  "зверобой продырявленный": {
+    "type": "ActiveIngredient",
+    "english_name": "St. John's wort",
+    "chunks": [
+      99
+    ]
+  },
+  "звон в ушах": {
+    "type": "SideEffect",
+    "english_name": "tinnitus",
+    "chunks": [
+      15,
+      44
+    ]
+  },
+  "злокачественный нейролептический синдром": {
+    "type": "Disease",
+    "english_name": "neuroleptic malignant syndrome",
+    "chunks": [
+      87
+    ]
+  },
+  "зрачок": {
+    "type": "Organ",
+    "english_name": "pupil",
+    "chunks": [
+      63
+    ]
+  },
+  "зрение": {
+    "type": "Organ",
+    "english_name": "vision",
+    "chunks": [
+      4,
+      96
+    ]
+  },
+  "зуд": {
+    "type": "Symptom",
+    "english_name": "itching",
+    "chunks": [
+      16,
+      62,
+      63
+    ]
+  },
+  "зудящие высыпания": {
+    "type": "Symptom",
+    "english_name": "itchy rash",
+    "chunks": [
+      86
+    ]
+  },
+  "ибупрофен": {
+    "type": "ActiveIngredient",
+    "english_name": "ibuprofen",
+    "chunks": [
+      48,
+      52,
+      76
+    ]
+  },
+  "избежание социальных ситуаций": {
+    "type": "Symptom",
+    "english_name": "avoidance of social situations",
+    "chunks": [
+      2
+    ]
+  },
+  "изжога": {
+    "type": "Symptom",
+    "english_name": "heartburn",
+    "chunks": [
+      76
+    ]
+  },
+  "изменение запаха кожи": {
+    "type": "SideEffect",
+    "english_name": "change in skin odor",
+    "chunks": [
+      87
+    ]
+  },
+  "изменение психического состояния": {
+    "type": "Symptom",
+    "english_name": "change in mental state",
+    "chunks": [
+      26
+    ]
+  },
+  "изменение сердечного ритма": {
+    "type": "SideEffect",
+    "english_name": "change in heart rhythm",
+    "chunks": [
+      107
+    ]
+  },
+  "изменение электрокардиограммы": {
+    "type": "SideEffect",
+    "english_name": "electrocardiogram change",
+    "chunks": [
+      87
+    ]
+  },
+  "изокарбоксазид": {
+    "type": "ActiveIngredient",
+    "english_name": "isocarboxazid",
+    "chunks": [
+      99
+    ]
+  },
+  "изофермент": {
+    "type": "Organ",
+    "english_name": "isoenzyme",
+    "chunks": [
+      106
+    ]
+  },
+  "икота": {
+    "type": "Symptom",
+    "english_name": "hiccups",
+    "chunks": [
+      87
+    ]
+  },
+  "имипрамин": {
+    "type": "ActiveIngredient",
+    "english_name": "imipramine",
+    "chunks": [
+      40,
+      99
+    ]
+  },
+  "иммунная система": {
+    "type": "Organ",
+    "english_name": "immune system",
+    "chunks": [
+      44
+    ]
+  },
+  "ингибитор cyp1a2": {
+    "type": "Drug",
+    "english_name": "CYP1A2 inhibitor",
+    "chunks": [
+      31,
+      38
+    ]
+  },
+  "ингибитор моноаминоксидазы": {
+    "type": "Drug",
+    "english_name": "monoamine oxidase inhibitor",
+    "chunks": [
+      3,
+      7,
+      26,
+      27,
+      31,
+      38,
+      39,
+      47,
+      52,
+      69,
+      70,
+      76,
+      95,
+      99
+    ]
+  },
+  "ингибитор обратного захвата серотонина и норадреналина": {
+    "type": "ActiveIngredient",
+    "english_name": "serotonin and norepinephrine reuptake inhibitor",
+    "chunks": [
+      97
+    ]
+  },
+  "ингибитор обратного захвата серотонина и норэпинефрина": {
+    "type": "ActiveIngredient",
+    "english_name": "serotonin and norepinephrine reuptake inhibitor",
+    "chunks": [
+      38
+    ]
+  },
+  "ингибитор протеазы": {
+    "type": "ActiveIngredient",
+    "english_name": "protease inhibitor",
+    "chunks": [
+      76
+    ]
+  },
+  "ингибиторы обратного захвата серотонина и норадреналина": {
+    "type": "Drug",
+    "english_name": "serotonin and norepinephrine reuptake inhibitors",
+    "chunks": [
+      1,
+      26,
+      27,
+      29,
+      33,
+      35,
+      38,
+      97
+    ]
+  },
+  "индигокармин": {
+    "type": "ActiveIngredient",
+    "english_name": "indigocarmine",
+    "chunks": [
+      22
+    ]
+  },
+  "индия": {
+    "type": "Organ",
+    "english_name": "India",
+    "chunks": [
+      116
+    ]
+  },
+  "индуктор cyp1a2": {
+    "type": "ActiveIngredient",
+    "english_name": "CYP1A2 inducer",
+    "chunks": [
+      41
+    ]
+  },
+  "инсулин": {
+    "type": "ActiveIngredient",
+    "english_name": "insulin",
+    "chunks": [
+      49,
+      96
+    ]
+  },
+  "инсульт": {
+    "type": "Disease",
+    "english_name": "stroke",
+    "chunks": [
+      99
+    ]
+  },
+  "интервал pr": {
+    "type": "Organ",
+    "english_name": "PR interval",
+    "chunks": [
+      36
+    ]
+  },
+  "интервал qt": {
+    "type": "Organ",
+    "english_name": "QT interval",
+    "chunks": [
+      36,
+      72
+    ]
+  },
+  "интерстициальное заболевание легких": {
+    "type": "Disease",
+    "english_name": "interstitial lung disease",
+    "chunks": [
+      87
+    ]
+  },
+  "инфаркт миокарда": {
+    "type": "Disease",
+    "english_name": "myocardial infarction",
+    "chunks": [
+      87,
+      96
+    ]
+  },
+  "инфекция": {
+    "type": "Disease",
+    "english_name": "infection",
+    "chunks": [
+      7
+    ]
+  },
+  "ипрониазид": {
+    "type": "ActiveIngredient",
+    "english_name": "iproniazid",
+    "chunks": [
+      99
+    ]
+  },
+  "итраконазол": {
+    "type": "Drug",
+    "english_name": "itraconazole",
+    "chunks": [
+      76
+    ]
+  },
+  "ишемическая болезнь сердца": {
+    "type": "Disease",
+    "english_name": "coronary artery disease",
+    "chunks": [
+      96
+    ]
+  },
+  "калий": {
+    "type": "ActiveIngredient",
+    "english_name": "potassium",
+    "chunks": [
+      72,
+      100
+    ]
+  },
+  "кальция гидрофосфат дигидрат": {
+    "type": "ActiveIngredient",
+    "english_name": "calcium hydrogen phosphate dihydrate",
+    "chunks": [
+      66,
+      70
+    ]
+  },
+  "капсула": {
+    "type": "Organ",
+    "english_name": "capsule",
+    "chunks": [
+      20
+    ]
+  },
+  "капсула кишечнорастворимая": {
+    "type": "Organ",
+    "english_name": "enteric-coated capsule",
+    "chunks": [
+      21
+    ]
+  },
+  "капсула с модифицированным высвобождением": {
+    "type": "Organ",
+    "english_name": "modified-release capsule",
+    "chunks": [
+      19
+    ]
+  },
+  "капсулы": {
+    "type": "Drug",
+    "english_name": "capsules",
+    "chunks": [
+      38
+    ]
+  },
+  "карбамазепин": {
+    "type": "ActiveIngredient",
+    "english_name": "carbamazepine",
+    "chunks": [
+      52,
+      76
+    ]
+  },
+  "кариес зубов": {
+    "type": "Disease",
+    "english_name": "dental caries",
+    "chunks": [
+      6
+    ]
+  },
+  "картонная пачка": {
+    "type": "Organ",
+    "english_name": "cardboard box",
+    "chunks": [
+      20,
+      113
+    ]
+  },
+  "качество спермы": {
+    "type": "Organ",
+    "english_name": "semen quality",
+    "chunks": [
+      103
+    ]
+  },
+  "кашель": {
+    "type": "Symptom",
+    "english_name": "cough",
+    "chunks": [
+      7,
+      16
+    ]
+  },
+  "кетоконазол": {
+    "type": "ActiveIngredient",
+    "english_name": "ketoconazole",
+    "chunks": [
+      8,
+      76
+    ]
+  },
+  "кишечное кровотечение": {
+    "type": "SideEffect",
+    "english_name": "intestinal bleeding",
+    "chunks": [
+      87
+    ]
+  },
+  "кларитромицин": {
+    "type": "Drug",
+    "english_name": "clarithromycin",
+    "chunks": [
+      76
+    ]
+  },
+  "клиренс креатинина": {
+    "type": "Organ",
+    "english_name": "creatinine clearance",
+    "chunks": [
+      26,
+      31,
+      98
+    ]
+  },
+  "клозапин": {
+    "type": "ActiveIngredient",
+    "english_name": "clozapine",
+    "chunks": [
+      48,
+      52
+    ]
+  },
+  "кломипрамин": {
+    "type": "ActiveIngredient",
+    "english_name": "clomipramine",
+    "chunks": [
+      39,
+      52,
+      100
+    ]
+  },
+  "когнитивное развитие": {
+    "type": "Organ",
+    "english_name": "cognitive development",
+    "chunks": [
+      6,
+      97
+    ]
+  },
+  "когнитивное созревание": {
+    "type": "Entity",
+    "english_name": "cognitive maturation",
+    "chunks": [
+      75
+    ]
+  },
+  "когнитивные функции": {
+    "type": "Organ",
+    "english_name": "cognitive functions",
+    "chunks": [
+      51
+    ]
+  },
+  "кожа": {
+    "type": "Organ",
+    "english_name": "skin",
+    "chunks": [
+      44,
+      62,
+      63,
+      86
+    ]
+  },
+  "кожная реакция": {
+    "type": "SideEffect",
+    "english_name": "skin reaction",
+    "chunks": [
+      87
+    ]
+  },
+  "кожная сыпь": {
+    "type": "SideEffect",
+    "english_name": "skin rash",
+    "chunks": [
+      62,
+      63,
+      86
+    ]
+  },
+  "кожный васкулит": {
+    "type": "Disease",
+    "english_name": "cutaneous vasculitis",
+    "chunks": [
+      44
+    ]
+  },
+  "колебание температуры тела": {
+    "type": "SideEffect",
+    "english_name": "body temperature fluctuation",
+    "chunks": [
+      102
+    ]
+  },
+  "колит": {
+    "type": "Disease",
+    "english_name": "colitis",
+    "chunks": [
+      64,
+      87
+    ]
+  },
+  "кома": {
+    "type": "Disease",
+    "english_name": "coma",
+    "chunks": [
+      8,
+      13,
+      26,
+      37,
+      87,
+      107
+    ]
+  },
+  "комбинация лекарственных средств": {
+    "type": "Drug",
+    "english_name": "drug combination",
+    "chunks": [
+      36
+    ]
+  },
+  "комплекс qrs": {
+    "type": "Organ",
+    "english_name": "QRS complex",
+    "chunks": [
+      36
+    ]
+  },
+  "компульсивное побуждение": {
+    "type": "Symptom",
+    "english_name": "compulsive urge",
+    "chunks": [
+      69
+    ]
+  },
+  "компульсивное поведение": {
+    "type": "Symptom",
+    "english_name": "compulsive behavior",
+    "chunks": [
+      57
+    ]
+  },
+  "конверсионное расстройство": {
+    "type": "Disease",
+    "english_name": "conversion disorder",
+    "chunks": [
+      87
+    ]
+  },
+  "контактный дерматит": {
+    "type": "Disease",
+    "english_name": "contact dermatitis",
+    "chunks": [
+      44
+    ]
+  },
+  "контурная ячейковая упаковка": {
+    "type": "Organ",
+    "english_name": "contour-cell packaging",
+    "chunks": [
+      113
+    ]
+  },
+  "кормление грудью": {
+    "type": "Entity",
+    "english_name": "breastfeeding",
+    "chunks": [
+      10,
+      54,
+      63,
+      78,
+      102
+    ]
+  },
+  "корригированный интервал qt": {
+    "type": "Organ",
+    "english_name": "corrected QT interval",
+    "chunks": [
+      36
+    ]
+  },
+  "крапивница": {
+    "type": "SideEffect",
+    "english_name": "urticaria",
+    "chunks": [
+      44
+    ]
+  },
+  "кремния диоксид коллоидный безводный": {
+    "type": "ActiveIngredient",
+    "english_name": "colloidal anhydrous silicon dioxide",
+    "chunks": [
+      114
+    ]
+  },
+  "кровоизлияние": {
+    "type": "SideEffect",
+    "english_name": "hemorrhage",
+    "chunks": [
+      29
+    ]
+  },
+  "кровоизлияние в глаз": {
+    "type": "SideEffect",
+    "english_name": "eye hemorrhage",
+    "chunks": [
+      87
+    ]
+  },
+  "кровоподтек": {
+    "type": "SideEffect",
+    "english_name": "bruise",
+    "chunks": [
+      72,
+      96
+    ]
+  },
+  "кровотечение": {
+    "type": "SideEffect",
+    "english_name": "bleeding",
+    "chunks": [
+      4,
+      16,
+      17,
+      40,
+      51,
+      72,
+      78,
+      87,
+      96,
+      100
+    ]
+  },
+  "кровоточивость": {
+    "type": "SideEffect",
+    "english_name": "bleeding tendency",
+    "chunks": [
+      4,
+      48
+    ]
+  },
+  "кровь": {
+    "type": "Organ",
+    "english_name": "blood",
+    "chunks": [
+      17,
+      36,
+      62,
+      63,
+      72,
+      87,
+      96,
+      100
+    ]
+  },
+  "кроскармеллоза натрия": {
+    "type": "ActiveIngredient",
+    "english_name": "croscarmellose sodium",
+    "chunks": [
+      114
+    ]
+  },
+  "кукурузный крахмал": {
+    "type": "ActiveIngredient",
+    "english_name": "corn starch",
+    "chunks": [
+      19
+    ]
+  },
+  "лабильность настроения": {
+    "type": "SideEffect",
+    "english_name": "mood lability",
+    "chunks": [
+      51
+    ]
+  },
+  "лактация": {
+    "type": "Organ",
+    "english_name": "lactation",
+    "chunks": [
+      41
+    ]
+  },
+  "лансопразол": {
+    "type": "ActiveIngredient",
+    "english_name": "lansoprazole",
+    "chunks": [
+      76
+    ]
+  },
+  "ларингит": {
+    "type": "Disease",
+    "english_name": "laryngitis",
+    "chunks": [
+      44
+    ]
+  },
+  "ларингоспазм": {
+    "type": "SideEffect",
+    "english_name": "laryngospasm",
+    "chunks": [
+      87
+    ]
+  },
+  "левомепромазин": {
+    "type": "ActiveIngredient",
+    "english_name": "levomepromazine",
+    "chunks": [
+      76
+    ]
+  },
+  "легкое": {
+    "type": "Organ",
+    "english_name": "lung",
+    "chunks": [
+      55
+    ]
+  },
+  "лейкопения": {
+    "type": "SideEffect",
+    "english_name": "leukopenia",
+    "chunks": [
+      87
+    ]
+  },
+  "лейкоциты": {
+    "type": "Organ",
+    "english_name": "white blood cells",
+    "chunks": [
+      63
+    ]
+  },
+  "лекарственная зависимость": {
+    "type": "Disease",
+    "english_name": "drug dependence",
+    "chunks": [
+      87
+    ]
+  },
+  "лекарственное средство": {
+    "type": "Drug",
+    "english_name": "medicinal product",
+    "chunks": [
+      29
+    ]
+  },
+  "лекарственный препарат": {
+    "type": "Drug",
+    "english_name": "medicinal product",
+    "chunks": [
+      3,
+      18,
+      36,
+      69,
+      77,
+      78,
+      90,
+      92,
+      112
+    ]
+  },
+  "лепра": {
+    "type": "Disease",
+    "english_name": "leprosy",
+    "chunks": [
+      52
+    ]
+  },
+  "летаргия": {
+    "type": "Symptom",
+    "english_name": "lethargy",
+    "chunks": [
+      44,
+      102
+    ]
+  },
+  "лечащий врач": {
+    "type": "Entity",
+    "english_name": "attending physician",
+    "chunks": [
+      13,
+      87
+    ]
+  },
+  "лечение": {
+    "type": "Symptom",
+    "english_name": "treatment",
+    "chunks": [
+      97
+    ]
+  },
+  "лимфаденопатия": {
+    "type": "SideEffect",
+    "english_name": "lymphadenopathy",
+    "chunks": [
+      87
+    ]
+  },
+  "линезолид": {
+    "type": "ActiveIngredient",
+    "english_name": "linezolid",
+    "chunks": [
+      7,
+      38,
+      39,
+      52,
+      69,
+      95,
+      99
+    ]
+  },
+  "листок-вкладыш": {
+    "type": "Organ",
+    "english_name": "package leaflet",
+    "chunks": [
+      20,
+      36,
+      65,
+      83,
+      89,
+      112,
+      116
+    ]
+  },
+  "лития карбонат": {
+    "type": "ActiveIngredient",
+    "english_name": "lithium carbonate",
+    "chunks": [
+      7,
+      52,
+      76,
+      99
+    ]
+  },
+  "лихорадка": {
+    "type": "Symptom",
+    "english_name": "fever",
+    "chunks": [
+      8,
+      59,
+      87
+    ]
+  },
+  "лицо": {
+    "type": "Organ",
+    "english_name": "face",
+    "chunks": [
+      62
+    ]
+  },
+  "магний": {
+    "type": "ActiveIngredient",
+    "english_name": "magnesium",
+    "chunks": [
+      41,
+      72,
+      100
+    ]
+  },
+  "магния стеарат": {
+    "type": "ActiveIngredient",
+    "english_name": "magnesium stearate",
+    "chunks": [
+      66,
+      70,
+      114
+    ]
+  },
+  "макрогол": {
+    "type": "ActiveIngredient",
+    "english_name": "macrogol",
+    "chunks": [
+      66,
+      70,
+      114
+    ]
+  },
+  "макулопатия": {
+    "type": "Disease",
+    "english_name": "maculopathy",
+    "chunks": [
+      87
+    ]
+  },
+  "малярия": {
+    "type": "Disease",
+    "english_name": "malaria",
+    "chunks": [
+      100
+    ]
+  },
+  "маниакальная фаза": {
+    "type": "Symptom",
+    "english_name": "manic phase",
+    "chunks": [
+      96
+    ]
+  },
+  "маниакальное состояние": {
+    "type": "Disease",
+    "english_name": "manic state",
+    "chunks": [
+      48
+    ]
+  },
+  "маниакальный эпизод": {
+    "type": "Disease",
+    "english_name": "manic episode",
+    "chunks": [
+      71
+    ]
+  },
+  "мания": {
+    "type": "SideEffect",
+    "english_name": "mania",
+    "chunks": [
+      4,
+      32,
+      44,
+      76,
+      87,
+      111
+    ]
+  },
+  "маточное кровотечение": {
+    "type": "SideEffect",
+    "english_name": "uterine bleeding",
+    "chunks": [
+      103
+    ]
+  },
+  "мать": {
+    "type": "Entity",
+    "english_name": "mother",
+    "chunks": [
+      78
+    ]
+  },
+  "медицинская помощь": {
+    "type": "Entity",
+    "english_name": "medical assistance",
+    "chunks": [
+      83
+    ]
+  },
+  "медицинская сестра": {
+    "type": "Organ",
+    "english_name": "nurse",
+    "chunks": [
+      65
+    ]
+  },
+  "медицинский уход": {
+    "type": "Disease",
+    "english_name": "medical care",
+    "chunks": [
+      36
+    ]
+  },
+  "международное нормализованное отношение": {
+    "type": "Organ",
+    "english_name": "international normalized ratio",
+    "chunks": [
+      40
+    ]
+  },
+  "мелена": {
+    "type": "Symptom",
+    "english_name": "melena",
+    "chunks": [
+      16
+    ]
+  },
+  "мелоксикам": {
+    "type": "ActiveIngredient",
+    "english_name": "meloxicam",
+    "chunks": [
+      48,
+      52
+    ]
+  },
+  "метадон": {
+    "type": "ActiveIngredient",
+    "english_name": "methadone",
+    "chunks": [
+      7
+    ]
+  },
+  "метамизол натрия": {
+    "type": "ActiveIngredient",
+    "english_name": "sodium metamizole",
+    "chunks": [
+      76
+    ]
+  },
+  "метгемоглобин": {
+    "type": "ActiveIngredient",
+    "english_name": "methemoglobin",
+    "chunks": [
+      7
+    ]
+  },
+  "метгемоглобинемия": {
+    "type": "Disease",
+    "english_name": "methemoglobinemia",
+    "chunks": [
+      76
+    ]
+  },
+  "метиленовый синий": {
+    "type": "ActiveIngredient",
+    "english_name": "methylene blue",
+    "chunks": [
+      7,
+      47,
+      52
+    ]
+  },
+  "метилтиониния хлорид": {
+    "type": "ActiveIngredient",
+    "english_name": "methylthioninium chloride",
+    "chunks": [
+      47,
+      52
+    ]
+  },
+  "метопролол": {
+    "type": "ActiveIngredient",
+    "english_name": "metoprolol",
+    "chunks": [
+      8,
+      40,
+      52,
+      100
+    ]
+  },
+  "мефлохин": {
+    "type": "ActiveIngredient",
+    "english_name": "mefloquine",
+    "chunks": [
+      100
+    ]
+  },
+  "механизм": {
+    "type": "Entity",
+    "english_name": "mechanism",
+    "chunks": [
+      11,
+      80
+    ]
+  },
+  "миалгия": {
+    "type": "SideEffect",
+    "english_name": "myalgia",
+    "chunks": [
+      62
+    ]
+  },
+  "мивакурия хлорид": {
+    "type": "ActiveIngredient",
+    "english_name": "mivacurium chloride",
+    "chunks": [
+      52,
+      76
+    ]
+  },
+  "мигрень": {
+    "type": "Disease",
+    "english_name": "migraine",
+    "chunks": [
+      7,
+      52,
+      76,
+      87,
+      99
+    ]
+  },
+  "мидриаз": {
+    "type": "SideEffect",
+    "english_name": "mydriasis",
+    "chunks": [
+      32,
+      44,
+      87
+    ]
+  },
+  "мизоластин": {
+    "type": "ActiveIngredient",
+    "english_name": "mizolastine",
+    "chunks": [
+      95
+    ]
+  },
+  "микроскопический колит": {
+    "type": "Disease",
+    "english_name": "microscopic colitis",
+    "chunks": [
+      87
+    ]
+  },
+  "минск": {
+    "type": "Organ",
+    "english_name": "Minsk",
+    "chunks": [
+      116
+    ]
+  },
+  "миоклония": {
+    "type": "Symptom",
+    "english_name": "myoclonus",
+    "chunks": [
+      44
+    ]
+  },
+  "модифицированное высвобождение": {
+    "type": "Organ",
+    "english_name": "modified release",
+    "chunks": [
+      20
+    ]
+  },
+  "моклобемид": {
+    "type": "ActiveIngredient",
+    "english_name": "moclobemide",
+    "chunks": [
+      7,
+      38,
+      39,
+      47,
+      52,
+      69,
+      76,
+      95,
+      99
+    ]
+  },
+  "моксифлоксацин": {
+    "type": "ActiveIngredient",
+    "english_name": "moxifloxacin",
+    "chunks": [
+      8,
+      95
+    ]
+  },
+  "мочегонное средство": {
+    "type": "Drug",
+    "english_name": "diuretic",
+    "chunks": [
+      96
+    ]
+  },
+  "мультиформная эритема": {
+    "type": "Disease",
+    "english_name": "erythema multiforme",
+    "chunks": [
+      62
+    ]
+  },
+  "мысль о суициде": {
+    "type": "Symptom",
+    "english_name": "suicidal thought",
+    "chunks": [
+      74
+    ]
+  },
+  "мышечная гипотония": {
+    "type": "SideEffect",
+    "english_name": "muscle hypotonia",
+    "chunks": [
+      55,
+      79
+    ]
+  },
+  "мышечная ригидность": {
+    "type": "SideEffect",
+    "english_name": "muscle rigidity",
+    "chunks": [
+      8,
+      62
+    ]
+  },
+  "мышечная скованность": {
+    "type": "Symptom",
+    "english_name": "muscle stiffness",
+    "chunks": [
+      44
+    ]
+  },
+  "мышечно-скелетная боль": {
+    "type": "Symptom",
+    "english_name": "musculoskeletal pain",
+    "chunks": [
+      44
+    ]
+  },
+  "мышечное напряжение": {
+    "type": "SideEffect",
+    "english_name": "muscle tension",
+    "chunks": [
+      55
+    ]
+  },
+  "мышечные подергивания": {
+    "type": "SideEffect",
+    "english_name": "muscle twitching",
+    "chunks": [
+      50,
+      55
+    ]
+  },
+  "мышечные спазмы": {
+    "type": "Symptom",
+    "english_name": "muscle spasms",
+    "chunks": [
+      16
+    ]
+  },
+  "мышцы": {
+    "type": "Organ",
+    "english_name": "muscles",
+    "chunks": [
+      16,
+      62
+    ]
+  },
+  "навязчивые идеи": {
+    "type": "Symptom",
+    "english_name": "obsessive ideas",
+    "chunks": [
+      57
+    ]
+  },
+  "навязчивые мысли": {
+    "type": "Symptom",
+    "english_name": "obsessive thoughts",
+    "chunks": [
+      46,
+      69
+    ]
+  },
+  "нарколепсия": {
+    "type": "Disease",
+    "english_name": "narcolepsy",
+    "chunks": [
+      7,
+      76
+    ]
+  },
+  "нарушение": {
+    "type": "Disease",
+    "english_name": "disorder",
+    "chunks": [
+      78,
+      79
+    ]
+  },
+  "нарушение восприятия": {
+    "type": "Symptom",
+    "english_name": "perceptual disturbance",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение выработки антидиуретического гормона": {
+    "type": "SideEffect",
+    "english_name": "impaired production of antidiuretic hormone",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение дыхания": {
+    "type": "Symptom",
+    "english_name": "respiratory impairment",
+    "chunks": [
+      86
+    ]
+  },
+  "нарушение зрения": {
+    "type": "SideEffect",
+    "english_name": "visual impairment",
+    "chunks": [
+      56,
+      87,
+      109
+    ]
+  },
+  "нарушение концентрации внимания": {
+    "type": "Symptom",
+    "english_name": "impaired concentration",
+    "chunks": [
+      44
+    ]
+  },
+  "нарушение координации": {
+    "type": "Symptom",
+    "english_name": "coordination impairment",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение координации движений": {
+    "type": "SideEffect",
+    "english_name": "impaired coordination of movements",
+    "chunks": [
+      26
+    ]
+  },
+  "нарушение мышления": {
+    "type": "Symptom",
+    "english_name": "thought disorder",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение речи": {
+    "type": "Symptom",
+    "english_name": "speech disorder",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение свертываемости крови": {
+    "type": "Disease",
+    "english_name": "blood clotting disorder",
+    "chunks": [
+      10,
+      48,
+      54,
+      96,
+      103
+    ]
+  },
+  "нарушение свертывания крови": {
+    "type": "Disease",
+    "english_name": "coagulation disorder",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение слезоотделения": {
+    "type": "SideEffect",
+    "english_name": "impaired lacrimation",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение сна": {
+    "type": "Symptom",
+    "english_name": "sleep disturbance",
+    "chunks": [
+      44,
+      68,
+      85,
+      88,
+      102,
+      109
+    ]
+  },
+  "нарушение со стороны костно-мышечной системы": {
+    "type": "SideEffect",
+    "english_name": "musculoskeletal disorder",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение со стороны крови": {
+    "type": "SideEffect",
+    "english_name": "blood disorder",
+    "chunks": [
+      4
+    ]
+  },
+  "нарушение сознания": {
+    "type": "Symptom",
+    "english_name": "impaired consciousness",
+    "chunks": [
+      13,
+      87
+    ]
+  },
+  "нарушение структуры волос": {
+    "type": "SideEffect",
+    "english_name": "hair structure abnormality",
+    "chunks": [
+      87
+    ]
+  },
+  "нарушение фертильности": {
+    "type": "Symptom",
+    "english_name": "impaired fertility",
+    "chunks": [
+      52
+    ]
+  },
+  "нарушение функции печени": {
+    "type": "SideEffect",
+    "english_name": "hepatic function impairment",
+    "chunks": [
+      48,
+      87,
+      96
+    ]
+  },
+  "нарушение функции почек": {
+    "type": "SideEffect",
+    "english_name": "renal function impairment",
+    "chunks": [
+      48,
+      98
+    ]
+  },
+  "нарушение функции сердца": {
+    "type": "SideEffect",
+    "english_name": "cardiac function impairment",
+    "chunks": [
+      48
+    ]
+  },
+  "нарушение чувствительности": {
+    "type": "SideEffect",
+    "english_name": "sensory disturbance",
+    "chunks": [
+      35
+    ]
+  },
+  "нарушение эякуляции": {
+    "type": "SideEffect",
+    "english_name": "ejaculatory disorder",
+    "chunks": [
+      63
+    ]
+  },
+  "натрий": {
+    "type": "ActiveIngredient",
+    "english_name": "sodium",
+    "chunks": [
+      4,
+      17,
+      30,
+      49,
+      56,
+      63,
+      96
+    ]
+  },
+  "натрия крахмалгликолят": {
+    "type": "ActiveIngredient",
+    "english_name": "sodium starch glycolate",
+    "chunks": [
+      66,
+      70
+    ]
+  },
+  "недомогание": {
+    "type": "Symptom",
+    "english_name": "malaise",
+    "chunks": [
+      50
+    ]
+  },
+  "неинвазивная вентиляция легких": {
+    "type": "Entity",
+    "english_name": "non-invasive ventilation",
+    "chunks": [
+      76
+    ]
+  },
+  "нейролептик": {
+    "type": "Drug",
+    "english_name": "neuroleptic",
+    "chunks": [
+      7,
+      8,
+      39,
+      100
+    ]
+  },
+  "нейролептический злокачественный синдром": {
+    "type": "SideEffect",
+    "english_name": "neuroleptic malignant syndrome",
+    "chunks": [
+      7,
+      8
+    ]
+  },
+  "неконтролируемая артериальная гипертензия": {
+    "type": "Disease",
+    "english_name": "uncontrolled arterial hypertension",
+    "chunks": [
+      33
+    ]
+  },
+  "неконтролируемое поведение": {
+    "type": "Symptom",
+    "english_name": "uncontrolled behavior",
+    "chunks": [
+      46
+    ]
+  },
+  "необратимый ингибитор мао-b": {
+    "type": "ActiveIngredient",
+    "english_name": "irreversible MAO-B inhibitor",
+    "chunks": [
+      99
+    ]
+  },
+  "непереносимость сахаров": {
+    "type": "Disease",
+    "english_name": "sugar intolerance",
+    "chunks": [
+      11
+    ]
+  },
+  "неподвижность": {
+    "type": "Symptom",
+    "english_name": "immobility",
+    "chunks": [
+      63
+    ]
+  },
+  "неприятные ощущения": {
+    "type": "Symptom",
+    "english_name": "unpleasant sensations",
+    "chunks": [
+      53
+    ]
+  },
+  "непроизвольное мышечное сокращение": {
+    "type": "SideEffect",
+    "english_name": "involuntary muscle contraction",
+    "chunks": [
+      59,
+      87
+    ]
+  },
+  "непроизвольные движения": {
+    "type": "SideEffect",
+    "english_name": "involuntary movements",
+    "chunks": [
+      55
+    ]
+  },
+  "нервная система": {
+    "type": "Organ",
+    "english_name": "nervous system",
+    "chunks": [
+      16,
+      44
+    ]
+  },
+  "нервно-мышечное отклонение": {
+    "type": "SideEffect",
+    "english_name": "neuromuscular abnormality",
+    "chunks": [
+      26
+    ]
+  },
+  "нервозность": {
+    "type": "SideEffect",
+    "english_name": "nervousness",
+    "chunks": [
+      15,
+      44,
+      46,
+      51
+    ]
+  },
+  "нерегулярное сердцебиение": {
+    "type": "Symptom",
+    "english_name": "irregular heartbeat",
+    "chunks": [
+      16
+    ]
+  },
+  "нерегулярный сердечный ритм": {
+    "type": "Symptom",
+    "english_name": "irregular heart rhythm",
+    "chunks": [
+      16
+    ]
+  },
+  "неселективный необратимый ингибитор моноаминоксидазы": {
+    "type": "ActiveIngredient",
+    "english_name": "non-selective irreversible monoamine oxidase inhibitor",
+    "chunks": [
+      38
+    ]
+  },
+  "неспособность уснуть": {
+    "type": "Symptom",
+    "english_name": "inability to sleep",
+    "chunks": [
+      79
+    ]
+  },
+  "нестероидный противовоспалительный препарат": {
+    "type": "Drug",
+    "english_name": "nonsteroidal anti-inflammatory drug",
+    "chunks": [
+      29,
+      48,
+      52,
+      76,
+      99
+    ]
+  },
+  "нефазодон": {
+    "type": "ActiveIngredient",
+    "english_name": "nefazodone",
+    "chunks": [
+      76
+    ]
+  },
+  "нечеткость зрения": {
+    "type": "SideEffect",
+    "english_name": "blurred vision",
+    "chunks": [
+      13,
+      16,
+      44,
+      62
+    ]
+  },
+  "ниаламид": {
+    "type": "ActiveIngredient",
+    "english_name": "nialamide",
+    "chunks": [
+      99
+    ]
+  },
+  "низкий уровень глюкозы в крови": {
+    "type": "Disease",
+    "english_name": "low blood glucose",
+    "chunks": [
+      79
+    ]
+  },
+  "новообразование": {
+    "type": "Disease",
+    "english_name": "neoplasm",
+    "chunks": [
+      87
+    ]
+  },
+  "новорожденный": {
+    "type": "Organ",
+    "english_name": "newborn",
+    "chunks": [
+      43,
+      78
+    ]
+  },
+  "нога": {
+    "type": "Organ",
+    "english_name": "leg",
+    "chunks": [
+      64
+    ]
+  },
+  "норадреналин": {
+    "type": "ActiveIngredient",
+    "english_name": "norepinephrine",
+    "chunks": [
+      2
+    ]
+  },
+  "нортриптилин": {
+    "type": "ActiveIngredient",
+    "english_name": "nortriptyline",
+    "chunks": [
+      40,
+      52,
+      100
+    ]
+  },
+  "нос": {
+    "type": "Organ",
+    "english_name": "nose",
+    "chunks": [
+      62
+    ]
+  },
+  "носовое кровотечение": {
+    "type": "SideEffect",
+    "english_name": "nosebleed",
+    "chunks": [
+      51,
+      87
+    ]
+  },
+  "ночная потливость": {
+    "type": "SideEffect",
+    "english_name": "night sweats",
+    "chunks": [
+      44,
+      109
+    ]
+  },
+  "ночной кошмар": {
+    "type": "SideEffect",
+    "english_name": "nightmare",
+    "chunks": [
+      15
+    ]
+  },
+  "ночные кошмары": {
+    "type": "SideEffect",
+    "english_name": "nightmares",
+    "chunks": [
+      109
+    ]
+  },
+  "обмен веществ": {
+    "type": "Organ",
+    "english_name": "metabolism",
+    "chunks": [
+      44
+    ]
+  },
+  "обморок": {
+    "type": "Symptom",
+    "english_name": "syncope",
+    "chunks": [
+      16,
+      62,
+      63,
+      87,
+      96
+    ]
+  },
+  "обратимый неселективный ингибитор моноаминоксидазы": {
+    "type": "ActiveIngredient",
+    "english_name": "reversible non-selective monoamine oxidase inhibitor",
+    "chunks": [
+      38
+    ]
+  },
+  "обратимый селективный ингибитор мао-а": {
+    "type": "ActiveIngredient",
+    "english_name": "reversible selective MAO-A inhibitor",
+    "chunks": [
+      99
+    ]
+  },
+  "обсессивно-компульсивное расстройство": {
+    "type": "Disease",
+    "english_name": "obsessive-compulsive disorder",
+    "chunks": [
+      33,
+      46,
+      57,
+      68,
+      69,
+      72,
+      74,
+      81
+    ]
+  },
+  "обсессивно-компульсивное расстройство (окр)": {
+    "type": "Disease",
+    "english_name": "obsessive-compulsive disorder (OCD)",
+    "chunks": [
+      81
+    ]
+  },
+  "обсессия": {
+    "type": "Symptom",
+    "english_name": "obsession",
+    "chunks": [
+      69
+    ]
+  },
+  "одышка": {
+    "type": "Symptom",
+    "english_name": "dyspnea",
+    "chunks": [
+      16,
+      62,
+      79,
+      87
+    ]
+  },
+  "ожирение": {
+    "type": "Disease",
+    "english_name": "obesity",
+    "chunks": [
+      7,
+      76
+    ]
+  },
+  "озноб": {
+    "type": "Symptom",
+    "english_name": "chills",
+    "chunks": [
+      62
+    ]
+  },
+  "оксид железа желтый": {
+    "type": "ActiveIngredient",
+    "english_name": "yellow iron oxide",
+    "chunks": [
+      22
+    ]
+  },
+  "оксид железа красный": {
+    "type": "ActiveIngredient",
+    "english_name": "red iron oxide",
+    "chunks": [
+      19
+    ]
+  },
+  "оланзапин": {
+    "type": "Drug",
+    "english_name": "olanzapine",
+    "chunks": [
+      76
+    ]
+  },
+  "олигурия": {
+    "type": "Symptom",
+    "english_name": "oliguria",
+    "chunks": [
+      87
+    ]
+  },
+  "омепразол": {
+    "type": "ActiveIngredient",
+    "english_name": "omeprazole",
+    "chunks": [
+      76,
+      99
+    ]
+  },
+  "онемение": {
+    "type": "Symptom",
+    "english_name": "numbness",
+    "chunks": [
+      85,
+      88
+    ]
+  },
+  "опадрай белый": {
+    "type": "Drug",
+    "english_name": "white Opadry",
+    "chunks": [
+      22,
+      114
+    ]
+  },
+  "опиоид": {
+    "type": "Drug",
+    "english_name": "opioid",
+    "chunks": [
+      7,
+      76
+    ]
+  },
+  "опиоидная зависимость": {
+    "type": "Disease",
+    "english_name": "opioid dependence",
+    "chunks": [
+      7
+    ]
+  },
+  "опиоидный анальгетик": {
+    "type": "ActiveIngredient",
+    "english_name": "opioid analgesic",
+    "chunks": [
+      39
+    ]
+  },
+  "оппозиционное поведение": {
+    "type": "SideEffect",
+    "english_name": "oppositional behavior",
+    "chunks": [
+      6,
+      29,
+      74
+    ]
+  },
+  "орган зрения": {
+    "type": "Organ",
+    "english_name": "organ of vision",
+    "chunks": [
+      44
+    ]
+  },
+  "орган слуха": {
+    "type": "Organ",
+    "english_name": "organ of hearing",
+    "chunks": [
+      44
+    ]
+  },
+  "организм": {
+    "type": "Organ",
+    "english_name": "body",
+    "chunks": [
+      17
+    ]
+  },
+  "ортостатическая гипотензия": {
+    "type": "Symptom",
+    "english_name": "orthostatic hypotension",
+    "chunks": [
+      87
+    ]
+  },
+  "острое повреждение печени": {
+    "type": "Disease",
+    "english_name": "acute liver injury",
+    "chunks": [
+      44
+    ]
+  },
+  "оталгия": {
+    "type": "Symptom",
+    "english_name": "otalgia",
+    "chunks": [
+      87
+    ]
+  },
+  "отек": {
+    "type": "SideEffect",
+    "english_name": "edema",
+    "chunks": [
+      64
+    ]
+  },
+  "отек век": {
+    "type": "SideEffect",
+    "english_name": "eyelid edema",
+    "chunks": [
+      62,
+      86
+    ]
+  },
+  "отек губ": {
+    "type": "SideEffect",
+    "english_name": "lip edema",
+    "chunks": [
+      62,
+      86
+    ]
+  },
+  "отек лица": {
+    "type": "SideEffect",
+    "english_name": "facial edema",
+    "chunks": [
+      62,
+      86
+    ]
+  },
+  "отек полости рта": {
+    "type": "SideEffect",
+    "english_name": "oral cavity edema",
+    "chunks": [
+      62
+    ]
+  },
+  "отек языка": {
+    "type": "SideEffect",
+    "english_name": "tongue edema",
+    "chunks": [
+      62
+    ]
+  },
+  "отклонение лабораторных показателей от нормы": {
+    "type": "SideEffect",
+    "english_name": "abnormal laboratory findings",
+    "chunks": [
+      87
+    ]
+  },
+  "отмена лечения": {
+    "type": "Drug",
+    "english_name": "discontinuation of treatment",
+    "chunks": [
+      5
+    ]
+  },
+  "оцепенелость": {
+    "type": "Symptom",
+    "english_name": "stupor",
+    "chunks": [
+      63
+    ]
+  },
+  "ощущение жара": {
+    "type": "Symptom",
+    "english_name": "feeling of warmth",
+    "chunks": [
+      50
+    ]
+  },
+  "ощущение удара электрическим током": {
+    "type": "SideEffect",
+    "english_name": "electric shock-like sensation",
+    "chunks": [
+      15
+    ]
+  },
+  "падение": {
+    "type": "SideEffect",
+    "english_name": "fall",
+    "chunks": [
+      35
+    ]
+  },
+  "паническая атака": {
+    "type": "Disease",
+    "english_name": "panic attack",
+    "chunks": [
+      46
+    ]
+  },
+  "паническое расстройство": {
+    "type": "Disease",
+    "english_name": "panic disorder",
+    "chunks": [
+      2,
+      12,
+      46,
+      68,
+      69,
+      94
+    ]
+  },
+  "панкреатит": {
+    "type": "Disease",
+    "english_name": "pancreatitis",
+    "chunks": [
+      87
+    ]
+  },
+  "пантопразол": {
+    "type": "ActiveIngredient",
+    "english_name": "pantoprazole",
+    "chunks": [
+      76
+    ]
+  },
+  "папулезная сыпь": {
+    "type": "SideEffect",
+    "english_name": "papular rash",
+    "chunks": [
+      62
+    ]
+  },
+  "паранойя": {
+    "type": "Symptom",
+    "english_name": "paranoia",
+    "chunks": [
+      87
+    ]
+  },
+  "парестезия": {
+    "type": "SideEffect",
+    "english_name": "paresthesia",
+    "chunks": [
+      35,
+      44,
+      109
+    ]
+  },
+  "пароксетин": {
+    "type": "ActiveIngredient",
+    "english_name": "paroxetine",
+    "chunks": [
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      66,
+      67
+    ]
+  },
+  "паронирия": {
+    "type": "SideEffect",
+    "english_name": "paroniria",
+    "chunks": [
+      87
+    ]
+  },
+  "патологическое состояние": {
+    "type": "Disease",
+    "english_name": "pathological condition",
+    "chunks": [
+      69
+    ]
+  },
+  "пациент": {
+    "type": "Organ",
+    "english_name": "patient",
+    "chunks": [
+      69,
+      75,
+      116
+    ]
+  },
+  "пациент пожилого возраста": {
+    "type": "Organ",
+    "english_name": "elderly patient",
+    "chunks": [
+      34
+    ]
+  },
+  "пвх/пвдх пленка": {
+    "type": "Organ",
+    "english_name": "PVC/PVdC film",
+    "chunks": [
+      20
+    ]
+  },
+  "пеллета": {
+    "type": "Organ",
+    "english_name": "pellet",
+    "chunks": [
+      20
+    ]
+  },
+  "пентазоцин": {
+    "type": "ActiveIngredient",
+    "english_name": "pentazocine",
+    "chunks": [
+      7
+    ]
+  },
+  "пентамидин": {
+    "type": "ActiveIngredient",
+    "english_name": "pentamidine",
+    "chunks": [
+      95
+    ]
+  },
+  "передозировка": {
+    "type": "SideEffect",
+    "english_name": "overdose",
+    "chunks": [
+      13,
+      36,
+      59,
+      83,
+      107
+    ]
+  },
+  "перелом кости": {
+    "type": "SideEffect",
+    "english_name": "bone fracture",
+    "chunks": [
+      64,
+      88
+    ]
+  },
+  "периферическая ишемия": {
+    "type": "SideEffect",
+    "english_name": "peripheral ischemia",
+    "chunks": [
+      87
+    ]
+  },
+  "пероральный гипогликемический препарат": {
+    "type": "Drug",
+    "english_name": "oral hypoglycemic drug",
+    "chunks": [
+      96
+    ]
+  },
+  "пероральный контрацептив": {
+    "type": "Drug",
+    "english_name": "oral contraceptive",
+    "chunks": [
+      8,
+      40
+    ]
+  },
+  "персистирующая легочная гипертензия новорожденных": {
+    "type": "Disease",
+    "english_name": "persistent pulmonary hypertension of the newborn",
+    "chunks": [
+      10,
+      42,
+      55,
+      78,
+      102
+    ]
+  },
+  "перфеназин": {
+    "type": "ActiveIngredient",
+    "english_name": "perphenazine",
+    "chunks": [
+      48,
+      52,
+      76
+    ]
+  },
+  "петидин": {
+    "type": "ActiveIngredient",
+    "english_name": "pethidine",
+    "chunks": [
+      7,
+      39,
+      52
+    ]
+  },
+  "печеночная недостаточность": {
+    "type": "Disease",
+    "english_name": "hepatic insufficiency",
+    "chunks": [
+      26,
+      31,
+      44,
+      82,
+      87,
+      98
+    ]
+  },
+  "печень": {
+    "type": "Organ",
+    "english_name": "liver",
+    "chunks": [
+      12,
+      16,
+      30,
+      34,
+      44,
+      58,
+      63,
+      72,
+      82,
+      86
+    ]
+  },
+  "пимозид": {
+    "type": "ActiveIngredient",
+    "english_name": "pimozide",
+    "chunks": [
+      47,
+      52,
+      70,
+      76,
+      95
+    ]
+  },
+  "питание": {
+    "type": "Organ",
+    "english_name": "nutrition",
+    "chunks": [
+      44
+    ]
+  },
+  "плазма крови": {
+    "type": "Organ",
+    "english_name": "blood plasma",
+    "chunks": [
+      24
+    ]
+  },
+  "плаксивость": {
+    "type": "SideEffect",
+    "english_name": "tearfulness",
+    "chunks": [
+      51
+    ]
+  },
+  "планирование беременности": {
+    "type": "Symptom",
+    "english_name": "pregnancy planning",
+    "chunks": [
+      54
+    ]
+  },
+  "плацебо": {
+    "type": "Drug",
+    "english_name": "placebo",
+    "chunks": [
+      29,
+      35,
+      36,
+      51
+    ]
+  },
+  "плгн": {
+    "type": "Disease",
+    "english_name": "PPHN",
+    "chunks": [
+      10,
+      42,
+      78
+    ]
+  },
+  "пленочная оболочка": {
+    "type": "Organ",
+    "english_name": "film coating",
+    "chunks": [
+      115
+    ]
+  },
+  "плод": {
+    "type": "Organ",
+    "english_name": "fetus",
+    "chunks": [
+      10,
+      43,
+      78
+    ]
+  },
+  "побочное действие": {
+    "type": "SideEffect",
+    "english_name": "adverse effect",
+    "chunks": [
+      43
+    ]
+  },
+  "побочные эффекты": {
+    "type": "SideEffect",
+    "english_name": "side effects",
+    "chunks": [
+      50
+    ]
+  },
+  "побочный эффект": {
+    "type": "SideEffect",
+    "english_name": "side effect",
+    "chunks": [
+      1,
+      18,
+      36,
+      45,
+      51,
+      53,
+      56,
+      59,
+      63,
+      65,
+      73,
+      74,
+      87,
+      89,
+      92,
+      93,
+      97,
+      112
+    ]
+  },
+  "поведение": {
+    "type": "Organ",
+    "english_name": "behavior",
+    "chunks": [
+      51,
+      87
+    ]
+  },
+  "поведенческое развитие": {
+    "type": "Organ",
+    "english_name": "behavioral development",
+    "chunks": [
+      6,
+      97
+    ]
+  },
+  "повидон": {
+    "type": "ActiveIngredient",
+    "english_name": "povidone",
+    "chunks": [
+      19
+    ]
+  },
+  "повреждение печени": {
+    "type": "SideEffect",
+    "english_name": "liver injury",
+    "chunks": [
+      86
+    ]
+  },
+  "повышение артериального давления": {
+    "type": "SideEffect",
+    "english_name": "increased blood pressure",
+    "chunks": [
+      15,
+      16,
+      63
+    ]
+  },
+  "повышение внутриглазного давления": {
+    "type": "SideEffect",
+    "english_name": "increased intraocular pressure",
+    "chunks": [
+      62,
+      87
+    ]
+  },
+  "повышение риска кровоподтеков": {
+    "type": "SideEffect",
+    "english_name": "increased risk of bruising",
+    "chunks": [
+      44
+    ]
+  },
+  "повышение температуры тела": {
+    "type": "SideEffect",
+    "english_name": "increased body temperature",
+    "chunks": [
+      8
+    ]
+  },
+  "повышение уровня мышечных ферментов": {
+    "type": "SideEffect",
+    "english_name": "increased muscle enzyme levels",
+    "chunks": [
+      8
+    ]
+  },
+  "повышение уровня ферментов печени": {
+    "type": "SideEffect",
+    "english_name": "increased liver enzyme levels",
+    "chunks": [
+      44
+    ]
+  },
+  "повышенная двигательная активность": {
+    "type": "Symptom",
+    "english_name": "increased motor activity",
+    "chunks": [
+      62
+    ]
+  },
+  "повышенная кислотность желудка": {
+    "type": "Symptom",
+    "english_name": "high gastric acidity",
+    "chunks": [
+      76
+    ]
+  },
+  "повышенная рефлекторная реакция": {
+    "type": "Symptom",
+    "english_name": "increased reflex response",
+    "chunks": [
+      79
+    ]
+  },
+  "повышенная температура": {
+    "type": "Symptom",
+    "english_name": "elevated temperature",
+    "chunks": [
+      86
+    ]
+  },
+  "повышенное артериальное давление": {
+    "type": "Disease",
+    "english_name": "elevated blood pressure",
+    "chunks": [
+      8,
+      76,
+      87
+    ]
+  },
+  "повышенное внутриглазное давление": {
+    "type": "SideEffect",
+    "english_name": "elevated intraocular pressure",
+    "chunks": [
+      32,
+      49
+    ]
+  },
+  "повышенное потоотделение": {
+    "type": "SideEffect",
+    "english_name": "increased sweating",
+    "chunks": [
+      51
+    ]
+  },
+  "повышенный риск переломов костей": {
+    "type": "SideEffect",
+    "english_name": "increased risk of bone fractures",
+    "chunks": [
+      111
+    ]
+  },
+  "подавленное настроение": {
+    "type": "Symptom",
+    "english_name": "depressed mood",
+    "chunks": [
+      68
+    ]
+  },
+  "подергивание мышц": {
+    "type": "SideEffect",
+    "english_name": "muscle twitching",
+    "chunks": [
+      62
+    ]
+  },
+  "подкожная клетчатка": {
+    "type": "Organ",
+    "english_name": "subcutaneous tissue",
+    "chunks": [
+      44
+    ]
+  },
+  "подросток": {
+    "type": "Symptom",
+    "english_name": "adolescent",
+    "chunks": [
+      97
+    ]
+  },
+  "пожилой возраст": {
+    "type": "Symptom",
+    "english_name": "old age",
+    "chunks": [
+      58
+    ]
+  },
+  "позаконазол": {
+    "type": "Drug",
+    "english_name": "posaconazole",
+    "chunks": [
+      76
+    ]
+  },
+  "покалывание": {
+    "type": "SideEffect",
+    "english_name": "tingling",
+    "chunks": [
+      15
+    ]
+  },
+  "покалывание мышц": {
+    "type": "SideEffect",
+    "english_name": "muscle tingling",
+    "chunks": [
+      16
+    ]
+  },
+  "полиморфная эритема": {
+    "type": "Disease",
+    "english_name": "polymorphic erythema",
+    "chunks": [
+      86
+    ]
+  },
+  "полиэтиленгликоль 400": {
+    "type": "ActiveIngredient",
+    "english_name": "polyethylene glycol 400",
+    "chunks": [
+      114
+    ]
+  },
+  "половое созревание": {
+    "type": "Organ",
+    "english_name": "puberty",
+    "chunks": [
+      6
+    ]
+  },
+  "полость рта": {
+    "type": "Organ",
+    "english_name": "oral cavity",
+    "chunks": [
+      6
+    ]
+  },
+  "попытка суицида": {
+    "type": "Symptom",
+    "english_name": "suicide attempt",
+    "chunks": [
+      74
+    ]
+  },
+  "порок сердца": {
+    "type": "Disease",
+    "english_name": "heart defect",
+    "chunks": [
+      54
+    ]
+  },
+  "последний триместр": {
+    "type": "Entity",
+    "english_name": "third trimester",
+    "chunks": [
+      78
+    ]
+  },
+  "послеродовое кровотечение": {
+    "type": "SideEffect",
+    "english_name": "postpartum hemorrhage",
+    "chunks": [
+      17,
+      30,
+      43,
+      63,
+      87
+    ]
+  },
+  "постоянный плач": {
+    "type": "SideEffect",
+    "english_name": "persistent crying",
+    "chunks": [
+      102
+    ]
+  },
+  "посттравматическое стрессовое расстройство": {
+    "type": "Disease",
+    "english_name": "post-traumatic stress disorder",
+    "chunks": [
+      46,
+      57,
+      68,
+      69
+    ]
+  },
+  "потеря аппетита": {
+    "type": "SideEffect",
+    "english_name": "loss of appetite",
+    "chunks": [
+      15
+    ]
+  },
+  "потеря координации": {
+    "type": "SideEffect",
+    "english_name": "loss of coordination",
+    "chunks": [
+      8
+    ]
+  },
+  "потеря сознания": {
+    "type": "SideEffect",
+    "english_name": "loss of consciousness",
+    "chunks": [
+      5,
+      9,
+      50,
+      62
+    ]
+  },
+  "потливость": {
+    "type": "SideEffect",
+    "english_name": "sweating",
+    "chunks": [
+      8,
+      15,
+      35,
+      50,
+      62,
+      86,
+      109
+    ]
+  },
+  "почечная недостаточность": {
+    "type": "Disease",
+    "english_name": "renal insufficiency",
+    "chunks": [
+      26,
+      31,
+      82,
+      98
+    ]
+  },
+  "почка": {
+    "type": "Organ",
+    "english_name": "kidney",
+    "chunks": [
+      12,
+      58,
+      82,
+      96
+    ]
+  },
+  "почки": {
+    "type": "Organ",
+    "english_name": "kidneys",
+    "chunks": [
+      58
+    ]
+  },
+  "правастатин": {
+    "type": "ActiveIngredient",
+    "english_name": "pravastatin",
+    "chunks": [
+      52
+    ]
+  },
+  "предобморочное состояние": {
+    "type": "SideEffect",
+    "english_name": "presyncope",
+    "chunks": [
+      15
+    ]
+  },
+  "преждевременная эякуляция": {
+    "type": "Disease",
+    "english_name": "premature ejaculation",
+    "chunks": [
+      87
+    ]
+  },
+  "преждевременные роды": {
+    "type": "Disease",
+    "english_name": "preterm birth",
+    "chunks": [
+      42
+    ]
+  },
+  "препарат": {
+    "type": "Drug",
+    "english_name": "drug",
+    "chunks": [
+      11,
+      14,
+      19,
+      55,
+      58,
+      65,
+      75,
+      78,
+      83,
+      87,
+      89,
+      90,
+      97,
+      105,
+      108,
+      113
+    ]
+  },
+  "приапизм": {
+    "type": "SideEffect",
+    "english_name": "priapism",
+    "chunks": [
+      63,
+      64,
+      87
+    ]
+  },
+  "прием": {
+    "type": "Entity",
+    "english_name": "administration",
+    "chunks": [
+      14
+    ]
+  },
+  "прием пищи": {
+    "type": "Symptom",
+    "english_name": "food intake",
+    "chunks": [
+      101
+    ]
+  },
+  "приступ паники": {
+    "type": "Symptom",
+    "english_name": "panic attack",
+    "chunks": [
+      2
+    ]
+  },
+  "проблемы со зрением": {
+    "type": "SideEffect",
+    "english_name": "vision problems",
+    "chunks": [
+      15,
+      16
+    ]
+  },
+  "пропафенон": {
+    "type": "ActiveIngredient",
+    "english_name": "propafenone",
+    "chunks": [
+      40,
+      52,
+      76,
+      100
+    ]
+  },
+  "противогрибковый препарат": {
+    "type": "Drug",
+    "english_name": "antifungal agent",
+    "chunks": [
+      8
+    ]
+  },
+  "противомалярийное средство": {
+    "type": "Drug",
+    "english_name": "antimalarial agent",
+    "chunks": [
+      95
+    ]
+  },
+  "противомикробное средство": {
+    "type": "Drug",
+    "english_name": "antimicrobial agent",
+    "chunks": [
+      95
+    ]
+  },
+  "проциклидин": {
+    "type": "ActiveIngredient",
+    "english_name": "procyclidine",
+    "chunks": [
+      52
+    ]
+  },
+  "психика": {
+    "type": "Organ",
+    "english_name": "psyche",
+    "chunks": [
+      44
+    ]
+  },
+  "психические расстройства": {
+    "type": "Disease",
+    "english_name": "mental disorders",
+    "chunks": [
+      16
+    ]
+  },
+  "психическое расстройство": {
+    "type": "Disease",
+    "english_name": "mental disorder",
+    "chunks": [
+      5,
+      8,
+      28,
+      49,
+      52,
+      74,
+      76
+    ]
+  },
+  "психоз": {
+    "type": "Disease",
+    "english_name": "psychosis",
+    "chunks": [
+      70,
+      100
+    ]
+  },
+  "психомоторное беспокойство": {
+    "type": "Symptom",
+    "english_name": "psychomotor restlessness",
+    "chunks": [
+      34,
+      44
+    ]
+  },
+  "психомоторное возбуждение": {
+    "type": "Symptom",
+    "english_name": "psychomotor agitation",
+    "chunks": [
+      72,
+      87
+    ]
+  },
+  "психотическое нарушение": {
+    "type": "Disease",
+    "english_name": "psychotic disorder",
+    "chunks": [
+      87
+    ]
+  },
+  "психотропное средство": {
+    "type": "Drug",
+    "english_name": "psychotropic agent",
+    "chunks": [
+      80
+    ]
+  },
+  "психотропный препарат": {
+    "type": "Drug",
+    "english_name": "psychotropic drug",
+    "chunks": [
+      87
+    ]
+  },
+  "пубертатное созревание": {
+    "type": "Entity",
+    "english_name": "pubertal maturation",
+    "chunks": [
+      75
+    ]
+  },
+  "пульс": {
+    "type": "Symptom",
+    "english_name": "pulse",
+    "chunks": [
+      96
+    ]
+  },
+  "пурпура": {
+    "type": "SideEffect",
+    "english_name": "purpura",
+    "chunks": [
+      29
+    ]
+  },
+  "рабдомиолиз": {
+    "type": "Disease",
+    "english_name": "rhabdomyolysis",
+    "chunks": [
+      87
+    ]
+  },
+  "рабепразол": {
+    "type": "ActiveIngredient",
+    "english_name": "rabeprazole",
+    "chunks": [
+      76
+    ]
+  },
+  "работник аптеки": {
+    "type": "Entity",
+    "english_name": "pharmacy worker",
+    "chunks": [
+      13,
+      65,
+      78,
+      89,
+      112
+    ]
+  },
+  "развитие": {
+    "type": "Organ",
+    "english_name": "development",
+    "chunks": [
+      51,
+      97
+    ]
+  },
+  "раздражение": {
+    "type": "Symptom",
+    "english_name": "irritation",
+    "chunks": [
+      50
+    ]
+  },
+  "раздражительность": {
+    "type": "SideEffect",
+    "english_name": "irritability",
+    "chunks": [
+      35,
+      79,
+      102,
+      109
+    ]
+  },
+  "рак молочной железы": {
+    "type": "Disease",
+    "english_name": "breast cancer",
+    "chunks": [
+      48,
+      52
+    ]
+  },
+  "расстройство сна": {
+    "type": "SideEffect",
+    "english_name": "sleep disorder",
+    "chunks": [
+      35,
+      44
+    ]
+  },
+  "растерянность": {
+    "type": "Symptom",
+    "english_name": "confusion",
+    "chunks": [
+      50,
+      109
+    ]
+  },
+  "расширенные зрачки": {
+    "type": "Symptom",
+    "english_name": "dilated pupils",
+    "chunks": [
+      16
+    ]
+  },
+  "рвота": {
+    "type": "SideEffect",
+    "english_name": "vomiting",
+    "chunks": [
+      8,
+      13,
+      26,
+      35,
+      37,
+      55,
+      76,
+      79,
+      85,
+      88,
+      96,
+      102,
+      107
+    ]
+  },
+  "ребенок": {
+    "type": "Entity",
+    "english_name": "child",
+    "chunks": [
+      10,
+      54,
+      78,
+      97
+    ]
+  },
+  "рекуррентное депрессивное расстройство": {
+    "type": "Disease",
+    "english_name": "recurrent depressive disorder",
+    "chunks": [
+      23
+    ]
+  },
+  "репродуктивная токсичность": {
+    "type": "SideEffect",
+    "english_name": "reproductive toxicity",
+    "chunks": [
+      42
+    ]
+  },
+  "репродуктивная функция": {
+    "type": "Organ",
+    "english_name": "reproductive function",
+    "chunks": [
+      103
+    ]
+  },
+  "респираторный дистресс-синдром": {
+    "type": "Disease",
+    "english_name": "respiratory distress syndrome",
+    "chunks": [
+      42
+    ]
+  },
+  "республика беларусь": {
+    "type": "Organ",
+    "english_name": "Republic of Belarus",
+    "chunks": [
+      116
+    ]
+  },
+  "ретинопатия": {
+    "type": "Disease",
+    "english_name": "retinopathy",
+    "chunks": [
+      87
+    ]
+  },
+  "рефлекс": {
+    "type": "Organ",
+    "english_name": "reflex",
+    "chunks": [
+      8
+    ]
+  },
+  "ригидность мышц": {
+    "type": "SideEffect",
+    "english_name": "muscle rigidity",
+    "chunks": [
+      87
+    ]
+  },
+  "рисперидон": {
+    "type": "ActiveIngredient",
+    "english_name": "risperidone",
+    "chunks": [
+      8,
+      40,
+      52,
+      100
+    ]
+  },
+  "ритонавир": {
+    "type": "ActiveIngredient",
+    "english_name": "ritonavir",
+    "chunks": [
+      52,
+      76
+    ]
+  },
+  "рифампицин": {
+    "type": "ActiveIngredient",
+    "english_name": "rifampicin",
+    "chunks": [
+      52,
+      76
+    ]
+  },
+  "роды": {
+    "type": "Entity",
+    "english_name": "childbirth",
+    "chunks": [
+      10,
+      17,
+      54,
+      78,
+      103
+    ]
+  },
+  "рост": {
+    "type": "Organ",
+    "english_name": "growth",
+    "chunks": [
+      6,
+      51,
+      97
+    ]
+  },
+  "рот": {
+    "type": "Organ",
+    "english_name": "mouth",
+    "chunks": [
+      62
+    ]
+  },
+  "ротовая полость": {
+    "type": "Organ",
+    "english_name": "oral cavity",
+    "chunks": [
+      86
+    ]
+  },
+  "рука": {
+    "type": "Organ",
+    "english_name": "arm",
+    "chunks": [
+      64
+    ]
+  },
+  "самоповреждение": {
+    "type": "SideEffect",
+    "english_name": "self-injury",
+    "chunks": [
+      51,
+      74,
+      87
+    ]
+  },
+  "сахар": {
+    "type": "ActiveIngredient",
+    "english_name": "sugar",
+    "chunks": [
+      19
+    ]
+  },
+  "сахар в крови": {
+    "type": "Symptom",
+    "english_name": "blood sugar",
+    "chunks": [
+      96
+    ]
+  },
+  "сахарные сферы": {
+    "type": "ActiveIngredient",
+    "english_name": "sugar spheres",
+    "chunks": [
+      19
+    ]
+  },
+  "сахарный диабет": {
+    "type": "Disease",
+    "english_name": "diabetes mellitus",
+    "chunks": [
+      6,
+      48,
+      49,
+      63,
+      72,
+      76,
+      87,
+      96
+    ]
+  },
+  "сахароза": {
+    "type": "ActiveIngredient",
+    "english_name": "sucrose",
+    "chunks": [
+      11,
+      19,
+      22,
+      38
+    ]
+  },
+  "свистящее дыхание": {
+    "type": "Symptom",
+    "english_name": "wheezing",
+    "chunks": [
+      86
+    ]
+  },
+  "седативное средство": {
+    "type": "Drug",
+    "english_name": "sedative",
+    "chunks": [
+      39
+    ]
+  },
+  "седативный антигистаминный препарат": {
+    "type": "Drug",
+    "english_name": "sedating antihistamine",
+    "chunks": [
+      39
+    ]
+  },
+  "седативный эффект": {
+    "type": "SideEffect",
+    "english_name": "adverse effect",
+    "chunks": [
+      43
+    ]
+  },
+  "сезонная аллергия": {
+    "type": "Disease",
+    "english_name": "seasonal allergy",
+    "chunks": [
+      87
+    ]
+  },
+  "сексуальная дисфункция": {
+    "type": "SideEffect",
+    "english_name": "sexual dysfunction",
+    "chunks": [
+      6,
+      38,
+      50,
+      63,
+      97
+    ]
+  },
+  "селегилин": {
+    "type": "ActiveIngredient",
+    "english_name": "selegiline",
+    "chunks": [
+      69,
+      76,
+      95,
+      99
+    ]
+  },
+  "селективные ингибиторы обратного захвата серотонина": {
+    "type": "Drug",
+    "english_name": "selective serotonin reuptake inhibitors",
+    "chunks": [
+      26,
+      27,
+      29,
+      33,
+      35,
+      38,
+      39,
+      42,
+      46,
+      50,
+      52,
+      68,
+      74,
+      94,
+      97,
+      100
+    ]
+  },
+  "селективный ингибитор обратного захвата серотонина": {
+    "type": "ActiveIngredient",
+    "english_name": "selective serotonin reuptake inhibitor",
+    "chunks": [
+      6,
+      7,
+      10,
+      38,
+      46,
+      94,
+      97,
+      100
+    ]
+  },
+  "селективный ингибитор обратного захвата серотонина и норадреналина": {
+    "type": "ActiveIngredient",
+    "english_name": "selective serotonin and norepinephrine reuptake inhibitor",
+    "chunks": [
+      6,
+      7
+    ]
+  },
+  "селективный обратимый ингибитор моноаминоксидазы": {
+    "type": "ActiveIngredient",
+    "english_name": "selective reversible monoamine oxidase inhibitor",
+    "chunks": [
+      38
+    ]
+  },
+  "селфхарм": {
+    "type": "Symptom",
+    "english_name": "self-harm",
+    "chunks": [
+      73
+    ]
+  },
+  "сердечная недостаточность": {
+    "type": "Disease",
+    "english_name": "heart failure",
+    "chunks": [
+      48
+    ]
+  },
+  "сердечно-сосудистое заболевание": {
+    "type": "Disease",
+    "english_name": "cardiovascular disease",
+    "chunks": [
+      100
+    ]
+  },
+  "сердечное заболевание": {
+    "type": "Disease",
+    "english_name": "heart disease",
+    "chunks": [
+      8
+    ]
+  },
+  "сердечный ритм": {
+    "type": "Symptom",
+    "english_name": "heart rhythm",
+    "chunks": [
+      4,
+      8,
+      95
+    ]
+  },
+  "сердце": {
+    "type": "Organ",
+    "english_name": "heart",
+    "chunks": [
+      4,
+      16,
+      55,
+      72,
+      96
+    ]
+  },
+  "сердцебиение": {
+    "type": "Symptom",
+    "english_name": "palpitations",
+    "chunks": [
+      17,
+      83,
+      96
+    ]
+  },
+  "серотонин": {
+    "type": "ActiveIngredient",
+    "english_name": "serotonin",
+    "chunks": [
+      2,
+      42,
+      46,
+      94
+    ]
+  },
+  "серотонинергический агент": {
+    "type": "Drug",
+    "english_name": "serotonergic agent",
+    "chunks": [
+      26,
+      27
+    ]
+  },
+  "серотонинергический препарат": {
+    "type": "Drug",
+    "english_name": "serotonergic drug",
+    "chunks": [
+      87
+    ]
+  },
+  "серотонинергическое средство": {
+    "type": "Drug",
+    "english_name": "serotonergic drug",
+    "chunks": [
+      39
+    ]
+  },
+  "серотониновая система": {
+    "type": "Organ",
+    "english_name": "serotonin system",
+    "chunks": [
+      94
+    ]
+  },
+  "серотониновый синдром": {
+    "type": "SideEffect",
+    "english_name": "serotonin syndrome",
+    "chunks": [
+      3,
+      4,
+      7,
+      8,
+      26,
+      37,
+      38,
+      39,
+      44,
+      50,
+      62,
+      71,
+      86,
+      87
+    ]
+  },
+  "сертралин": {
+    "type": "ActiveIngredient",
+    "english_name": "sertraline",
+    "chunks": [
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      78,
+      79,
+      80,
+      81,
+      85,
+      86,
+      87,
+      88
+    ]
+  },
+  "серьезное расстройство": {
+    "type": "Disease",
+    "english_name": "serious disorder",
+    "chunks": [
+      102
+    ]
+  },
+  "сибутрамин": {
+    "type": "ActiveIngredient",
+    "english_name": "sibutramine",
+    "chunks": [
+      7
+    ]
+  },
+  "сильная усталость": {
+    "type": "Symptom",
+    "english_name": "severe fatigue",
+    "chunks": [
+      79
+    ]
+  },
+  "симптом": {
+    "type": "Symptom",
+    "english_name": "symptom",
+    "chunks": [
+      1,
+      10,
+      13,
+      45,
+      59,
+      60,
+      61,
+      68,
+      69,
+      75,
+      78,
+      83,
+      93,
+      97
+    ]
+  },
+  "симптом сексуальной дисфункции": {
+    "type": "SideEffect",
+    "english_name": "sexual dysfunction symptom",
+    "chunks": [
+      74
+    ]
+  },
+  "симптомы гриппа": {
+    "type": "SideEffect",
+    "english_name": "flu-like symptoms",
+    "chunks": [
+      15
+    ]
+  },
+  "синдром беспокойных ног": {
+    "type": "Disease",
+    "english_name": "restless legs syndrome",
+    "chunks": [
+      44
+    ]
+  },
+  "синдром дефицита внимания и гиперактивности": {
+    "type": "Disease",
+    "english_name": "attention-deficit/hyperactivity disorder",
+    "chunks": [
+      7,
+      52,
+      76
+    ]
+  },
+  "синдром колла-флеминга": {
+    "type": "Disease",
+    "english_name": "Call-Fleming syndrome",
+    "chunks": [
+      87
+    ]
+  },
+  "синдром неадекватной секреции антидиуретического гормона": {
+    "type": "Disease",
+    "english_name": "syndrome of inappropriate antidiuretic hormone secretion",
+    "chunks": [
+      30,
+      63,
+      111
+    ]
+  },
+  "синдром обратимой церебральной вазоконстрикции": {
+    "type": "Disease",
+    "english_name": "reversible cerebral vasoconstriction syndrome",
+    "chunks": [
+      87
+    ]
+  },
+  "синдром отмены": {
+    "type": "SideEffect",
+    "english_name": "withdrawal syndrome",
+    "chunks": [
+      16,
+      31,
+      33,
+      42,
+      51,
+      60,
+      61,
+      64,
+      73,
+      109
+    ]
+  },
+  "синдром повышенной нервно-рефлекторной возбудимости": {
+    "type": "Symptom",
+    "english_name": "syndrome of increased neuromuscular excitability",
+    "chunks": [
+      42
+    ]
+  },
+  "синдром стивенса-джонсона": {
+    "type": "Disease",
+    "english_name": "Stevens-Johnson syndrome",
+    "chunks": [
+      44,
+      62,
+      86,
+      87
+    ]
+  },
+  "синеватый цвет кожи": {
+    "type": "Symptom",
+    "english_name": "bluish skin discoloration",
+    "chunks": [
+      79
+    ]
+  },
+  "синий цвет губ": {
+    "type": "Symptom",
+    "english_name": "blue lips",
+    "chunks": [
+      79
+    ]
+  },
+  "синюшность": {
+    "type": "Symptom",
+    "english_name": "bluish discoloration",
+    "chunks": [
+      78
+    ]
+  },
+  "синяк": {
+    "type": "SideEffect",
+    "english_name": "bruise",
+    "chunks": [
+      4,
+      29,
+      51
+    ]
+  },
+  "скелетно-мышечная система": {
+    "type": "Organ",
+    "english_name": "musculoskeletal system",
+    "chunks": [
+      44
+    ]
+  },
+  "склера": {
+    "type": "Organ",
+    "english_name": "sclera",
+    "chunks": [
+      63,
+      86
+    ]
+  },
+  "скованность мышц": {
+    "type": "Symptom",
+    "english_name": "muscle stiffness",
+    "chunks": [
+      79,
+      102
+    ]
+  },
+  "скотома": {
+    "type": "SideEffect",
+    "english_name": "scotoma",
+    "chunks": [
+      87
+    ]
+  },
+  "слабость": {
+    "type": "SideEffect",
+    "english_name": "weakness",
+    "chunks": [
+      15,
+      55,
+      62,
+      96
+    ]
+  },
+  "слуховые галлюцинации": {
+    "type": "SideEffect",
+    "english_name": "auditory hallucinations",
+    "chunks": [
+      50
+    ]
+  },
+  "смертельный исход": {
+    "type": "SideEffect",
+    "english_name": "fatal outcome",
+    "chunks": [
+      36
+    ]
+  },
+  "снижение аппетита": {
+    "type": "Symptom",
+    "english_name": "decreased appetite",
+    "chunks": [
+      44,
+      51,
+      111
+    ]
+  },
+  "снижение дозы": {
+    "type": "Drug",
+    "english_name": "dose reduction",
+    "chunks": [
+      5
+    ]
+  },
+  "снижение либидо": {
+    "type": "Symptom",
+    "english_name": "decreased libido",
+    "chunks": [
+      44
+    ]
+  },
+  "снижение остроты зрения": {
+    "type": "SideEffect",
+    "english_name": "decreased visual acuity",
+    "chunks": [
+      44
+    ]
+  },
+  "снижение переносимости препарата": {
+    "type": "SideEffect",
+    "english_name": "decreased drug tolerability",
+    "chunks": [
+      87
+    ]
+  },
+  "соединительная ткань": {
+    "type": "Organ",
+    "english_name": "connective tissue",
+    "chunks": [
+      44
+    ]
+  },
+  "сознание": {
+    "type": "Organ",
+    "english_name": "consciousness",
+    "chunks": [
+      83
+    ]
+  },
+  "сомнамбулизм": {
+    "type": "SideEffect",
+    "english_name": "somnambulism",
+    "chunks": [
+      87
+    ]
+  },
+  "сон": {
+    "type": "Symptom",
+    "english_name": "sleep",
+    "chunks": [
+      102
+    ]
+  },
+  "сонливость": {
+    "type": "SideEffect",
+    "english_name": "drowsiness",
+    "chunks": [
+      13,
+      35,
+      37,
+      43,
+      44,
+      56,
+      83,
+      102
+    ]
+  },
+  "соотношение польза-риск": {
+    "type": "Organ",
+    "english_name": "benefit-risk ratio",
+    "chunks": [
+      18
+    ]
+  },
+  "состояние": {
+    "type": "Symptom",
+    "english_name": "condition",
+    "chunks": [
+      50
+    ]
+  },
+  "соталол": {
+    "type": "ActiveIngredient",
+    "english_name": "sotalol",
+    "chunks": [
+      8
+    ]
+  },
+  "социальная фобия": {
+    "type": "Disease",
+    "english_name": "social phobia",
+    "chunks": [
+      94
+    ]
+  },
+  "социальное тревожное расстройство": {
+    "type": "Disease",
+    "english_name": "social anxiety disorder",
+    "chunks": [
+      2,
+      12,
+      46,
+      68,
+      94
+    ]
+  },
+  "спарфлоксацин": {
+    "type": "ActiveIngredient",
+    "english_name": "sparfloxacin",
+    "chunks": [
+      95
+    ]
+  },
+  "сперма": {
+    "type": "Organ",
+    "english_name": "semen",
+    "chunks": [
+      56,
+      79
+    ]
+  },
+  "спирт поливиниловый": {
+    "type": "ActiveIngredient",
+    "english_name": "polyvinyl alcohol",
+    "chunks": [
+      66,
+      70
+    ]
+  },
+  "спонтанный оргазм": {
+    "type": "SideEffect",
+    "english_name": "spontaneous orgasm",
+    "chunks": [
+      44
+    ]
+  },
+  "спутанность сознания": {
+    "type": "SideEffect",
+    "english_name": "confusion",
+    "chunks": [
+      8,
+      15,
+      56,
+      62,
+      63,
+      86
+    ]
+  },
+  "средний отит": {
+    "type": "Disease",
+    "english_name": "otitis media",
+    "chunks": [
+      87
+    ]
+  },
+  "стероидное средство": {
+    "type": "Drug",
+    "english_name": "steroid",
+    "chunks": [
+      40
+    ]
+  },
+  "стоматит": {
+    "type": "SideEffect",
+    "english_name": "stomatitis",
+    "chunks": [
+      87
+    ]
+  },
+  "страх": {
+    "type": "Symptom",
+    "english_name": "fear",
+    "chunks": [
+      2,
+      46
+    ]
+  },
+  "стрессовая кардиомиопатия": {
+    "type": "Disease",
+    "english_name": "stress cardiomyopathy",
+    "chunks": [
+      16
+    ]
+  },
+  "стрессовое недержание мочи": {
+    "type": "Disease",
+    "english_name": "stress urinary incontinence",
+    "chunks": [
+      34
+    ]
+  },
+  "стрессовое расстройство": {
+    "type": "Disease",
+    "english_name": "stress disorder",
+    "chunks": [
+      81
+    ]
+  },
+  "стридор": {
+    "type": "Symptom",
+    "english_name": "stridor",
+    "chunks": [
+      87
+    ]
+  },
+  "стул": {
+    "type": "Organ",
+    "english_name": "stool",
+    "chunks": [
+      17
+    ]
+  },
+  "судорога": {
+    "type": "Symptom",
+    "english_name": "seizure",
+    "chunks": [
+      4,
+      13,
+      37,
+      52,
+      71,
+      87,
+      96,
+      100
+    ]
+  },
+  "судороги": {
+    "type": "SideEffect",
+    "english_name": "convulsions",
+    "chunks": [
+      15,
+      16,
+      42,
+      44,
+      48,
+      55,
+      62,
+      79,
+      102,
+      107
+    ]
+  },
+  "судорожные припадки": {
+    "type": "Symptom",
+    "english_name": "convulsive seizures",
+    "chunks": [
+      16
+    ]
+  },
+  "судорожный припадок": {
+    "type": "SideEffect",
+    "english_name": "convulsive seizure",
+    "chunks": [
+      13,
+      87
+    ]
+  },
+  "судорожный приступ": {
+    "type": "SideEffect",
+    "english_name": "convulsive seizure",
+    "chunks": [
+      32
+    ]
+  },
+  "суицид": {
+    "type": "SideEffect",
+    "english_name": "suicide",
+    "chunks": [
+      5,
+      27,
+      29,
+      63
+    ]
+  },
+  "суицидальная попытка": {
+    "type": "SideEffect",
+    "english_name": "suicide attempt",
+    "chunks": [
+      6,
+      29,
+      51,
+      97
+    ]
+  },
+  "суицидальное мышление": {
+    "type": "Symptom",
+    "english_name": "suicidal thinking",
+    "chunks": [
+      87
+    ]
+  },
+  "суицидальное поведение": {
+    "type": "SideEffect",
+    "english_name": "suicidal behavior",
+    "chunks": [
+      5,
+      17,
+      28,
+      34,
+      44,
+      49,
+      71,
+      73,
+      74,
+      87,
+      97
+    ]
+  },
+  "суицидальное событие": {
+    "type": "SideEffect",
+    "english_name": "suicidal event",
+    "chunks": [
+      28
+    ]
+  },
+  "суицидальные мысли": {
+    "type": "SideEffect",
+    "english_name": "suicidal thoughts",
+    "chunks": [
+      5,
+      6,
+      15,
+      17,
+      27,
+      28,
+      29,
+      34,
+      44,
+      49,
+      50,
+      51,
+      63,
+      71,
+      74,
+      87,
+      97
+    ]
+  },
+  "суицидальные попытки": {
+    "type": "SideEffect",
+    "english_name": "suicide attempts",
+    "chunks": [
+      50
+    ]
+  },
+  "суксаметония хлорид": {
+    "type": "ActiveIngredient",
+    "english_name": "suxamethonium chloride",
+    "chunks": [
+      52,
+      76
+    ]
+  },
+  "суматриптан": {
+    "type": "ActiveIngredient",
+    "english_name": "sumatriptan",
+    "chunks": [
+      52,
+      76,
+      99
+    ]
+  },
+  "сухость влагалища": {
+    "type": "SideEffect",
+    "english_name": "vaginal dryness",
+    "chunks": [
+      87
+    ]
+  },
+  "сухость во рту": {
+    "type": "SideEffect",
+    "english_name": "dry mouth",
+    "chunks": [
+      6,
+      15,
+      43
+    ]
+  },
+  "сыпь": {
+    "type": "SideEffect",
+    "english_name": "rash",
+    "chunks": [
+      44
+    ]
+  },
+  "таблетка": {
+    "type": "Drug",
+    "english_name": "tablet",
+    "chunks": [
+      45,
+      56,
+      67,
+      105,
+      107,
+      113,
+      115
+    ]
+  },
+  "таблетка, покрытая пленочной оболочкой": {
+    "type": "Drug",
+    "english_name": "film-coated tablet",
+    "chunks": [
+      70,
+      93
+    ]
+  },
+  "тальк": {
+    "type": "ActiveIngredient",
+    "english_name": "talc",
+    "chunks": [
+      19,
+      22,
+      66,
+      70,
+      114
+    ]
+  },
+  "тамоксифен": {
+    "type": "ActiveIngredient",
+    "english_name": "tamoxifen",
+    "chunks": [
+      48,
+      52
+    ]
+  },
+  "тапентадол": {
+    "type": "ActiveIngredient",
+    "english_name": "tapentadol",
+    "chunks": [
+      7
+    ]
+  },
+  "тахикардия": {
+    "type": "SideEffect",
+    "english_name": "tachycardia",
+    "chunks": [
+      8,
+      26,
+      37,
+      44,
+      87
+    ]
+  },
+  "тахипноэ": {
+    "type": "Symptom",
+    "english_name": "tachypnea",
+    "chunks": [
+      10
+    ]
+  },
+  "телапревир": {
+    "type": "Drug",
+    "english_name": "telaprevir",
+    "chunks": [
+      76
+    ]
+  },
+  "телитромицин": {
+    "type": "Drug",
+    "english_name": "telithromycin",
+    "chunks": [
+      76
+    ]
+  },
+  "тело": {
+    "type": "Organ",
+    "english_name": "body",
+    "chunks": [
+      62
+    ]
+  },
+  "темная моча": {
+    "type": "Symptom",
+    "english_name": "dark urine",
+    "chunks": [
+      16
+    ]
+  },
+  "теофиллин": {
+    "type": "ActiveIngredient",
+    "english_name": "theophylline",
+    "chunks": [
+      39
+    ]
+  },
+  "терапевтическая неэффективность": {
+    "type": "SideEffect",
+    "english_name": "therapeutic failure",
+    "chunks": [
+      36,
+      112
+    ]
+  },
+  "терапия": {
+    "type": "Drug",
+    "english_name": "therapy",
+    "chunks": [
+      2,
+      10
+    ]
+  },
+  "тиклопидин": {
+    "type": "ActiveIngredient",
+    "english_name": "ticlopidine",
+    "chunks": [
+      99
+    ]
+  },
+  "тинит": {
+    "type": "Symptom",
+    "english_name": "tinnitus",
+    "chunks": [
+      64
+    ]
+  },
+  "тиоридазин": {
+    "type": "ActiveIngredient",
+    "english_name": "thioridazine",
+    "chunks": [
+      8,
+      47,
+      52,
+      100
+    ]
+  },
+  "титана диоксид": {
+    "type": "ActiveIngredient",
+    "english_name": "titanium dioxide",
+    "chunks": [
+      19,
+      22,
+      66,
+      70,
+      114
+    ]
+  },
+  "токсический эпидермальный некролиз": {
+    "type": "Disease",
+    "english_name": "toxic epidermal necrolysis",
+    "chunks": [
+      62,
+      86,
+      87
+    ]
+  },
+  "токсичность": {
+    "type": "SideEffect",
+    "english_name": "toxicity",
+    "chunks": [
+      41
+    ]
+  },
+  "толбутамид": {
+    "type": "ActiveIngredient",
+    "english_name": "tolbutamide",
+    "chunks": [
+      76
+    ]
+  },
+  "толтеродин": {
+    "type": "ActiveIngredient",
+    "english_name": "tolterodine",
+    "chunks": [
+      40
+    ]
+  },
+  "тошнота": {
+    "type": "SideEffect",
+    "english_name": "nausea",
+    "chunks": [
+      8,
+      15,
+      26,
+      35,
+      43,
+      53,
+      63,
+      76,
+      85,
+      86,
+      88,
+      107,
+      109
+    ]
+  },
+  "травматическое переживание": {
+    "type": "Symptom",
+    "english_name": "traumatic experience",
+    "chunks": [
+      69
+    ]
+  },
+  "трамадол": {
+    "type": "ActiveIngredient",
+    "english_name": "tramadol",
+    "chunks": [
+      7,
+      39,
+      52,
+      76,
+      99,
+      100
+    ]
+  },
+  "транилципромин": {
+    "type": "ActiveIngredient",
+    "english_name": "tranylcypromine",
+    "chunks": [
+      99
+    ]
+  },
+  "транспортное средство": {
+    "type": "Entity",
+    "english_name": "vehicle",
+    "chunks": [
+      80
+    ]
+  },
+  "тревога": {
+    "type": "Symptom",
+    "english_name": "anxiety",
+    "chunks": [
+      34,
+      35,
+      44,
+      49
+    ]
+  },
+  "тревожная мысль": {
+    "type": "Symptom",
+    "english_name": "anxious thought",
+    "chunks": [
+      29
+    ]
+  },
+  "тревожное возбуждение": {
+    "type": "Symptom",
+    "english_name": "anxious agitation",
+    "chunks": [
+      83,
+      85,
+      86,
+      88
+    ]
+  },
+  "тревожное расстройство": {
+    "type": "Disease",
+    "english_name": "anxiety disorder",
+    "chunks": [
+      1,
+      2,
+      5,
+      6,
+      9,
+      12,
+      46,
+      49,
+      68,
+      71,
+      73,
+      74,
+      94
+    ]
+  },
+  "тревожность": {
+    "type": "SideEffect",
+    "english_name": "anxiety",
+    "chunks": [
+      15,
+      46,
+      51,
+      69,
+      85,
+      87,
+      88,
+      109
+    ]
+  },
+  "тремор": {
+    "type": "SideEffect",
+    "english_name": "tremor",
+    "chunks": [
+      35,
+      42,
+      44,
+      50,
+      51,
+      52,
+      55,
+      62,
+      63,
+      79,
+      83,
+      85,
+      88,
+      102,
+      107,
+      109
+    ]
+  },
+  "тризм": {
+    "type": "Symptom",
+    "english_name": "trismus",
+    "chunks": [
+      44,
+      87
+    ]
+  },
+  "триптаны": {
+    "type": "ActiveIngredient",
+    "english_name": "triptans",
+    "chunks": [
+      7,
+      26,
+      39,
+      52
+    ]
+  },
+  "триптофан": {
+    "type": "ActiveIngredient",
+    "english_name": "tryptophan",
+    "chunks": [
+      7,
+      39,
+      52,
+      99
+    ]
+  },
+  "трициклический антидепрессант": {
+    "type": "ActiveIngredient",
+    "english_name": "tricyclic antidepressant",
+    "chunks": [
+      7,
+      26,
+      39,
+      40,
+      48,
+      52,
+      95,
+      100
+    ]
+  },
+  "триэтилцитрат": {
+    "type": "ActiveIngredient",
+    "english_name": "triethyl citrate",
+    "chunks": [
+      22
+    ]
+  },
+  "тромб": {
+    "type": "Disease",
+    "english_name": "thrombus",
+    "chunks": [
+      4
+    ]
+  },
+  "тромбоцитопения": {
+    "type": "SideEffect",
+    "english_name": "thrombocytopenia",
+    "chunks": [
+      64,
+      87
+    ]
+  },
+  "тромбоциты": {
+    "type": "Organ",
+    "english_name": "platelets",
+    "chunks": [
+      17,
+      29
+    ]
+  },
+  "трудностей с кормлением": {
+    "type": "Symptom",
+    "english_name": "feeding difficulties",
+    "chunks": [
+      10,
+      55
+    ]
+  },
+  "трудности в положении сидя или стоя": {
+    "type": "SideEffect",
+    "english_name": "difficulty sitting or standing",
+    "chunks": [
+      97
+    ]
+  },
+  "трудности при кормлении": {
+    "type": "Symptom",
+    "english_name": "feeding difficulties",
+    "chunks": [
+      42
+    ]
+  },
+  "трудности с кормлением": {
+    "type": "Symptom",
+    "english_name": "feeding difficulties",
+    "chunks": [
+      79
+    ]
+  },
+  "трудность с кормлением": {
+    "type": "SideEffect",
+    "english_name": "feeding difficulty",
+    "chunks": [
+      102
+    ]
+  },
+  "туберкулез": {
+    "type": "Disease",
+    "english_name": "tuberculosis",
+    "chunks": [
+      52
+    ]
+  },
+  "тэн": {
+    "type": "Disease",
+    "english_name": "TEN",
+    "chunks": [
+      86
+    ]
+  },
+  "тяжелая кожная реакция": {
+    "type": "SideEffect",
+    "english_name": "severe cutaneous reaction",
+    "chunks": [
+      87
+    ]
+  },
+  "тяжелое заболевание печени": {
+    "type": "Disease",
+    "english_name": "severe liver disease",
+    "chunks": [
+      58
+    ]
+  },
+  "тяжелое заболевание почек": {
+    "type": "Disease",
+    "english_name": "severe kidney disease",
+    "chunks": [
+      58
+    ]
+  },
+  "угнетение дыхания": {
+    "type": "SideEffect",
+    "english_name": "respiratory depression",
+    "chunks": [
+      102
+    ]
+  },
+  "удлинение интервала qt": {
+    "type": "SideEffect",
+    "english_name": "QT interval prolongation",
+    "chunks": [
+      48,
+      87,
+      111
+    ]
+  },
+  "улица фабрициуса": {
+    "type": "Organ",
+    "english_name": "Fabriciusa Street",
+    "chunks": [
+      116
+    ]
+  },
+  "упаковка": {
+    "type": "Organ",
+    "english_name": "packaging",
+    "chunks": [
+      20
+    ]
+  },
+  "усталость": {
+    "type": "SideEffect",
+    "english_name": "fatigue",
+    "chunks": [
+      5,
+      9,
+      15,
+      35,
+      62
+    ]
+  },
+  "ухудшение качества спермы": {
+    "type": "SideEffect",
+    "english_name": "reduced semen quality",
+    "chunks": [
+      87
+    ]
+  },
+  "учащенное дыхание": {
+    "type": "Symptom",
+    "english_name": "rapid breathing",
+    "chunks": [
+      78,
+      87,
+      102
+    ]
+  },
+  "учащенное сердцебиение": {
+    "type": "Symptom",
+    "english_name": "palpitations",
+    "chunks": [
+      13,
+      44,
+      50,
+      62,
+      63,
+      86,
+      87,
+      109
+    ]
+  },
+  "фамотидин": {
+    "type": "ActiveIngredient",
+    "english_name": "famotidine",
+    "chunks": [
+      41
+    ]
+  },
+  "фармаконадзор": {
+    "type": "Organ",
+    "english_name": "pharmacovigilance",
+    "chunks": [
+      18,
+      65
+    ]
+  },
+  "фенелзин": {
+    "type": "ActiveIngredient",
+    "english_name": "phenelzine",
+    "chunks": [
+      99
+    ]
+  },
+  "фенитоин": {
+    "type": "ActiveIngredient",
+    "english_name": "phenytoin",
+    "chunks": [
+      52,
+      76
+    ]
+  },
+  "фенобарбитал": {
+    "type": "ActiveIngredient",
+    "english_name": "phenobarbital",
+    "chunks": [
+      39,
+      52,
+      76
+    ]
+  },
+  "фенотиазин": {
+    "type": "ActiveIngredient",
+    "english_name": "phenothiazine",
+    "chunks": [
+      95
+    ]
+  },
+  "фенпрокумон": {
+    "type": "ActiveIngredient",
+    "english_name": "phenprocoumon",
+    "chunks": [
+      100
+    ]
+  },
+  "фентанил": {
+    "type": "ActiveIngredient",
+    "english_name": "fentanyl",
+    "chunks": [
+      7,
+      52,
+      76
+    ]
+  },
+  "ферменты печени": {
+    "type": "Organ",
+    "english_name": "liver enzymes",
+    "chunks": [
+      17
+    ]
+  },
+  "фертильность": {
+    "type": "Organ",
+    "english_name": "fertility",
+    "chunks": [
+      41,
+      49,
+      56,
+      63,
+      72,
+      79,
+      88,
+      111
+    ]
+  },
+  "физическое развитие": {
+    "type": "Entity",
+    "english_name": "physical development",
+    "chunks": [
+      75
+    ]
+  },
+  "флекаинид": {
+    "type": "ActiveIngredient",
+    "english_name": "flecainide",
+    "chunks": [
+      40,
+      52,
+      76,
+      100
+    ]
+  },
+  "флувоксамин": {
+    "type": "ActiveIngredient",
+    "english_name": "fluvoxamine",
+    "chunks": [
+      31,
+      39,
+      76,
+      99
+    ]
+  },
+  "флуконазол": {
+    "type": "Drug",
+    "english_name": "fluconazole",
+    "chunks": [
+      76,
+      99
+    ]
+  },
+  "флуоксетин": {
+    "type": "ActiveIngredient",
+    "english_name": "fluoxetine",
+    "chunks": [
+      76
+    ]
+  },
+  "фолликулярная сыпь": {
+    "type": "SideEffect",
+    "english_name": "follicular rash",
+    "chunks": [
+      87
+    ]
+  },
+  "фосампренавир": {
+    "type": "ActiveIngredient",
+    "english_name": "fosamprenavir",
+    "chunks": [
+      52
+    ]
+  },
+  "фотосенсибилизация": {
+    "type": "SideEffect",
+    "english_name": "photosensitization",
+    "chunks": [
+      44,
+      87
+    ]
+  },
+  "фотофобия": {
+    "type": "SideEffect",
+    "english_name": "photophobia",
+    "chunks": [
+      87
+    ]
+  },
+  "фоточувствительность": {
+    "type": "SideEffect",
+    "english_name": "photosensitivity",
+    "chunks": [
+      64
+    ]
+  },
+  "фруктоза": {
+    "type": "ActiveIngredient",
+    "english_name": "fructose",
+    "chunks": [
+      38
+    ]
+  },
+  "химиотерапия": {
+    "type": "ActiveIngredient",
+    "english_name": "chemotherapy",
+    "chunks": [
+      76
+    ]
+  },
+  "хинидин": {
+    "type": "ActiveIngredient",
+    "english_name": "quinidine",
+    "chunks": [
+      8
+    ]
+  },
+  "холестерин": {
+    "type": "Organ",
+    "english_name": "cholesterol",
+    "chunks": [
+      17,
+      36,
+      52
+    ]
+  },
+  "холодная кожа": {
+    "type": "Symptom",
+    "english_name": "cold skin",
+    "chunks": [
+      79
+    ]
+  },
+  "холодный пот": {
+    "type": "SideEffect",
+    "english_name": "cold sweat",
+    "chunks": [
+      44
+    ]
+  },
+  "хореоатетоз": {
+    "type": "SideEffect",
+    "english_name": "choreoathetosis",
+    "chunks": [
+      87
+    ]
+  },
+  "хрипы": {
+    "type": "Symptom",
+    "english_name": "wheezing",
+    "chunks": [
+      16
+    ]
+  },
+  "хронический болевой синдром": {
+    "type": "Disease",
+    "english_name": "chronic pain syndrome",
+    "chunks": [
+      52
+    ]
+  },
+  "хроническое заболевание легких": {
+    "type": "Disease",
+    "english_name": "chronic lung disease",
+    "chunks": [
+      87
+    ]
+  },
+  "целекоксиб": {
+    "type": "ActiveIngredient",
+    "english_name": "celecoxib",
+    "chunks": [
+      48,
+      52
+    ]
+  },
+  "целлюлоза микрокристаллическая": {
+    "type": "ActiveIngredient",
+    "english_name": "microcrystalline cellulose",
+    "chunks": [
+      70,
+      114
+    ]
+  },
+  "центральная нервная система": {
+    "type": "Organ",
+    "english_name": "central nervous system",
+    "chunks": [
+      39,
+      87
+    ]
+  },
+  "цианоз": {
+    "type": "Symptom",
+    "english_name": "cyanosis",
+    "chunks": [
+      10,
+      102
+    ]
+  },
+  "цианоз губ": {
+    "type": "SideEffect",
+    "english_name": "cyanosis of the lips",
+    "chunks": [
+      55
+    ]
+  },
+  "цианоз кожи": {
+    "type": "SideEffect",
+    "english_name": "skin cyanosis",
+    "chunks": [
+      55
+    ]
+  },
+  "циметидин": {
+    "type": "ActiveIngredient",
+    "english_name": "cimetidine",
+    "chunks": [
+      76,
+      99
+    ]
+  },
+  "ципрогептадин": {
+    "type": "ActiveIngredient",
+    "english_name": "cyproheptadine",
+    "chunks": [
+      37
+    ]
+  },
+  "ципрофлоксацин": {
+    "type": "ActiveIngredient",
+    "english_name": "ciprofloxacin",
+    "chunks": [
+      31
+    ]
+  },
+  "циталопрам": {
+    "type": "ActiveIngredient",
+    "english_name": "citalopram",
+    "chunks": [
+      103
+    ]
+  },
+  "частота сердечных сокращений": {
+    "type": "Symptom",
+    "english_name": "heart rate",
+    "chunks": [
+      32,
+      36,
+      72
+    ]
+  },
+  "частый плач": {
+    "type": "Symptom",
+    "english_name": "frequent crying",
+    "chunks": [
+      79
+    ]
+  },
+  "членовредительство": {
+    "type": "SideEffect",
+    "english_name": "self-harm",
+    "chunks": [
+      27
+    ]
+  },
+  "чувство": {
+    "type": "Symptom",
+    "english_name": "feeling",
+    "chunks": [
+      29
+    ]
+  },
+  "чувство дурноты": {
+    "type": "Symptom",
+    "english_name": "feeling faint",
+    "chunks": [
+      87
+    ]
+  },
+  "чувство перевозбуждения": {
+    "type": "Symptom",
+    "english_name": "feeling overexcited",
+    "chunks": [
+      16
+    ]
+  },
+  "шелушение кожи": {
+    "type": "SideEffect",
+    "english_name": "skin peeling",
+    "chunks": [
+      62
+    ]
+  },
+  "шизофрения": {
+    "type": "Disease",
+    "english_name": "schizophrenia",
+    "chunks": [
+      71,
+      76,
+      100
+    ]
+  },
+  "шок": {
+    "type": "Disease",
+    "english_name": "shock",
+    "chunks": [
+      96
+    ]
+  },
+  "шум в ушах": {
+    "type": "SideEffect",
+    "english_name": "ringing in the ears",
+    "chunks": [
+      64
+    ]
+  },
+  "щелочная фосфатаза": {
+    "type": "ActiveIngredient",
+    "english_name": "alkaline phosphatase",
+    "chunks": [
+      44
+    ]
+  },
+  "щитовидная железа": {
+    "type": "Organ",
+    "english_name": "thyroid gland",
+    "chunks": [
+      44
+    ]
+  },
+  "эйфория": {
+    "type": "SideEffect",
+    "english_name": "euphoria",
+    "chunks": [
+      4,
+      87
+    ]
+  },
+  "экстрапирамидные нарушения": {
+    "type": "SideEffect",
+    "english_name": "extrapyramidal disorders",
+    "chunks": [
+      44
+    ]
+  },
+  "электрокардиограмма": {
+    "type": "Organ",
+    "english_name": "electrocardiogram",
+    "chunks": [
+      48,
+      72,
+      87,
+      111
+    ]
+  },
+  "электрокардиография": {
+    "type": "Organ",
+    "english_name": "electrocardiography",
+    "chunks": [
+      95
+    ]
+  },
+  "электросудорожная терапия": {
+    "type": "Drug",
+    "english_name": "electroconvulsive therapy",
+    "chunks": [
+      48,
+      72,
+      96
+    ]
+  },
+  "эмоциональная лабильность": {
+    "type": "SideEffect",
+    "english_name": "emotional lability",
+    "chunks": [
+      51,
+      109
+    ]
+  },
+  "эмоциональное развитие": {
+    "type": "Entity",
+    "english_name": "emotional development",
+    "chunks": [
+      75
+    ]
+  },
+  "эмоциональные лабильность": {
+    "type": "SideEffect",
+    "english_name": "emotional lability",
+    "chunks": [
+      51
+    ]
+  },
+  "эндокринная система": {
+    "type": "Organ",
+    "english_name": "endocrine system",
+    "chunks": [
+      44
+    ]
+  },
+  "эноксацин": {
+    "type": "ActiveIngredient",
+    "english_name": "enoxacin",
+    "chunks": [
+      31
+    ]
+  },
+  "эозинофильная пневмония": {
+    "type": "Disease",
+    "english_name": "eosinophilic pneumonia",
+    "chunks": [
+      87
+    ]
+  },
+  "эпилепсия": {
+    "type": "Disease",
+    "english_name": "epilepsy",
+    "chunks": [
+      4,
+      48,
+      52,
+      71,
+      76,
+      96
+    ]
+  },
+  "эритематозная сыпь": {
+    "type": "SideEffect",
+    "english_name": "erythematous rash",
+    "chunks": [
+      62
+    ]
+  },
+  "эритромицин": {
+    "type": "ActiveIngredient",
+    "english_name": "erythromycin",
+    "chunks": [
+      8,
+      76,
+      95
+    ]
+  },
+  "эсциталопрам": {
+    "type": "ActiveIngredient",
+    "english_name": "escitalopram",
+    "chunks": [
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      109,
+      111,
+      114,
+      115
+    ]
+  },
+  "этилцеллюлоза": {
+    "type": "ActiveIngredient",
+    "english_name": "ethylcellulose",
+    "chunks": [
+      19
+    ]
+  },
+  "этодолак": {
+    "type": "ActiveIngredient",
+    "english_name": "etodolac",
+    "chunks": [
+      48,
+      52
+    ]
+  },
+  "язва желудка": {
+    "type": "Disease",
+    "english_name": "gastric ulcer",
+    "chunks": [
+      76,
+      99
+    ]
+  },
+  "язва полости рта": {
+    "type": "SideEffect",
+    "english_name": "oral ulcer",
+    "chunks": [
+      87
+    ]
+  },
+  "язва языка": {
+    "type": "SideEffect",
+    "english_name": "tongue ulcer",
+    "chunks": [
+      87
+    ]
+  },
+  "язык": {
+    "type": "Organ",
+    "english_name": "tongue",
+    "chunks": [
+      62,
+      86
+    ]
+  },
+  "яркие сновидения": {
+    "type": "SideEffect",
+    "english_name": "vivid dreams",
+    "chunks": [
+      109
+    ]
+  }
+}

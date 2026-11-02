@@ -1,0 +1,33 @@
+====================================================================================================
+ЧИСТКА edges.json
+====================================================================================================
+рёбер было:                 550
+удалено (нет нод/вырезаны): 0
+удалено TREATS без показаний: 9 из 52
+рёбер осталось:             541
+
+по предикатам после чистки:
+  CAUSES           320
+  INTERACTS_WITH   172
+  TREATS           43
+  CONTAINS         6
+
+--- УДАЛЕНО TREATS БЕЗ ИНДИКАЦИОННОЙ ЦИТАТЫ (9) ---
+  antidepressant -> depression
+    разделы=['Общие сведения']; quote=the mechanism of action of antidepressants is not completely understood
+  bupropion -> depression
+    разделы=['Взаимодействие с другими препаратами']; quote=bupropion for depression
+  escitalopram -> hepatic impairment
+    разделы=['Меры предосторожности']; quote=in patients with mild or moderate hepatic impairment, the initial dose is 5 mg per day
+  escitalopram -> renal impairment
+    разделы=['Меры предосторожности']; quote=no dose adjustment is required in mild or moderate renal impairment
+  mefloquine -> malaria
+    разделы=['Взаимодействие с другими препаратами']; quote=mefloquine for malaria
+  paroxetine -> epilepsy
+    разделы=['Меры предосторожности']; quote=you have epilepsy or have ever had a seizure
+  paroxetine -> hepatic impairment
+    разделы=['Особые группы пациентов']; quote=if you have liver or kidney problems, your doctor will select a lower dose of paroxetine
+  paroxetine -> renal impairment
+    разделы=['Особые группы пациентов']; quote=if you have liver or kidney problems, your doctor will select a lower dose of paroxetine
+  venlafaxine -> anxiety disorder
+    разделы=['Меры предосторожности']; quote=you are depressed or have an anxiety disorder

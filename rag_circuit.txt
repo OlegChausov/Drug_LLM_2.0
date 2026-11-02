@@ -1,0 +1,25 @@
+question
+   ↓
+extract_query(question) → {entities, relation_types}   # ОДИН LLM-вызов на вопрос
+   ├─ entities_for_web        # для возможного веба
+   └─ build_context_async(question, query=N)   # NER переиспользуется, LLM не зовётся
+        ├─ retrieve_chunks(question) → chunks   (параллельно с NER)
+        └─ get_graph_expansion(entities, types) → edges + graph chunks
+           # types=[] от NER → граф не используем (эвристика по словам НЕ включается,
+           #   см. rag.resolve_relation_types; types=None — только legacy-вызовы)
+   ↓
+rag_context
+   ↓
+history_block = format_history_block(session)   # последние N реплик, читается из _history_store
+   ↓
+draft = generate(history_block + rag_context)
+   ↓
+Answer Grader(question, rag_context, draft)     # градер видит только свежий контекст
+   ├─ supported=true  → стрим draft → дописать пару в память → END
+   └─ supported=false → web_search(entities_for_web) → web_context
+                          ↓
+                       draft2 = generate(history_block + web_context)
+                          ↓
+                       Answer Grader(question, web_context, draft2)
+                          ├─ true  → стрим draft2 → дописать пару в память → END
+                          └─ false → FALLBACK_MESSAGE → дописать пару в память → END

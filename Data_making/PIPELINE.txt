@@ -1,0 +1,220 @@
+================================================================================
+ETL-ПАЙПЛАЙН ГРАФА ЗНАНИЙ  (папка Data_making)
+================================================================================
+
+НАЗНАЧЕНИЕ
+--------------------------------------------------------------------------------
+Превращает сырые тексты инструкций к лекарствам в граф знаний:
+тексты -> чанки -> ноды -> канонизация -> рёбра -> чистка -> Neo4j (граф)
++ Qdrant (вектора) -> публикация базы на Hugging Face.
+
+Результат используется приложением из LLM_app: Qdrant даёт тексты чанков,
+Neo4j — типизированные связи между сущностями вопроса.
+
+
+СХЕМА ГРАФА (актуальная, её ждёт LLM_app/rag.py)
+--------------------------------------------------------------------------------
+Узлы:  :Entity {english_name, name, type, aliases, chunk_ids, documents,
+                mentions}
+       + метка типа: :Drug :DrugClass :Condition :Symptom :SideEffect
+                     :Substance :Enzyme :Measurement :Procedure
+
+Рёбра: настоящие типы Neo4j (НЕ :RELATION + r.type)
+       CONTAINS        класс ⊃ препарат, класс ⊃ подкласс
+       TREATS          препарат/класс лечит болезнь/симптом (по показаниям)
+       CAUSES          препарат/класс вызывает побочку/симптом/состояние
+       INTERACTS_WITH  препарат/вещество/класс ↔ препарат/вещество/класс
+       свойства: chunk_ids, documents, quotes, confidence, fallback
+
+id точки в Qdrant = id чанка, поэтому chunk_ids ребра напрямую превращаются
+в тексты фрагментов инструкции.
+
+
+СТРУКТУРА ПАПОК
+--------------------------------------------------------------------------------
+storage/                базы данных в готовом виде (монтируется в контейнеры)
+    neo4j_data/         данные Neo4j (граф)
+    qdrant_collections/ данные Qdrant (вектора)
+    .ready              маркер: storage уже скачан, инициализацию пропустить
+
+Data_making/
+    raw_and_json_data/  исходные тексты
+    output/             отчёты (clean_report, edges_filter_report)
+    node_cache/         кеш извлечения нод, режим v1 (бренд = отдельная нода)
+    node_cache_brandless/  кеш извлечения нод, режим brandless (бренд → МНН)
+    canonical_cache/    кеш канонизации (ответы DeepSeek)
+    edge_cache/         кеш извлечения рёбер по чанкам
+    *.py                скрипты шагов
+    PIPELINE.txt        этот файл
+
+LLM_app/                рантайм приложения (RAG, NER, градеры, UI)
+
+
+ШАГИ ПАЙПЛАЙНА
+--------------------------------------------------------------------------------
+ШАГ 1  chunk_maker.py
+       Вход : raw_and_json_data/real_data.json
+       Выход: чанки в Qdrant-коллекции "drugs" (id, document, section, text,
+              english_text). Нарезка по границам предложений (1400-1500).
+
+ШАГ 2  (внешний) перевод чанков на английский
+       Результат — payload-поле english_text. Именно его видит модель при
+       извлечении нод и рёбер; цитаты (quote) проверяются как точная
+       подстрока этого текста.
+
+ШАГ 3  test_extract_nodes.py
+       Вход : Qdrant (все чанки с english_text)
+       Выход: node_cache*/<chunk_id>.json {chunk_id, prompt_version, entities,
+              rejected}
+       Модель извлекает сущности с нуля по таксономии. Два режима:
+         --prompt v1        (по умолчанию) бренд — отдельный тип brand;
+         --prompt brandless бренда как типа нет: Alventa → venlafaxine,
+                            Duxet → duloxetine, Sertralin-LF → sertraline.
+       Кеш раздельный (PROMPT_CACHE_DIRS), версия промпта пишется в каждый
+       файл: смена режима не подмешивает старые ответы.
+       Флаги: --target, --workers, --max-chunks 116, --no-cache.
+
+       Перепрогон всех 116 чанков в brandless-режиме (плановый, платный):
+         set NODE_PROMPT=brandless
+         .venv\Scripts\python.exe Data_making/test_extract_nodes.py --no-cache
+       Дальше в ЭТОМ ЖЕ окне (переменная наследуется скриптами ниже):
+         .venv\Scripts\python.exe Data_making/analyze_nodes.py
+         .venv\Scripts\python.exe Data_making/canonicalize_nodes.py
+         .venv\Scripts\python.exe Data_making/merge_brands.py
+
+ШАГ 4  analyze_nodes.py
+       Читает кеш нод и печатает разбор: дубли после нормализации,
+       дженерик-имена, конфликты типов, одноразовые ноды, списки
+       brand/enzyme/measurement. Ничего не меняет и не вызывает API.
+
+ШАГ 5  canonicalize_nodes.py
+       Вход : node_cache* + canonical_cache
+       Выход: canonical_nodes.json {type, aliases, mentions, chunks,
+              documents, filtered_nodes, mapping}
+       Модель приводит варианты к одному термину, расшифровывает аббревиатуры,
+       сливает торговые названия в МНН, разрешает конфликты типов по разделу
+       листовки. Ответы кешируются: повторный прогон бесплатен.
+       В конце детерминированно вырезаются substance-ноды из
+       node_filters.DROP_NODES (placebo, food, sucrose, 5-hydroxy metabolite,
+       noradrenaline, serotonin) — причины пишутся в filtered_nodes.
+
+ШАГ 6  merge_brands.py
+       Переносит остатки brand-нод в препараты (алиасы, чанки, документы,
+       рёбра). В brandless-режиме обычно нечего переносить: шаг остаётся
+       идемпотентным и безопасным.
+
+ШАГ 7  extract_edges.py
+       Вход : canonical_nodes.json + node_cache + Qdrant
+       Выход: edges.json (source, predicate, target, типы, chunk_ids,
+              documents, quotes, confidence, fallback)
+       Кандидаты для чанка — только канонические ноды этого чанка: новых
+       сущностей извлечение не создаёт. Валидация: имена из кандидатов,
+       предикат из четырёх, совместимость типов, quote — точная подстрока,
+       без self-loop, INTERACTS_WITH канонизируется по порядку имён.
+       TREATS дополнительно проверяется по индикационной цитате
+       (edge_filters.py): раздел «Показания к применению» либо предложение
+       с маркером показания. Проверка применяется и к кешу.
+       Флаги: --workers, --max-chunks, --no-cache, --dry-run.
+
+ШАГ 8  filter_edges.py  (офлайн-чистка готового edges.json)
+       Вход : edges.json + canonical_nodes.json + Qdrant
+       Выход: edges.json (перезапись) + output/edges_filter_report.txt
+       Убирает рёбра с нодами, вырезанными node_filters, и TREATS без
+       индикационной цитаты. API не вызывается, поэтому чистку можно делать
+       на уже собранном графе: 52 TREATS -> 43 (удалено 9 ложных).
+       Флаг: --dry-run.
+
+ШАГ 9  validate_edges.py
+       Структурная проверка без API: ноды существуют, типы совпадают,
+       матрица предикатов, chunk_ids в Qdrant, confidence, quote в тексте,
+       дубли, симметричные INTERACTS_WITH, TREATS с индикационной цитатой,
+       отсутствие вырезанных нод, число нод без рёбер.
+
+ШАГ 10 load_graph.py
+       Вход : canonical_nodes.json + edges.json
+       Выход: узлы :Entity (+метки типов) и рёбра CONTAINS/TREATS/CAUSES/
+              INTERACTS_WITH в Neo4j.
+       Внутри: схема (constraint на english_name, индексы), пропуск нод из
+       node_filters, отчёт по меткам и типам рёбер.
+       Флаги: --wipe (снести :Entity), --nodes-only, --edges-only, --dry-run.
+
+ШАГ 11 upload_neo4j_hf.py
+       Вход : слепок каталога neo4j_data
+       Выход: dataset OlegChausov/drug-llm-storage на Hugging Face
+       Требуется HF_TOKEN в .env. Заливать только копию, снятую при
+       остановленном Neo4j.
+
+
+ФАЙЛЫ ДАННЫХ
+--------------------------------------------------------------------------------
+canonical_nodes.json            канонические ноды (397 после чистки)
+edges.json                      рёбра после фильтров (541; TREATS 43)
+canonical_entities.json         старый справочник 868 сущностей (шаг 2
+                                исторического пайплайна, для новых скриптов
+                                не используется)
+output/edges_filter_report.txt  что и почему удалено из edges.json
+output/clean_report.txt         отчёт старой чистки relations.json
+node_cache*/<id>.json            ответы модели по чанкам (+prompt_version)
+canonical_cache/<hash>.json     ответы канонизации
+edge_cache/<id>.json            рёбра по чанкам (+candidates, prompt_version)
+
+
+ПОЛНЫЙ ПРОГОН
+--------------------------------------------------------------------------------
+  # 1. чанки в Qdrant (осторожно: пересоздаёт коллекцию)
+  python Data_making/chunk_maker.py
+
+  # 2-3. ноды (платно; кеш делает повторный запуск бесплатным)
+  python Data_making/test_extract_nodes.py --no-cache
+
+  # 4-6. разбор, канонизация, бренды (бесплатно при готовом кеше)
+  python Data_making/analyze_nodes.py
+  python Data_making/canonicalize_nodes.py
+  python Data_making/merge_brands.py
+
+  # 7. рёбра (платно)
+  python Data_making/extract_edges.py
+
+  # 8-9. чистка и проверка (бесплатно)
+  python Data_making/filter_edges.py
+  python Data_making/validate_edges.py
+
+  # 10. заливка в Neo4j (перезапись :Entity)
+  python Data_making/load_graph.py --wipe
+
+  # 11. публикация снимка базы
+  #    остановить Neo4j, скопировать storage/neo4j_data, запустить Neo4j, затем:
+  python Data_making/upload_neo4j_hf.py --src <копия>
+
+
+ОБСЛУЖИВАНИЕ
+--------------------------------------------------------------------------------
+  python Data_making/analyze_nodes.py             # что в кеше нод
+  python Data_making/validate_edges.py            # что в edges.json
+  python Data_making/filter_edges.py --dry-run    # что удалит чистка
+  python Data_making/load_graph.py --dry-run      # что будет залито
+
+
+ПРАВИЛА И ГРАБЛИ
+--------------------------------------------------------------------------------
+1. Узел — :Entity с уникальным english_name; метка типа — вторая метка.
+   LLM_app/rag.py ищет узлы по english_name и aliases, рёбра — по type(r).
+   Старый граф (:NER + :RELATION с r.type) несовместим: перезалить.
+2. id точки в Qdrant = id чанка. chunk_ids из рёбер — это тексты фрагментов.
+3. load_graph.py --wipe удаляет ВСЕ :Entity. Выполнять осознанно; граф
+   полностью восстанавливается из canonical_nodes.json + edges.json.
+4. TREATS без индикационной цитаты — ошибка, а не факт: меры
+   предосторожности, дозирование и описание болезни показанием не являются.
+   Правило одно для extract_edges.py, filter_edges.py и validate_edges.py
+   (Data_making/edge_filters.py).
+5. Ноды из node_filters.DROP_NODES не попадают ни в canonical_nodes.json,
+   ни в Neo4j. Добавлять туда новые имена — единственный способ убрать шум
+   на всех шагах сразу.
+6. Ключи (DEEPSEEK_API_KEY, HF_TOKEN, NEO4J_PASSWORD) берутся из .env в корне.
+   В коде ключей быть не должно.
+7. Прогон извлечения дешевле запускать в ночное окно DeepSeek
+   (16:30-00:30 UTC = 19:30-03:30 по Минску).
+8. После любого перепрогона нод или рёбер граф в Neo4j устаревает:
+   filter_edges.py -> validate_edges.py -> load_graph.py --wipe.
+9. Кеш нод привязан к версии промпта: переключение v1/brandless не смешивает
+   ответы, но и не переиспользует их — brandless-прогон стоит полных денег.
