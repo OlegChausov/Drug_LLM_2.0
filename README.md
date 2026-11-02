@@ -119,7 +119,8 @@ browser → app:8000 → Qdrant (chunks)
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/OlegChausov/Drug_LLM.git Drug_LLM_2.0
+# репозиторий приватный: git запросит логин и токен с доступом к нему
+git clone https://github.com/OlegChausov/Drug_LLM_2.0.git
 cd Drug_LLM_2.0
 ```
 
