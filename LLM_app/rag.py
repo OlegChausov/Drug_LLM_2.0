@@ -30,6 +30,10 @@ from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
 from neo4j import GraphDatabase
 
+import os
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 load_dotenv()
 
 # --- Настройки (из .env, с дефолтами) ---
@@ -57,8 +61,11 @@ _neo4j_driver = None
 def get_embed_model():
     global _embed_model
     if _embed_model is None:
-        print("📦 Загрузка модели эмбеддингов...")
-        _embed_model = SentenceTransformer(EMBED_MODEL_NAME)
+        print("📦 Загрузка модели эмбеддингов (ONNX, local)...")
+        _embed_model = SentenceTransformer(
+            EMBED_MODEL_NAME, 
+            local_files_only=True,
+        )
     return _embed_model
 
 

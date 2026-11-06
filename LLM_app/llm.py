@@ -6,9 +6,9 @@
 Почему именно так (критично для CPU-only и малой RAM):
 
 1. Ollama держит в памяти ОДНУ загруженную копию на ИМЯ модели. Три роли с
-   одинаковым именем (MODEL=qwen3:4b) — это один процесс `ollama runner`,
+   одинаковым именем (MODEL=qwen3:1.7b-t4) — это один процесс `ollama runner`,
    а не три. Разные имена — это разные копии: MODEL=qwen2.5:7b плюс
-   MODEL_GRADER по умолчанию qwen3:4b = 2 модели в RAM (~7 ГБ RSS) и лишние
+   MODEL_GRADER по умолчанию qwen3:1.7b-t4 = 2 модели в RAM (~7 ГБ RSS) и лишние
    10-30 с на загрузку с диска при каждом переключении.
    Поэтому MODEL_NER и MODEL_GRADER по умолчанию НАСЛЕДУЮТ MODEL.
 
@@ -18,7 +18,7 @@
    Роли различаются только num_predict (длина ответа) — это runtime-опция,
    она раннер не перезагружает.
 
-3. KV-cache — главный пожиратель RAM. Для qwen3:4b это ~150 КБ на токен
+3. KV-cache — главный пожиратель RAM. Для qwen3:1.7b-t4 это ~150 КБ на токен
    контекста (f16): 4096 ≈ 0.6 ГБ, 8192 ≈ 1.2 ГБ, 32768 ≈ 4.8 ГБ.
    На машине без GPU 4096 — разумный потолок.
 
@@ -51,7 +51,7 @@ def _env_int(name: str, default: int) -> int:
 
 
 # --- Модели: по умолчанию одна на все роли (см. п.1 в docstring) ---
-MODEL = os.getenv("MODEL", "qwen3:4b")
+MODEL = os.getenv("MODEL", "qwen3:1.7b-t4")
 MODEL_NER = os.getenv("MODEL_NER") or MODEL
 MODEL_GRADER = os.getenv("MODEL_GRADER") or MODEL
 
