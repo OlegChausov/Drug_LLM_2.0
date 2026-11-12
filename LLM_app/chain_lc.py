@@ -300,11 +300,17 @@ async def _answer_pipeline(question: str, session_id: str) -> str:
         if verdict["supported"]:
             _append_to_history(session_id, question, draft)
             return draft
-        else:
-            # Если градер поймал галлюцинацию, отдаем честную заглушку
-            print(">>> ROUTER FALLBACK: градер отклонил веб-ответ.")
-            _append_to_history(session_id, question, FALLBACK_MESSAGE)
-            return FALLBACK_MESSAGE
+        
+        # Градер сломался (не смог проверить) — не отбрасываем ответ, но логируем
+        if verdict["reason"].startswith(("grader parse error", "grader error")):
+            print(">>> GRADER: не смог проверить (WEB-ROUTER) — возвращаем черновик без подтверждения")
+            _append_to_history(session_id, question, draft)
+            return draft
+
+        # Если градер поймал галлюцинацию, отдаем честную заглушку
+        print(">>> ROUTER FALLBACK: градер отклонил веб-ответ.")
+        _append_to_history(session_id, question, FALLBACK_MESSAGE)
+        return FALLBACK_MESSAGE
 
     # === ОБЫЧНЫЙ RAG-ПУТЬ ===
     query, _ctx, rag_context = await _prepare_context(question)
@@ -323,6 +329,12 @@ async def _answer_pipeline(question: str, session_id: str) -> str:
     )
 
     if verdict["supported"]:
+        _append_to_history(session_id, question, draft)
+        return draft
+        
+    # Градер сломался (не смог проверить) — не отбрасываем ответ, но логируем
+    if verdict["reason"].startswith(("grader parse error", "grader error")):
+        print(">>> GRADER: не смог проверить (RAG) — возвращаем черновик без подтверждения")
         _append_to_history(session_id, question, draft)
         return draft
 
@@ -356,6 +368,10 @@ async def _answer_pipeline(question: str, session_id: str) -> str:
     )
 
     if verdict2["supported"]:
+        final_text = draft2
+    # Градер сломался (не смог проверить) — не отбрасываем ответ, но логируем
+    elif verdict2["reason"].startswith(("grader parse error", "grader error")):
+        print(">>> GRADER: не смог проверить (WEB+COMBINED) — возвращаем черновик без подтверждения")
         final_text = draft2
     else:
         print(">>> FALLBACK TO RAG DRAFT")

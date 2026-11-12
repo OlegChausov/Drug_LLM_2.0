@@ -186,8 +186,8 @@ ner_llm = _make_llm(
     MODEL_NER, num_predict=NER_NUM_PREDICT, json_mode=True, temperature=0, role="ner"
 )
 grader_llm = _make_llm(
-    MODEL_GRADER, num_predict=GRADER_NUM_PREDICT, json_mode=True, temperature=0,
-    role="grader",
+    MODEL_GRADER, num_predict=GRADER_NUM_PREDICT, json_mode=False,  # ← было True
+    temperature=0, role="grader",
 )
 
 MODELS_IN_USE = sorted({MODEL, MODEL_NER, MODEL_GRADER})

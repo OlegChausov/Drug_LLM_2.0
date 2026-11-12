@@ -20,21 +20,22 @@ RAG-модуль: Qdrant + Neo4j + Ollama.
   - build_context_async(question)      → гибридная сборка (Qdrant + LLM-NER + Neo4j)
 """
 
+
 import os
+from dotenv import load_dotenv
+load_dotenv()
+os.environ["HF_HUB_OFFLINE"] = "1"
+os.environ["TRANSFORMERS_OFFLINE"] = "1"
+
 import time
 import asyncio
 import difflib
-from dotenv import load_dotenv
+
 
 from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
 from neo4j import GraphDatabase
 
-import os
-os.environ["HF_HUB_OFFLINE"] = "1"
-os.environ["TRANSFORMERS_OFFLINE"] = "1"
-
-load_dotenv()
 
 # --- Настройки (из .env, с дефолтами) ---
 QDRANT_URL = os.getenv("QDRANT_URL", "http://localhost:6333")
@@ -48,6 +49,13 @@ NEO4J_PASSWORD = os.getenv("NEO4J_PASSWORD", "neo4j_for_drugs")
 EMBED_MODEL_NAME = os.getenv("EMBED_MODEL_NAME", "intfloat/multilingual-e5-large")
 
 TOP_K_CHUNKS = int(os.getenv("TOP_K_CHUNKS", "5"))
+
+# [FIX] Общий потолок чанков в промпте: Qdrant (TOP_K_CHUNKS) + граф (GRAPH_TOP_CHUNKS).
+# Без него в промпт уходит 11 чанков (3 из Qdrant + 8 из графа), а градер видит
+# только первые GRADER_CONTEXT_MAX_CHARS символов и отклоняет корректный ответ
+# как «неподтверждённый». См. build_context_async().
+MAX_TOTAL_CHUNKS = int(os.getenv("MAX_TOTAL_CHUNKS", "6"))
+
 # MAX_GRAPH_EDGES объявлен ниже, сразу после DEPTH_QUOTA: его дефолт — сумма
 # квот по глубинам, а не независимое число (иначе параметр вводит в заблуждение).
 
@@ -63,7 +71,7 @@ def get_embed_model():
     if _embed_model is None:
         print("📦 Загрузка модели эмбеддингов (ONNX, local)...")
         _embed_model = SentenceTransformer(
-            EMBED_MODEL_NAME, 
+            EMBED_MODEL_NAME,
             local_files_only=True,
         )
     return _embed_model
@@ -189,7 +197,7 @@ ENTITY_ALIASES = {
 _node_index = {"ts": 0.0, "rows": []}
 
 
-def _load_node_index(force: bool = False):
+def _load_node_index(force: bool = True):
     """
     Все узлы графа в память (≈400 узлов — это копейки, кеш на 10 минут).
 
@@ -198,6 +206,11 @@ def _load_node_index(force: bool = False):
     написания, развёрнутые аббревиатуры) нужны для мягкого сопоставления:
     вопрос «Алвента» должен находить узел venlafaxine, у которого alventa
     лежит в aliases.
+
+    Примечание: по умолчанию force=True, поэтому кеш NODE_INDEX_TTL фактически
+    не используется — индекс запрашивается из Neo4j при каждом вызове. Это
+    осознанно (граф маленький, актуальность важнее), но NODE_INDEX_TTL в .env
+    тогда вводит в заблуждение. Если нужен кеш — вызывайте force=False.
     """
     now = time.time()
     if not force and _node_index["rows"] and (now - _node_index["ts"]) < NODE_INDEX_TTL:
@@ -821,8 +834,24 @@ def build_context(question: str):
         drugs, question, types=detect_relation_types(question)
     )
 
+    # [FIX] Та же защита, что и в async-версии: не отдавать в промпт больше
+    # MAX_TOTAL_CHUNKS чанков (иначе градер видит только начало контекста).
+    all_chunks = chunks + graph["chunks"]
+    seen, merged = set(), []
+    for c in all_chunks:
+        key = (
+            c.get("document", ""),
+            c.get("section", ""),
+            (c.get("text") or "")[:100],
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(c)
+    merged = merged[:MAX_TOTAL_CHUNKS]
+
     return {
-        "chunks": chunks + graph["chunks"],
+        "chunks": merged,
         "drugs": drugs,
         "edges": graph["edges"],
     }
@@ -872,14 +901,35 @@ async def build_context_async(question: str, query=None):
         print(f">>> GRAPH ERROR: {e}")
         graph = dict(empty_graph)
 
+    # [FIX] Ограничение общего числа чанков.
+    # Qdrant отдаёт TOP_K_CHUNKS (3), граф добавляет свои (до GRAPH_TOP_CHUNKS=8).
+    # Без лимита в промпт уходит 11 чанков, и градер видит только первые
+    # GRADER_CONTEXT_MAX_CHARS символов — остальные факты для него не существуют.
+    # Дедуп по (document, section, text[:100]) схлопывает пересечения Qdrant/граф.
+    all_chunks = chunks + graph["chunks"]
+    seen, merged = set(), []
+    for c in all_chunks:
+        key = (
+            c.get("document", ""),
+            c.get("section", ""),
+            (c.get("text") or "")[:100],   # первые 100 симв. как отпечаток
+        )
+        if key in seen:
+            continue
+        seen.add(key)
+        merged.append(c)
+    merged = merged[:MAX_TOTAL_CHUNKS]
+
     print(
         f">>> NER: entities={entities} types={rel_types}\n"
         f">>> GRAPH: matched={graph['entities']} types={graph['types']} "
-        f"edges={len(graph['edges'])} chunks={len(graph['chunks'])}"
+        f"edges={len(graph['edges'])} chunks={len(graph['chunks'])}\n"
+        f">>> CHUNKS: qdrant={len(chunks)} graph={len(graph['chunks'])} "
+        f"-> merged={len(merged)} (limit={MAX_TOTAL_CHUNKS})"
     )
 
     return {
-        "chunks": chunks + graph["chunks"],
+        "chunks": merged,
         "entities": entities,          # что извлекла модель
         "relation_types": rel_types,   # какие рёбра запрошены
         "matched": graph["entities"],  # во что это сопоставилось в графе

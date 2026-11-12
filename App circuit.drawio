@@ -1,0 +1,145 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="NAYLmarJammL_nIf1r3i">
+    <mxGraphModel dx="1414" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-13" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-57" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Get Question&lt;br&gt;Out: Question" vertex="1">
+          <mxGeometry height="40" width="271" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-3" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.34;entryY=0.033;entryDx=0;entryDy=0;entryPerimeter=0;" target="Hg-a8kdTslKjGONh0dAI-8" value="no NER&amp;nbsp;">
+          <mxGeometry relative="1" x="-0.2104" y="5" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="125" y="160" />
+              <mxPoint x="125" y="160" />
+            </Array>
+            <mxPoint x="-109" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-5" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.688;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="Hg-a8kdTslKjGONh0dAI-6" value="Yes NERS or NERS and RELS">
+          <mxGeometry relative="1" x="-0.2217" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="100" />
+              <mxPoint x="480" y="190" />
+            </Array>
+            <mxPoint x="491" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Extract NERS and RELATIONS" vertex="1">
+          <mxGeometry height="40" width="191" x="80" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Rag.py Get Chunks from Qdrant" vertex="1">
+          <mxGeometry height="50" width="226" x="292" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Get answer&lt;br&gt;In: Question or Question+Chunks&lt;div&gt;Out: Answer&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="250" x="40" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-9" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.544;entryY=-0.033;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="176" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Get chat history from Dialog stash (4 messages)" vertex="1">
+          <mxGeometry height="60" width="250" x="400" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-14" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-34" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.141;exitY=1.063;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.141;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" value="yes">
+          <mxGeometry relative="1" x="-0.1038" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="220" y="546.9300000000001" as="sourcePoint" />
+            <mxPoint x="220" y="710" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-46" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-37" value="No">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-65" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.25;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-64">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-66" connectable="0" parent="Hg-a8kdTslKjGONh0dAI-65" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Hallucinated" vertex="1">
+          <mxGeometry relative="1" x="-0.1019" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-16" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="LLM Grader: is answer complete?&lt;div&gt;in: chat history (4 messages)&lt;br&gt;&lt;div&gt;out:&amp;nbsp;&lt;/div&gt;&lt;div&gt;if yes: last answer&lt;/div&gt;&lt;div&gt;if no: query what else need&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="110" width="250" x="220" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-35" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Stream answer&lt;br&gt;in: answer" vertex="1">
+          <mxGeometry height="40" width="250" x="220" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-55" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-53" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-37" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="query what else need&amp;nbsp;goes Tavily&lt;div&gt;in: query what else need&lt;/div&gt;&lt;div&gt;out: google rusult&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="230" x="520" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-39" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Dialog Stash (last 4 messages)&lt;br&gt;app.state in FastAPI. Recive method and get method and replace last answer method&lt;br&gt;&lt;div&gt;Redis?? RAM??&lt;/div&gt;&lt;div&gt;In: Dialog ID, Questions, Answers&lt;/div&gt;&lt;div&gt;Out: Dialog ID, JSON with messsages&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="271" x="540" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-51" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.02;entryY=0.678;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-39">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-58" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="replace last answer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="810" y="615" />
+              <mxPoint x="810" y="180" />
+            </Array>
+            <mxPoint x="780" y="180" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-67" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-53" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Get answer&lt;br&gt;In: chat history (4 messages) and google result&lt;div&gt;Out: Answer&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="250" x="510" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-61" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=1;exitDx=0;exitDy=0;entryX=0.688;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-62" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0.575;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-39" value="Hallucinated --&amp;gt; clear last&amp;nbsp; 2 messages">
+          <mxGeometry relative="1" x="-0.4969" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="675.5" y="457.5" />
+              <mxPoint x="675.5" y="250" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-63" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.412;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-64" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Stream answer&lt;br&gt;&quot;High risk of incorrect answer. Please explain what you mean&quot;" vertex="1">
+          <mxGeometry height="65" width="191" x="10" y="645" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-68" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Stream answer&lt;br&gt;&quot;Cant find in web. Sorry and call youre doctor&quot;" vertex="1">
+          <mxGeometry height="65" width="191" x="240" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-69" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=0.105;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-68" value="tavily falls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Hg-a8kdTslKjGONh0dAI-72" edge="1" parent="1" source="Hg-a8kdTslKjGONh0dAI-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=0;exitDx=0;exitDy=0;entryX=0.734;entryY=0.965;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Hg-a8kdTslKjGONh0dAI-39" value="tavily falls--&amp;gt; replace last 2 messages">
+          <mxGeometry relative="1" x="-0.8686" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="692.5" y="375" />
+              <mxPoint x="740" y="375" />
+              <mxPoint x="740" y="244.1" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
