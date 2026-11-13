@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram name="Страница-1" id="_0qcP-T83qdXWcFOKL38">
+    <mxGraphModel dx="393" dy="209" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-33" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#0 Get Question with 0,5 sec gathering&lt;br&gt;Out: Question" vertex="1">
+          <mxGeometry height="40" width="271" x="230" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#1 Extract NERS and RELATIONS from last question" vertex="1">
+          <mxGeometry height="40" width="280" x="230" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-35" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.485;entryY=-0.016;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-34" value="1uncommited qwestion">
+          <mxGeometry relative="1" x="-0.3157" y="4" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#2 Rag.py Enrich question with rag context" vertex="1">
+          <mxGeometry height="30" width="210" x="300" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-39" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.664;entryY=0.018;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-38">
+          <mxGeometry relative="1" x="0.0209" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-42" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-39" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Yes NERS or NERS and RELS" vertex="1">
+          <mxGeometry relative="1" x="-0.0569" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-40" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="#3&lt;br&gt;Dialog Stash (queue: all messages in session; context: last&amp;nbsp; 3qw, last 3ans)&lt;br&gt;app.state in FastAPI. Recive method and get method and replace last answer method&lt;br&gt;&lt;div&gt;&lt;span style=&quot;text-decoration-line: inherit; background-color: transparent;&quot;&gt;In: Dialog ID, Questions, Answers, Related Chunks if So, Hallun flag if so&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Out: Dialog ID, context&lt;/div&gt;" vertex="1">
+          <mxGeometry height="170" width="271" x="230" y="201" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-41" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.144;exitY=1.009;exitDx=0;exitDy=0;exitPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-40" value="No NERS">
+          <mxGeometry relative="1" x="-0.5293" y="-20" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="270.3" y="190" />
+              <mxPoint x="293.7" y="190" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-45" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-41" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="put question (1 uncommited qw)" vertex="1">
+          <mxGeometry relative="1" x="0.1379" y="1" as="geometry">
+            <mxPoint x="-71" y="-27" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-44" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-40" value="put question (1 uncommited qw)">
+          <mxGeometry relative="1" x="-0.4064" y="5" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="405" y="200" />
+              <mxPoint x="405" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-46" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#4&lt;br&gt;Get answer&lt;br&gt;In: Context&lt;div&gt;Out:&amp;nbsp;&lt;span style=&quot;background-color: transparent;&quot;&gt;New context&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="271" x="519.5" y="252.5" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-47" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.535;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.765;exitY=0.076;exitDx=0;exitDy=0;exitPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-46" value="get context (3qw, 2an)">
+          <mxGeometry relative="1" x="-0.0105" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="664.5" y="214.9" />
+            </Array>
+            <mxPoint x="429.26470599999993" y="180" as="sourcePoint" />
+            <mxPoint x="664.54" y="252.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-54" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.985;entryY=0.008;entryDx=0;entryDy=0;entryPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-52">
+          <mxGeometry relative="1" x="0.0414" as="geometry">
+            <Array as="points">
+              <mxPoint x="821" y="420" />
+              <mxPoint x="821" y="569.2" />
+              <mxPoint x="791.3" y="569.2" />
+            </Array>
+            <mxPoint x="799.42" y="390.00000000000006" as="sourcePoint" />
+            <mxPoint x="791.25" y="584.72" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-55" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-54" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Complete" vertex="1">
+          <mxGeometry relative="1" x="-0.788" as="geometry">
+            <mxPoint x="-30" y="69" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-56" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-54" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Last answer" vertex="1">
+          <mxGeometry relative="1" x="-0.1522" as="geometry">
+            <mxPoint x="-29" y="34" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-63" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.554;exitY=1.003;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.001;entryY=0.689;entryDx=0;entryDy=0;entryPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-62">
+          <mxGeometry relative="1" x="0.0433" as="geometry">
+            <Array as="points">
+              <mxPoint x="669.7" y="549.8" />
+            </Array>
+            <mxPoint x="669.95" y="465" as="sourcePoint" />
+            <mxPoint x="540" y="549.7" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-64" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-63" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Incomplete" vertex="1">
+          <mxGeometry relative="1" x="0.2389" as="geometry">
+            <mxPoint x="50" y="-30" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-65" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-63" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Missing" vertex="1">
+          <mxGeometry relative="1" x="0.8072" y="-1" as="geometry">
+            <mxPoint x="18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-27" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.443;entryY=0.997;entryDx=0;entryDy=0;entryPerimeter=0;exitX=-0.001;exitY=0.501;exitDx=0;exitDy=0;exitPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-40" value="">
+          <mxGeometry relative="1" x="0.0076" as="geometry">
+            <mxPoint x="350" y="370" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-30" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Hallucinated" vertex="1">
+          <mxGeometry relative="1" x="-0.7025" y="-1" as="geometry">
+            <mxPoint x="-8" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-32" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Put last answer with hallucinated flag" vertex="1">
+          <mxGeometry relative="1" x="0.7178" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#5 LLM Grader: is answer complete/incomplete/hallucinate?&lt;div&gt;in: context&lt;br&gt;&lt;div&gt;out:&amp;nbsp;&lt;/div&gt;&lt;div&gt;if yes: last answer&lt;/div&gt;&lt;div&gt;if incomplete: missing&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="90" width="290" x="509" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-50" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.524;entryY=-0.001;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-49" value="New Context (3qw, 2an, 1uncommited an)">
+          <mxGeometry relative="1" x="0.2541" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="660.96" y="330" />
+              <mxPoint x="660.96" y="330" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-52" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#10 Stream answer&lt;br&gt;in: answer" vertex="1">
+          <mxGeometry height="40" width="250" x="545" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-59" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#6&amp;nbsp;&lt;div&gt;Stream answer&lt;br&gt;&quot;High risk of incorrect answer. Please explain what you mean&quot;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="191" x="240" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-60" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=-0.001;exitY=0.948;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;entryX=0.997;entryY=0.77;entryDx=0;entryDy=0;entryPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-59">
+          <mxGeometry relative="1" x="0.1354" as="geometry">
+            <Array as="points" />
+            <mxPoint x="508" y="442.5" as="sourcePoint" />
+            <mxPoint x="421.29" y="460" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-61" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-60" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Hallucinated" vertex="1">
+          <mxGeometry relative="1" x="0.1354" as="geometry">
+            <mxPoint x="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#7&lt;br&gt;missing goes Tavily&lt;div&gt;in: missing&lt;/div&gt;&lt;div&gt;out: google rusult or fail&lt;/div&gt;" vertex="1">
+          <mxGeometry height="65" width="230" x="310" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-73" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-52">
+          <mxGeometry relative="1" x="0.0597" as="geometry">
+            <Array as="points">
+              <mxPoint x="40" y="615" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-74" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-73" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Answer" vertex="1">
+          <mxGeometry relative="1" x="-0.5651" as="geometry">
+            <mxPoint y="-121" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-23" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-40">
+          <mxGeometry relative="1" x="-0.382" as="geometry">
+            <Array as="points">
+              <mxPoint x="50" y="230" />
+            </Array>
+            <mxPoint x="120" y="230" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-24" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Put last answer&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3273" y="-1" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-66" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#9 Get answer&lt;br&gt;In: Context, google result&lt;div&gt;Out: Answer&lt;/div&gt;" vertex="1">
+          <mxGeometry height="60" width="180" x="10" y="372" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-67" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.376;exitY=1.003;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.553;entryY=1.004;entryDx=0;entryDy=0;entryPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-66" value="google result">
+          <mxGeometry relative="1" x="0.8062" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="396.5" y="602.5" />
+              <mxPoint x="50" y="602.5" />
+              <mxPoint x="50" y="510" />
+              <mxPoint x="109.5" y="510" />
+            </Array>
+            <mxPoint x="396.25" y="573.6700000000001" as="sourcePoint" />
+            <mxPoint x="110" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-68" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.685;entryY=0.005;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-66">
+          <mxGeometry relative="1" x="-0.011" as="geometry" />
+        </mxCell>
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-69" connectable="0" parent="yrE_NhcFaZPXs_djDtrE-68" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="get context&lt;div&gt;(3qw, 2an)&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3516" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-34" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.162;entryY=0.871;entryDx=0;entryDy=0;entryPerimeter=0;exitX=-0.002;exitY=0.092;exitDx=0;exitDy=0;exitPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-40">
+          <mxGeometry relative="1" x="-0.598" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="510" />
+              <mxPoint x="210" y="350.1" />
+            </Array>
+            <mxPoint x="220" y="510" as="sourcePoint" />
+            <mxPoint x="230" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-35" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Put answer with&lt;div&gt;&amp;nbsp;no_result flag&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1133" as="geometry">
+            <mxPoint x="-20" y="9" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-36" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="fail" vertex="1">
+          <mxGeometry relative="1" x="-0.8358" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#8&lt;br&gt;Stream answer&lt;br&gt;&quot;Cant find in web. Sorry and call youre doctor&quot;" vertex="1">
+          <mxGeometry height="65" width="191" x="70" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-3" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="paHoytHDWhKxWtWAH-Jw-1" value="fail">
+          <mxGeometry relative="1" x="0.0313" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="550" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-21" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.876;entryY=0.83;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.172;exitDx=0;exitDy=0;exitPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-40">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="467.4" y="390.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-22" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Complete" vertex="1">
+          <mxGeometry relative="1" x="0.1778" y="1" as="geometry">
+            <mxPoint x="4" y="1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-29" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="put last answer" vertex="1">
+          <mxGeometry relative="1" x="0.6" y="-1" as="geometry">
+            <mxPoint x="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
