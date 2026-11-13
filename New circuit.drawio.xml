@@ -27,7 +27,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="yrE_NhcFaZPXs_djDtrE-40" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="#3&lt;br&gt;Dialog Stash (queue: all messages in session; context: last&amp;nbsp; 3qw, last 3ans)&lt;br&gt;app.state in FastAPI. Recive method and get method and replace last answer method&lt;br&gt;&lt;div&gt;&lt;span style=&quot;text-decoration-line: inherit; background-color: transparent;&quot;&gt;In: Dialog ID, Questions, Answers, Related Chunks if So, Hallun flag if so&lt;/span&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;Out: Dialog ID, context&lt;/div&gt;" vertex="1">
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-40" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;fontSize=10;" value="#3&lt;br&gt;Dialog Stash — RAM (app.state, живёт пока открыт WebSocket)&lt;br&gt;queue: все сообщения сессии (в контекст не входят)&lt;br&gt;context: 3 хода = 3 вопроса + до 3 ответов + чанки&lt;br&gt;методы: enqueue / put_question / commit(turn) / context(3)&lt;br&gt;&lt;div&gt;In: question, answer или flag, chunks, entities, relations&lt;/div&gt;&lt;div&gt;Out: context — замороженный снимок&lt;/div&gt;" vertex="1">
           <mxGeometry height="170" width="271" x="230" y="201" as="geometry" />
         </mxCell>
         <mxCell id="yrE_NhcFaZPXs_djDtrE-41" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.144;exitY=1.009;exitDx=0;exitDy=0;exitPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-40" value="No NERS">
@@ -53,7 +53,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="yrE_NhcFaZPXs_djDtrE-46" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#4&lt;br&gt;Get answer&lt;br&gt;In: Context&lt;div&gt;Out:&amp;nbsp;&lt;span style=&quot;background-color: transparent;&quot;&gt;New context&lt;/span&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-46" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#4&lt;br&gt;Get answer&lt;br&gt;In: Context (снимок) + chunks&lt;div&gt;Out: Context + черновик&lt;/div&gt;" vertex="1">
           <mxGeometry height="65" width="271" x="519.5" y="252.5" as="geometry" />
         </mxCell>
         <mxCell id="yrE_NhcFaZPXs_djDtrE-47" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.535;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.765;exitY=0.076;exitDx=0;exitDy=0;exitPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-46" value="get context (3qw, 2an)">
@@ -121,7 +121,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="yrE_NhcFaZPXs_djDtrE-49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#5 LLM Grader: is answer complete/incomplete/hallucinate?&lt;div&gt;in: context&lt;br&gt;&lt;div&gt;out:&amp;nbsp;&lt;/div&gt;&lt;div&gt;if yes: last answer&lt;/div&gt;&lt;div&gt;if incomplete: missing&lt;/div&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-49" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#5 LLM Grader — один промпт, три исхода&lt;br&gt;чанки не обязательны: нет источников — судит по своим знаниям&lt;div&gt;in: context (3qw + 2an + draft + chunks)&lt;/div&gt;&lt;div&gt;out: verdict = ok / incomplete / hallucination&lt;/div&gt;&lt;div&gt;+ query — что искать в вебе&lt;/div&gt;" vertex="1">
           <mxGeometry height="90" width="290" x="509" y="375" as="geometry" />
         </mxCell>
         <mxCell id="yrE_NhcFaZPXs_djDtrE-50" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.524;entryY=-0.001;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-49" value="New Context (3qw, 2an, 1uncommited an)">
@@ -151,7 +151,7 @@
             <mxPoint x="8" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="yrE_NhcFaZPXs_djDtrE-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#7&lt;br&gt;missing goes Tavily&lt;div&gt;in: missing&lt;/div&gt;&lt;div&gt;out: google rusult or fail&lt;/div&gt;" vertex="1">
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-62" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#7&lt;br&gt;missing goes Tavily&lt;div&gt;in: query from grader&lt;/div&gt;&lt;div&gt;out: google result or fail&lt;/div&gt;" vertex="1">
           <mxGeometry height="65" width="230" x="310" y="505" as="geometry" />
         </mxCell>
         <mxCell id="yrE_NhcFaZPXs_djDtrE-73" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.75;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="yrE_NhcFaZPXs_djDtrE-52">
@@ -179,7 +179,7 @@
             <mxPoint y="-1" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="yrE_NhcFaZPXs_djDtrE-66" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#9 Get answer&lt;br&gt;In: Context, google result&lt;div&gt;Out: Answer&lt;/div&gt;" vertex="1">
+        <mxCell id="yrE_NhcFaZPXs_djDtrE-66" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#9 Get answer&lt;br&gt;In: тот же Context + google result&lt;div&gt;Out: Answer&lt;/div&gt;" vertex="1">
           <mxGeometry height="60" width="180" x="10" y="372" as="geometry" />
         </mxCell>
         <mxCell id="yrE_NhcFaZPXs_djDtrE-67" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.376;exitY=1.003;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.553;entryY=1.004;entryDx=0;entryDy=0;entryPerimeter=0;" target="yrE_NhcFaZPXs_djDtrE-66" value="google result">
@@ -213,7 +213,7 @@
             <mxPoint x="230" y="300" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="paHoytHDWhKxWtWAH-Jw-35" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Put answer with&lt;div&gt;&amp;nbsp;no_result flag&lt;/div&gt;" vertex="1">
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-35" connectable="0" parent="paHoytHDWhKxWtWAH-Jw-34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Put turn state: no_result&lt;div&gt;(ответ не сохраняется)&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.1133" as="geometry">
             <mxPoint x="-20" y="9" as="offset" />
           </mxGeometry>
@@ -223,7 +223,7 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="paHoytHDWhKxWtWAH-Jw-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#8&lt;br&gt;Stream answer&lt;br&gt;&quot;Cant find in web. Sorry and call youre doctor&quot;" vertex="1">
+        <mxCell id="paHoytHDWhKxWtWAH-Jw-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="#8&lt;br&gt;Stream answer&lt;br&gt;&quot;Извините, ответа в сети не нашлось, попробуйте задать вопрос иначе&quot;" vertex="1">
           <mxGeometry height="65" width="191" x="70" y="520" as="geometry" />
         </mxCell>
         <mxCell id="paHoytHDWhKxWtWAH-Jw-3" edge="1" parent="1" source="yrE_NhcFaZPXs_djDtrE-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.75;exitDx=0;exitDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="paHoytHDWhKxWtWAH-Jw-1" value="fail">
