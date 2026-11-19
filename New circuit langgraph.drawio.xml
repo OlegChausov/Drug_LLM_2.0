@@ -6,159 +6,200 @@
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
 
-        <!-- ===== узлы графа ===== -->
+        <!-- ===== рамки ===== -->
+        <mxCell id="frame_graph" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="20" y="95" width="800" height="760" as="geometry" />
+        </mxCell>
+
+        <mxCell id="frame_graph_label" value="&lt;b&gt;LangGraph StateGraph · graph.py&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="30" y="66" width="250" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="frame_graph_note" value="узлы пассивны · переход выбирает ребро" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="530" y="66" width="280" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="frame_run" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="20" y="900" width="800" height="210" as="geometry" />
+        </mxCell>
+
+        <mxCell id="frame_run_label" value="&lt;b&gt;вне графа · turn.py run_turn()&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="30" y="872" width="250" height="26" as="geometry" />
+        </mxCell>
+
+        <mxCell id="frame_run_note" value="commit → stream · worker: ws_lg.py" style="text;html=1;align=right;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="530" y="872" width="280" height="26" as="geometry" />
+        </mxCell>
+
+        <!-- ===== вход ===== -->
+        <mxCell id="n0" value="&lt;b&gt;#0 Get Question · intake.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;QuestionIntake · next_question()&lt;br&gt;reader / worker в ws_lg.py&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="290" y="8" width="260" height="54" as="geometry" />
+        </mxCell>
+
         <mxCell id="start" value="START" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
-          <mxGeometry x="380" y="20" width="120" height="36" as="geometry" />
+          <mxGeometry x="370" y="125" width="120" height="32" as="geometry" />
         </mxCell>
 
-        <mxCell id="n1" value="#1 extract_ner&lt;br&gt;вопрос → entities, relations" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="86" width="280" height="48" as="geometry" />
+        <!-- ===== узлы графа ===== -->
+        <mxCell id="n1" value="&lt;b&gt;#1 Extract NERS · rag.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;extract_query(question)&lt;br&gt;→ entities, relation_types&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="310" y="180" width="240" height="66" as="geometry" />
         </mxCell>
 
-        <mxCell id="n2" value="#2 retrieve&lt;br&gt;Qdrant + Neo4j → chunks&lt;br&gt;(entities ≠ [])" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="40" y="170" width="240" height="64" as="geometry" />
+        <mxCell id="n2" value="&lt;b&gt;#2 Retrieve · rag.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;retrieve(question, entities, types)&lt;br&gt;Qdrant + Neo4j → chunks&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="55" y="280" width="230" height="66" as="geometry" />
         </mxCell>
 
-        <mxCell id="n4" value="#4 generate&lt;br&gt;context + chunks → draft" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="170" width="280" height="64" as="geometry" />
+        <mxCell id="n3" value="&lt;b&gt;#3 Dialog Stash · context.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;put_question(msg) · context(3)&lt;br&gt;→ turn, замороженный снимок&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="310" y="280" width="240" height="76" as="geometry" />
         </mxCell>
 
-        <mxCell id="n5" value="#5 grade&lt;br&gt;draft → verdict: ok / incomplete / hallucination&lt;br&gt;+ search_query; пишет outcome" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="270" width="280" height="76" as="geometry" />
+        <mxCell id="n4" value="&lt;b&gt;#4 Generate · generate.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;generate(snapshot)&lt;br&gt;→ draft (в #3 не пишется)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="310" y="390" width="240" height="66" as="geometry" />
         </mxCell>
 
-        <mxCell id="n7" value="#7 web_search&lt;br&gt;search_query → web_context (Tavily)" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="396" width="280" height="64" as="geometry" />
+        <mxCell id="n5" value="&lt;b&gt;#5 Grade · grader.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;grade(snapshot, draft) → Verdict&lt;br&gt;ok | incomplete | hallucination&lt;br&gt;для ok / hallucination задаёт answer, outcome&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="310" y="490" width="240" height="90" as="geometry" />
         </mxCell>
 
-        <mxCell id="n9" value="#9 generate_web&lt;br&gt;context + web_context → answer&lt;br&gt;outcome = answered" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
-          <mxGeometry x="300" y="500" width="280" height="64" as="geometry" />
+        <mxCell id="n7" value="&lt;b&gt;#7 Web search · web_search.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;search_web(search_query)&lt;br&gt;format_web_for_llm → web_context&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="310" y="612" width="240" height="66" as="geometry" />
         </mxCell>
 
-        <!-- ===== выходы ===== -->
-        <mxCell id="end_ok" value="END&lt;br&gt;answered" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="640" y="270" width="120" height="44" as="geometry" />
+        <mxCell id="n9" value="&lt;b&gt;#9 Generate web · generate.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;generate_web(snapshot, web, draft)&lt;br&gt;→ answer, outcome = answered&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="310" y="712" width="240" height="66" as="geometry" />
         </mxCell>
 
-        <mxCell id="end_unv" value="END&lt;br&gt;unverified" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="640" y="330" width="120" height="44" as="geometry" />
+        <!-- ===== концы графа ===== -->
+        <mxCell id="end_ok" value="&lt;b&gt;END · answered&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;answer = draft&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="620" y="440" width="160" height="50" as="geometry" />
         </mxCell>
 
-        <mxCell id="end_fail" value="END&lt;br&gt;failed" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
-          <mxGeometry x="40" y="396" width="120" height="44" as="geometry" />
+        <mxCell id="end_unv" value="&lt;b&gt;END · unverified&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;answer = draft + hallucinated&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="510" width="160" height="50" as="geometry" />
         </mxCell>
 
-        <mxCell id="end_ok2" value="END&lt;br&gt;answered" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="640" y="510" width="120" height="44" as="geometry" />
+        <mxCell id="end_fail" value="&lt;b&gt;END · failed&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;answer = None (text=None)&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="620" y="620" width="160" height="50" as="geometry" />
         </mxCell>
 
-        <!-- ===== рёбра графа ===== -->
-        <mxCell id="e_start" value="question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="start" target="n1">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="end_ok2" value="&lt;b&gt;END · answered&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;answer = web answer&lt;/font&gt;" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="620" y="720" width="160" height="50" as="geometry" />
         </mxCell>
 
-        <mxCell id="e_ner_rag" value="entities ≠ []" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=0.15;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n2">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_ner_gen" value="entities = []" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=0.85;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n4">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_rag_gen" value="chunks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="n4">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_gen_grade" value="draft" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="n4" target="n5">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_grade_ok" value="ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="end_ok">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_grade_unv" value="hallucination" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="end_unv">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_grade_web" value="incomplete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="n5" target="n7">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_web_fail" value="пусто / ошибка" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="end_fail">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_web_gen" value="web_context ≠ &quot;&quot;" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="n7" target="n9">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-
-        <mxCell id="e_web_ok" value="answer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n9" target="end_ok2">
-          <mxGeometry relative="1" as="geometry" />
+        <!-- ===== результат графа ===== -->
+        <mxCell id="graph_out" value="&lt;b&gt;graph.ainvoke → result&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;outcome + answer из любого END&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#f5f5f5;strokeColor=#999999;" vertex="1" parent="1">
+          <mxGeometry x="340" y="802" width="180" height="46" as="geometry" />
         </mxCell>
 
         <!-- ===== состояние ===== -->
-        <mxCell id="note_state" value="&lt;b&gt;TurnState&lt;/b&gt; (TypedDict)&lt;br&gt;&lt;br&gt;question, context&lt;br&gt;entities, relations, chunks&lt;br&gt;draft, verdict, search_query&lt;br&gt;web_context, answer&lt;br&gt;outcome, fail_reason" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="630" y="60" width="230" height="180" as="geometry" />
+        <mxCell id="note_state" value="&lt;b&gt;TurnState&lt;/b&gt; (TypedDict)&lt;br&gt;&lt;br&gt;question · session&lt;br&gt;message: UserMessage&lt;br&gt;turn · snapshot: Context&lt;br&gt;draft · verdict: Verdict&lt;br&gt;web_context&lt;br&gt;answer: AssistantMessage&lt;br&gt;outcome" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacing=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="35" y="125" width="235" height="140" as="geometry" />
         </mxCell>
 
-        <!-- ===== внешний контур: run_turn ===== -->
-        <mxCell id="frame_run" value="" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#999999;" vertex="1" parent="1">
-          <mxGeometry x="20" y="615" width="780" height="195" as="geometry" />
+        <mxCell id="note_routes" value="&lt;b&gt;Рёбра-маршруты · graph.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px'&gt;route_after_ner()&lt;br&gt;route_after_grade()&lt;br&gt;route_after_web()&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacing=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="35" y="390" width="235" height="90" as="geometry" />
         </mxCell>
 
-        <mxCell id="frame_label" value="вне графа · run_turn() в ws_lc.py — хранилище и стрим не узлы, но все записи идут здесь" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;" vertex="1" parent="1">
-          <mxGeometry x="20" y="586" width="780" height="24" as="geometry" />
-        </mxCell>
-
-        <mxCell id="q1" value="queue&lt;br&gt;asyncio.Queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;" vertex="1" parent="1">
-          <mxGeometry x="40" y="655" width="130" height="44" as="geometry" />
-        </mxCell>
-
-        <mxCell id="q2" value="#3 put_question&lt;br&gt;запись 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;" vertex="1" parent="1">
-          <mxGeometry x="190" y="655" width="130" height="44" as="geometry" />
-        </mxCell>
-
-        <mxCell id="q3" value="graph.ainvoke&lt;br&gt;6 узлов&lt;br&gt;вход: question + context" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;" vertex="1" parent="1">
-          <mxGeometry x="340" y="650" width="130" height="54" as="geometry" />
-        </mxCell>
-
-        <mxCell id="q4" value="#3 commit&lt;br&gt;запись 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;" vertex="1" parent="1">
-          <mxGeometry x="490" y="655" width="130" height="44" as="geometry" />
-        </mxCell>
-
-        <mxCell id="q5" value="#6 / #8 / #10&lt;br&gt;stream" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;" vertex="1" parent="1">
-          <mxGeometry x="640" y="655" width="130" height="44" as="geometry" />
-        </mxCell>
-
-        <mxCell id="qa1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="q1" target="q2">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="qa2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="q2" target="q3">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="qa3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="q3" target="q4">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="qa4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="q4" target="q5">
+        <!-- ===== рёбра графа ===== -->
+        <mxCell id="e_n0_start" value="question" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;" edge="1" parent="1" source="n0" target="start">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <!-- ===== хранилище: вне графа, но все данные идут через него ===== -->
-        <mxCell id="store" value="&lt;b&gt;#3 Dialog Stash&lt;/b&gt; · сессия в RAM (живёт, пока открыт WebSocket)&lt;br&gt;окно: 3 хода — вопрос · ответ / флаг · чанки · entities · relations" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=8;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
-          <mxGeometry x="190" y="745" width="430" height="60" as="geometry" />
-        </mxCell>
-
-        <mxCell id="s_put" value="put question · запись 1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.151;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="q2" target="store">
+        <mxCell id="e_start_n1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="start" target="n1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <mxCell id="s_ctx" value="context: снимок 3 ходов" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="store" target="q3">
+        <mxCell id="e_ner_rag" value="entities ≠ []" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=0.1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
 
-        <mxCell id="s_commit" value="commit · запись 2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.849;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="q4" target="store">
+        <mxCell id="e_ner_stash" value="entities = []" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=0.9;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n3">
           <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_rag_stash" value="chunks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_stash_gen" value="context(3)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_gen_grade" value="draft" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_grade_ok" value="ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="end_ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_grade_unv" value="hallucination" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="end_unv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_grade_web" value="incomplete" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;" edge="1" parent="1" source="n5" target="n7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_web_fail" value="пусто / ошибка" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="end_fail">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_web_gen" value="web_context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;" edge="1" parent="1" source="n7" target="n9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_web_ok" value="answer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n9" target="end_ok2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_out" value="результат" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;dashed=1;labelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="end_ok2" target="graph_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ===== run_turn: запись ответа ===== -->
+        <mxCell id="r_commit" value="&lt;b&gt;#3 Commit · context.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;commit(turn, result['answer'])&lt;br&gt;запись 2 — терминальный ответ&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="50" y="945" width="210" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r_switch" value="&lt;b&gt;outcome → reply&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;turn.py · reply_for()&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="300" y="945" width="170" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r10" value="&lt;b&gt;#10 Stream answer · stream.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;stream_answer(answer.text) → ws.send_text&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="530" y="916" width="260" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r6" value="&lt;b&gt;#6 Stream unverified · stream.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;stream_answer(REPLY_HALLUCINATION)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="530" y="974" width="260" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="r8" value="&lt;b&gt;#8 Stream no answer · stream.py&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px' color='#666666'&gt;stream_answer(REPLY_NO_ANSWER)&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="530" y="1032" width="260" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_out_commit" value="outcome + answer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="graph_out" target="r_commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_commit_switch" value="answer записан" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;" edge="1" parent="1" source="r_commit" target="r_switch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_switch_10" value="answered" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_switch" target="r10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_switch_6" value="unverified" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_switch" target="r6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_switch_8" value="failed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;labelBackgroundColor=page;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="r_switch" target="r8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note_replies" value="&lt;b&gt;#6&lt;/b&gt;: «High risk of incorrect answer. Please explain what you mean»&lt;br&gt;&lt;b&gt;#8&lt;/b&gt;: «Извините, ответа в сети не нашлось, попробуйте задать вопрос иначе»" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;fontSize=9;fontColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="50" y="1022" width="450" height="40" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

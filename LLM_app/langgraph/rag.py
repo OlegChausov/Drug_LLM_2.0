@@ -1,7 +1,54 @@
-# rag.py
+# LLM_app/langgraph/rag.py
 
 """
-RAG-модуль: Qdrant + Neo4j + Ollama.
+Блоки #1 и #2 схемы: разбор вопроса и обогащение его контекстом.
+
+    #1  Extract NERS and RELATIONS from last question   → extract_query()
+    #2  Rag.py: Enrich question with rag context         → retrieve()
+
+Граница между блоками явная:
+
+    #1 extract_query(question) → {"entities": [...], "relation_types": [...]}
+         │
+         ├─ entities == []  → #2 НЕ выполняется: вопрос идёт в stash (#3),
+         │                    а затем сразу в #4 generate (например, «привет»)
+         │
+         └─ entities != []  → #2 retrieve(question, entities, relation_types)
+                              → chunks → stash (#3) → #4 generate
+
+`enrich()` ниже — адаптер для кода, который работает с `UserMessage`:
+он вызывает #1 (если результат не передан) и #2, но при пустых entities
+пропускает #2 ровно так же, как это делает граф.
+
+#1 — разбор вопроса:
+
+    query = await extract_query(question)
+        {"entities": ["sertraline"], "relation_types": ["CAUSES"]}
+
+    Модель отдаёт канонические английские имена узлов графа и типы связей,
+    нужные для ответа. Ответ разбирается устойчиво: лишний текст вокруг JSON,
+    два объекта подряд, строка вместо списка — пайплайн это переживает.
+
+#2 — обогащение (только когда #1 нашёл сущности):
+
+    chunks = await retrieve(question, entities, relation_types)
+        вход:  question, entities, relation_types (результат #1)
+        выход: чанки без дублей, не больше MAX_TOTAL_CHUNKS
+
+    Если entities пуст, retrieve() возвращает [] и ничего не ищет: по схеме
+    вопрос идёт в stash (#3) и сразу в #4. Это же поведение повторяет
+    адаптер enrich().
+
+Порядок внутри #2:
+
+    1. сущности нормализуются и мягко сопоставляются с узлами Neo4j;
+    2. векторный поиск по Qdrant и обход графа идут ПАРАЛЛЕЛЬНО;
+    3. чанки обеих веток дедуплицируются по id точки Qdrant;
+    4. остаётся не больше MAX_TOTAL_CHUNKS — это и увидит #4.
+
+Граф работает как индекс: он не отдаёт текст сам, а говорит, какие чанки
+подтверждают найденные связи (`r.chunk_ids`), а тексты берутся из Qdrant по
+этим id. Поэтому у чанков обеих веток одно пространство id.
 
 Схема графа (Data_making/load_graph.py):
   - каждая сущность — узел :Entity с уникальным english_name и меткой типа
@@ -12,12 +59,10 @@ RAG-модуль: Qdrant + Neo4j + Ollama.
      несовместим, и это осознанно);
   - свойства ребра: chunk_ids, documents, quotes, confidence, fallback.
 
-Функции:
-  - retrieve_chunks(question)          → топ-5 чанков из Qdrant
-  - extract_drugs_from_chunks(chunks)  → список препаратов из payload
-  - get_graph_context(english_names)   → связи из Neo4j по english_name
-  - build_context(question)            → синхронная сборка (старая)
-  - build_context_async(question)      → гибридная сборка (Qdrant + LLM-NER + Neo4j)
+Нижнеуровневые функции (оставлены публичными для отладки):
+  - _vector_search(question)        → топ-K чанков из Qdrant
+  - resolve_entities(names)         → NER-имена → узлы графа
+  - get_graph_expansion(...)        → рёбра графа + их чанки
 """
 
 
@@ -30,11 +75,20 @@ os.environ["TRANSFORMERS_OFFLINE"] = "1"
 import time
 import asyncio
 import difflib
+import json
+import re
 
 
 from qdrant_client import QdrantClient
 from sentence_transformers import SentenceTransformer
 from neo4j import GraphDatabase
+
+# Модель сообщений: #2 (`retrieve`) отдаёт список Chunk, а адаптер `enrich`
+# кладёт их в UserMessage. Импорт подмодуля, а не пакета, чтобы не тянуть
+# за собой #0 (intake).
+from LLM_app.langgraph.message import Chunk, UserMessage, unique_chunks
+# Модель разбора вопроса: json_mode, temperature=0, короткий ответ.
+from LLM_app.llm import extract_llm, llm_slot
 
 
 # --- Настройки (из .env, с дефолтами) ---
@@ -53,8 +107,21 @@ TOP_K_CHUNKS = int(os.getenv("TOP_K_CHUNKS", "5"))
 # [FIX] Общий потолок чанков в промпте: Qdrant (TOP_K_CHUNKS) + граф (GRAPH_TOP_CHUNKS).
 # Без него в промпт уходит 11 чанков (3 из Qdrant + 8 из графа), а градер видит
 # только первые GRADER_CONTEXT_MAX_CHARS символов и отклоняет корректный ответ
-# как «неподтверждённый». См. build_context_async().
+# как «неподтверждённый». См. retrieve().
 MAX_TOTAL_CHUNKS = int(os.getenv("MAX_TOTAL_CHUNKS", "6"))
+
+# Векторная ветка. #2 гибридный: Qdrant ищет по смыслу вопроса, граф — по
+# связям сущностей. RAG_USE_VECTOR=0 оставляет только графовую ветку.
+RAG_USE_VECTOR = os.getenv("RAG_USE_VECTOR", "1").strip().lower() not in {"0", "false", "no", "off"}
+
+# Все типы связей схемы — единственный список на весь модуль: им проверяется
+# ответ модели (#1) и им же задаётся обход «по всем типам», когда тип не
+# определён (#2).
+RELATION_TYPES = ("CAUSES", "CONTAINS", "INTERACTS_WITH", "TREATS")
+# Лимит рёбер, когда тип связи не определён и обходятся все четыре типа.
+GRAPH_FALLBACK_LIMIT = int(os.getenv("GRAPH_FALLBACK_LIMIT", "10"))
+# Потолок сущностей из одного вопроса: больше всё равно не удержать в графе.
+MAX_ENTITIES = 5
 
 # MAX_GRAPH_EDGES объявлен ниже, сразу после DEPTH_QUOTA: его дефолт — сумма
 # квот по глубинам, а не независимое число (иначе параметр вводит в заблуждение).
@@ -94,19 +161,245 @@ def get_neo4j():
 
 
 # ---------------------------------------------------------------------------
-# 1. Векторный поиск в Qdrant
+# 1. Разбор вопроса (схема #1): сущности + типы связей
+#
+# Один вызов модели отвечает на два вопроса сразу:
+#   * какие узлы графа упомянуты (канонические английские имена);
+#   * какие связи между ними нужны, чтобы ответить.
+#
+# Разделять это на два вызова незачем: оба ответа читаются из одного JSON,
+# а второй вызов — это ещё 1–2 секунды на каждом ходе.
 # ---------------------------------------------------------------------------
-def retrieve_chunks(question: str, top_k: int = TOP_K_CHUNKS):
+QUERY_PROMPT = """\
+Ты — экстрактор для медицинского графа знаний по лекарственным препаратам.
+Твоя задача: по вопросу пользователя вернуть
+  1) УЗЛЫ  — сущности вопроса в виде канонических английских имён из графа;
+  2) РЁБРА — какие типы связей между этими узлами нужны, чтобы ответить.
+
+Отвечай ТОЛЬКО валидным JSON, без пояснений и без markdown.
+
+=== ФОРМАТ ОТВЕТА ===
+{{"entities": ["...", "..."], "relation_types": ["...", "..."]}}
+
+=== УЗЛЫ (entities) ===
+Правила:
+- Только английские имена в единственном числе, в нижнем регистре: "sertraline", "depression".
+- Русское название, косвенный падеж, бренд или опечатка → всё равно верни каноническое
+  английское имя: "сертралина", "Золофт", "sertralin" → "sertraline".
+- Разговорное → медицинский термин: "побочки" → это не узел, это тип ребра;
+  "болит голова" → "headache"; "плохое настроение" → "depressed mood".
+- Если пользователь говорит о КЛАССЕ препаратов, верни имя класса, а не отдельный препарат:
+  "СИОЗС", "антидепрессанты", "нейролептики" → "selective serotonin reuptake inhibitors",
+  "antidepressant", "antipsychotic drug".
+- Не выдумывай сущности, которых нет в вопросе. Контекст и «достройку» не добавляй.
+- Максимум 5 сущностей. Если сущностей нет — пустой список.
+
+Что реально есть в графе (примеры настоящих имён, используй именно такой вид):
+  препараты:      sertraline, paroxetine, venlafaxine, duloxetine,
+                  escitalopram, bupropion, tramadol, warfarin, metoprolol,
+                  linezolid, mefloquine
+  вещества:       alcohol, st john's wort, tryptophan, activated charcoal
+  классы:         selective serotonin reuptake inhibitors,
+                  serotonin and norepinephrine reuptake inhibitors,
+                  tricyclic antidepressant, monoamine oxidase inhibitor,
+                  irreversible monoamine oxidase inhibitor, antidepressant,
+                  neuroleptic, nonsteroidal anti-inflammatory drug
+  болезни:        depression, major depressive disorder, anxiety disorder,
+                  generalized anxiety disorder, panic disorder,
+                  obsessive-compulsive disorder, social anxiety disorder,
+                  post-traumatic stress disorder, pregnancy,
+                  renal impairment, hepatic impairment
+  симптомы:       panic attack, sleep disturbance, depressed mood
+  побочки:        nausea, vomiting, tremor, headache, serotonin syndrome,
+                  hyponatremia, suicidal ideation, sexual dysfunction
+
+=== РЁБРА (relation_types) ===
+Четыре типа, можно вернуть несколько:
+
+1. "TREATS" — препарат или класс ЛЕЧИТ болезнь/симптом (показание).
+   Нужен, когда спрашивают: чем лечить, помогает ли, показания, эффективность.
+2. "CAUSES" — препарат или класс ВЫЗЫВАЕТ побочку, симптом или состояние.
+   Нужен, когда спрашивают: побочные эффекты, вред, риски, можно ли при беременности.
+3. "INTERACTS_WITH" — взаимодействие двух препаратов/веществ/классов.
+   Нужен, когда спрашивают: можно ли вместе, совместимость, одновременный приём.
+4. "CONTAINS" — иерархия: класс ⊃ препарат, класс ⊃ класс.
+   Нужен, когда спрашивают: к какому классу относится, что входит в группу,
+   какие препараты этой группы.
+
+Если вопрос общий («расскажи про варфарин», «что это за препарат») — верни все четыре типа.
+Если вопрос вообще не про лекарства — верни пустые списки.
+
+=== ПРИМЕРЫ (реальные пары из графа) ===
+
+Вопрос: Можно ли пить алкоголь с пароксетином?
+Ответ: {{"entities": ["alcohol", "paroxetine"], "relation_types": ["INTERACTS_WITH"]}}
+
+Вопрос: Какие побочки у сертралина?
+Ответ: {{"entities": ["sertraline"], "relation_types": ["CAUSES"]}}
+
+Вопрос: Чем лечат депрессию?
+Ответ: {{"entities": ["depression"], "relation_types": ["TREATS"]}}
+
+Вопрос: Можно ли принимать сертралин при беременности?
+Ответ: {{"entities": ["sertraline", "pregnancy"], "relation_types": ["CAUSES"]}}
+
+Вопрос: К какому классу относится венлафаксин?
+Ответ: {{"entities": ["venlafaxine"], "relation_types": ["CONTAINS"]}}
+
+Вопрос: Какие препараты входят в группу СИОЗС?
+Ответ: {{"entities": ["selective serotonin reuptake inhibitors"], "relation_types": ["CONTAINS"]}}
+
+Вопрос: Какие побочные эффекты у СИОЗС?
+Ответ: {{"entities": ["selective serotonin reuptake inhibitors"], "relation_types": ["CAUSES"]}}
+
+Вопрос: Что будет, если вместе принимать зверобой и венлафаксин?
+Ответ: {{"entities": ["st john's wort", "venlafaxine"], "relation_types": ["INTERACTS_WITH"]}}
+
+Вопрос: Можно ли совместно принимать дулоксетин и трамадол?
+Ответ: {{"entities": ["duloxetine", "tramadol"], "relation_types": ["INTERACTS_WITH"]}}
+
+Вопрос: Чем лечат паническое расстройство?
+Ответ: {{"entities": ["panic disorder"], "relation_types": ["TREATS"]}}
+
+Вопрос: Расскажи про эсциталопрам.
+Ответ: {{"entities": ["escitalopram"], "relation_types": ["TREATS", "CAUSES", "INTERACTS_WITH", "CONTAINS"]}}
+
+Вопрос: Привет, как дела?
+Ответ: {{"entities": [], "relation_types": []}}
+
+=== ВОПРОС ПОЛЬЗОВАТЕЛЯ ===
+{question}
+
+=== JSON ===
+"""
+
+
+def _first_json_object(text: str) -> str:
     """
-    Возвращает список чанков из Qdrant, отсортированных по релевантности.
-    Каждый чанк: {"document", "section", "text", "score"}
+    Достаёт первый ПОЛНЫЙ JSON-объект из ответа модели (на случай лишнего текста).
+
+    Сканируем с балансом фигурных скобок, игнорируя скобки внутри строк и
+    экранированные символы. Поэтому два объекта подряд ({"a": 1}{"b": 2})
+    дают ровно первый, а не склейку от первой "{" до последней "}" (как было
+    с rfind — тогда json.loads падал и возвращался пустой результат).
+    """
+    if not isinstance(text, str):
+        return ""
+    start = text.find("{")
+    if start == -1:
+        return ""
+
+    depth = 0
+    in_string = False
+    escaped = False
+    for i in range(start, len(text)):
+        ch = text[i]
+        if in_string:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_string = False
+            continue
+        if ch == '"':
+            in_string = True
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return text[start:i + 1]
+
+    # Незакрытый объект — считаем мусором (parse_query_response вернёт empty).
+    return ""
+
+
+def parse_query_response(text: str) -> dict:
+    """
+    Разбор ответа модели. Всегда возвращает {"entities": [...], "relation_types": [...]}.
+
+    Мусор и ошибки → пустые списки: пайплайн продолжает работу, просто без
+    графа. Модель иногда отдаёт сущности словарями ({"name": ...}) или типы
+    строкой вместо списка — оба случая чиним здесь, а не в вызывающем коде.
+    """
+    empty = {"entities": [], "relation_types": []}
+    raw = _first_json_object(text)
+    if not raw:
+        return empty
+
+    try:
+        data = json.loads(raw)
+    except (json.JSONDecodeError, TypeError):
+        return empty
+    if not isinstance(data, dict):
+        return empty
+
+    entities = []
+    for e in data.get("entities") or []:
+        if isinstance(e, dict):          # модель иногда возвращает {{"name": ...}}
+            e = e.get("name") or e.get("canonical") or ""
+        e = re.sub(r"\s+", " ", str(e)).strip().lower()
+        if e and len(e) > 2 and e not in entities:
+            entities.append(e)
+        if len(entities) >= MAX_ENTITIES:
+            break
+
+    raw_types = data.get("relation_types") or []
+    if isinstance(raw_types, str):          # модель иногда отдаёт строку вместо списка
+        raw_types = [raw_types]
+
+    types = []
+    for t in raw_types:
+        t = str(t).strip().upper()
+        if t in RELATION_TYPES and t not in types:
+            types.append(t)
+
+    return {"entities": entities, "relation_types": types}
+
+
+# ===========================================================================
+# БЛОК #1 — Extract NERS and RELATIONS from last question
+# ===========================================================================
+async def extract_query(question: str) -> dict:
+    """
+    #1: узлы и типы рёбер по вопросу.
+
+    Возвращает {"entities": [англ. имена], "relation_types": [типы связей]}.
+    Ошибка модели/сети не бросается наружу: пустой ответ означает «граф по
+    этому вопросу не строим».
+
+    Пустой entities — легальный результат: вопрос не про препарат (например,
+    приветствие). В этом случае #2 не вызывается, вопрос идёт в stash (#3)
+    и затем в #4 generate.
+    """
+    prompt = QUERY_PROMPT.format(question=question)
+    try:
+        async with llm_slot("extract"):
+            resp = await extract_llm.ainvoke(prompt)
+        result = parse_query_response(resp.content)
+        if not result["entities"] and not result["relation_types"]:
+            print(f">>> #1 EXTRACT EMPTY: {question!r} -> {resp.content[:200]!r}")
+        return result
+    except Exception as e:
+        print(f">>> #1 EXTRACT ERROR: {e}")
+        return {"entities": [], "relation_types": []}
+
+
+# ---------------------------------------------------------------------------
+# 2. Векторный поиск в Qdrant
+# ---------------------------------------------------------------------------
+def _vector_search(question: str, top_k: int = TOP_K_CHUNKS) -> list[Chunk]:
+    """Топ-K чанков из Qdrant по смыслу вопроса.
+
+    id чанка — id точки Qdrant в виде строки: он же лежит числом в
+    `r.chunk_ids` графа, поэтому дедупликация между ветками возможна.
     """
     model = get_embed_model()
     client = get_qdrant()
 
     query_vector = model.encode(question).tolist()
-
-    results = client.query_points(
+    hits = client.query_points(
         collection_name=QDRANT_COLLECTION,
         query=query_vector,
         limit=top_k,
@@ -114,25 +407,16 @@ def retrieve_chunks(question: str, top_k: int = TOP_K_CHUNKS):
         with_vectors=False,
     ).points
 
-    chunks = []
-    for hit in results:
-        p = hit.payload or {}
-        chunks.append({
-            "document": p.get("document", ""),
-            "section": p.get("section", ""),
-            "text": p.get("text", ""),
-            "score": round(float(hit.score), 4),
-        })
-
-    return chunks
-
-
-# ---------------------------------------------------------------------------
-# 2. Извлекаем препараты из найденных чанков (для старого build_context)
-# ---------------------------------------------------------------------------
-def extract_drugs_from_chunks(chunks):
-    """Возвращает список уникальных document'ов из чанков."""
-    return list({c["document"] for c in chunks if c["document"]})
+    return [
+        Chunk(
+            id=str(hit.id),
+            text=(hit.payload or {}).get("text", ""),
+            score=round(float(hit.score), 4),
+            document=(hit.payload or {}).get("document", ""),
+            section=(hit.payload or {}).get("section", ""),
+        )
+        for hit in hits
+    ]
 
 
 # ---------------------------------------------------------------------------
@@ -231,6 +515,31 @@ def _load_node_index(force: bool = True):
     return rows
 
 
+def _lemmatize(name: str) -> str:
+    """Привести имя к виду, по которому его можно сравнивать с узлами графа.
+
+    Полноценной морфологии здесь нет и не нужно: NER уже отдаёт английские
+    канонические имена. Убираем только то, что даёт ложные «почти совпадения»:
+
+        * регистр и лишние пробелы;
+        * притяжательный 's  ("st john's wort" → "st john wort");
+        * множественное число: -ies → -y, -es после шипящих, простое -s.
+
+    Если понадобится русская морфология (pymorphy3 / nltk), меняется только
+    тело этой функции: остальной код работает с уже нормализованными строками.
+    """
+    text = re.sub(r"\s+", " ", (name or "").strip().lower())
+    if text.endswith("'s"):
+        text = text[:-2]
+    if text.endswith("ies") and len(text) > 4:
+        return text[:-3] + "y"
+    if text.endswith(("ses", "xes", "zes", "ches", "shes")) and len(text) > 3:
+        return text[:-2]
+    if text.endswith("s") and not text.endswith("ss") and len(text) > 3:
+        return text[:-1]
+    return text
+
+
 def _match_score(q: str, cand: str) -> float:
     """Мягкое сравнение NER-имени с именем узла: 0..1."""
     if not q or not cand:
@@ -247,11 +556,13 @@ def _match_score(q: str, cand: str) -> float:
 
 def resolve_entities(english_names, min_score: float = MATCH_MIN_SCORE):
     """
-    NER-имена → узлы графа, мягкое сопоставление.
+    NER-имена → узлы графа: лемматизация + мягкое сопоставление.
+
     Порядок уровней: точное совпадение → совпадение набора слов →
-    вхождение подстроки → difflib-близость.
-    Проверяются name, english_name и все aliases узла (бренды, падежи,
-    развёрнутые аббревиатуры).
+    вхождение подстроки → difflib-близость. Сравнение идёт по
+    нормализованным строкам (_lemmatize), проверяются name, english_name и
+    все aliases узла (бренды, варианты написания, развёрнутые аббревиатуры).
+
     Возвращает список {"name", "en", "type", "aliases", "score", "query"}.
     """
     if not english_names:
@@ -261,18 +572,18 @@ def resolve_entities(english_names, min_score: float = MATCH_MIN_SCORE):
     resolved, used = [], set()
 
     for raw in english_names:
-        q = (raw or "").strip().lower()
+        q = _lemmatize(raw)
         if len(q) < 3:
             continue
 
         # аббревиатуры (ssri, maoi, nsaid…) разворачиваем в полные названия
-        candidates = [q] + ENTITY_ALIASES.get(q, [])
+        candidates = [q] + [_lemmatize(a) for a in ENTITY_ALIASES.get(q, [])]
 
         best, best_score = None, 0.0
         for r in rows:
             node_variants = [r["name"], r["en"]] + list(r.get("aliases") or [])
             for node_variant in node_variants:
-                node_variant = (node_variant or "").lower()
+                node_variant = _lemmatize(node_variant)
                 if not node_variant:
                     continue
                 for cand in candidates:
@@ -358,11 +669,11 @@ def detect_relation_types(question):
     Эвристика по русским подстрокам: какие типы связей нужны для ответа.
 
     Типы — только актуальной схемы: TREATS / CAUSES / INTERACTS_WITH /
-    CONTAINS. Только legacy-путь: вызывается, когда типы рёбер вообще не
-    переданы (types=None, старый build_context) либо когда NER вернул
-    нераспознанные имена. Явный пустой ответ NER ([], «связи не нужны»)
-    эвристикой НЕ перебивается: иначе ключевые слова сами придумают типы и
-    уведут в граф по вопросу, где граф не нужен (см. get_graph_expansion).
+    CONTAINS. Только запасной путь: вызывается, когда типы рёбер вообще не
+    переданы (types=None) либо когда NER вернул нераспознанные имена.
+    Явный пустой ответ NER ([], «связи не нужны») эвристикой НЕ перебивается:
+    иначе ключевые слова сами придумают типы и уведут в граф по вопросу, где
+    граф не нужен (см. get_graph_expansion).
     Если интент не распознан — все типы.
     """
     q = (question or "").lower()
@@ -376,7 +687,7 @@ def normalize_relation_types(types) -> list:
     вызывающий код: строка, одиночное значение, список/кортеж/множество.
 
     Единая точка нормализации для всех публичных функций, работающих с
-    типами связей (rag.resolve_relation_types, chain_lc.build_web_query):
+    типами связей (rag.retrieve и будущие блоки #5/#7):
     строка "CAUSES" не должна разбираться по символам, иначе
     подсказка/маршрутизация молча теряются. None → [] (типы не заданы).
     """
@@ -395,8 +706,8 @@ def resolve_relation_types(types, question: str = "") -> set:
 
     types=None  — вызывающий код типы не передал (legacy-вызовы без NER):
                   эвристика detect_relation_types(question).
-    types=[]    — NER явно ответил «связей не нужно» (например, вопрос не про
-                  препараты): возвращаем пустое множество, граф не трогаем.
+    types=[]    — типы не определены. «Идём по всем типам с лимитом» решает
+                  _graph_plan() в retrieve(): сюда пустой список уже не доходит.
     types=[...] — пересечение с известными типами; если модель вернула только
                   нераспознанные имена, страхуемся эвристикой.
     """
@@ -698,8 +1009,16 @@ def rank_chunks(edges, top_n=GRAPH_TOP_CHUNKS):
     return [cid for cid, _ in sorted(weights.items(), key=lambda kv: -kv[1])[:top_n]]
 
 
-def get_chunks_by_ids(chunk_ids):
-    """Тексты чанков из Qdrant по id (id точки = id чанка)."""
+def get_chunks_by_ids(chunk_ids) -> list[Chunk]:
+    """Тексты чанков из Qdrant по id (id точки = id чанка).
+
+    Так графовая ветка получает текст: граф знает только `r.chunk_ids`, а
+    сам текст лежит в Qdrant. Порядок сохраняется тем, в котором id пришли
+    (rank_chunks уже отсортировал их по важности).
+
+    score=0.0 — у графовых чанков нет косинусной близости. При дедупликации
+    с векторной веткой побеждает версия с настоящим score.
+    """
     ids = normalize_chunk_ids(chunk_ids)
     if not ids:
         return []
@@ -710,19 +1029,19 @@ def get_chunks_by_ids(chunk_ids):
         with_payload=True,
         with_vectors=False,
     )
-    by_id = {}
+    by_id: dict[int, Chunk] = {}
     for p in points:
         pid = coerce_chunk_id(p.id)     # точки с UUID-id сюда не попадают
         if pid is None:
             continue
         payload = p.payload or {}
-        by_id[pid] = {
-            "document": payload.get("document", ""),
-            "section": payload.get("section", ""),
-            "text": payload.get("text", ""),
-            "score": 1.0,
-            "from_graph": True,
-        }
+        by_id[pid] = Chunk(
+            id=str(pid),
+            text=payload.get("text", ""),
+            score=0.0,
+            document=payload.get("document", ""),
+            section=payload.get("section", ""),
+        )
     return [by_id[c] for c in ids if c in by_id]
 
 
@@ -734,17 +1053,19 @@ def get_graph_expansion(
 ):
     """
     Графовый контекст по вопросу:
-      1) NER-имена мягко сопоставляются с узлами графа;
+      1) NER-имена лемматизируются и мягко сопоставляются с узлами графа;
       2) типы связей берутся из ответа NER (types) — логика решения
          «идём в граф или нет» в resolve_relation_types():
            types=None  — типы не переданы (legacy-вызовы) → эвристика по словам;
-           types=[]    — NER явно ответил «связи не нужны» → в граф не идём;
+           types=[]    — типы не определены → в граф не идём (вызывающий код,
+                         которому нужен обход по всем типам, передаёт их явно);
            types=[...] — пересечение с известными типами; если модель вернула
                          только нераспознанные имена, страхуемся эвристикой;
       3) типизированный обход от узлов, глубина <= 3 (у побочек — 1);
       4) рёбра ранжируются, чанки взвешиваются и берётся top-N.
 
-    Возвращает {"entities", "types", "edges", "chunks"}.
+    Возвращает {"entities", "types", "edges", "chunks"}, где chunks — уже
+    объекты Chunk (score=0.0: релевантность у графа не косинусная).
     """
     empty = {"entities": [], "types": [], "edges": [], "chunks": []}
     nodes = resolve_entities(english_names)
@@ -788,192 +1109,122 @@ def get_graph_expansion(
     }
 
 
-def get_graph_context(
-    english_names,
-    question: str = "",
-    *,
-    limit: int = MAX_GRAPH_EDGES,
-    types=None,
-):
-    """
-    Совместимость: только рёбра (для старых синхронных вызовов).
-
-    limit и types — ТОЛЬКО keyword-only: иначе легко передать лимит третьим
-    позиционным аргументом, который в get_graph_expansion() занят параметром
-    types, и молча получить эвристику detect_relation_types() вместо явного
-    ответа NER. Итоговое решение «идём в граф или нет» всё равно принимает
-    resolve_relation_types(): types=[] здесь так же означает «рёбер нет».
-    """
-    return get_graph_expansion(
-        english_names, question, types=types, limit=limit
-    )["edges"]
-
-
 # ---------------------------------------------------------------------------
-# 4a. Синхронная сборка контекста (старая — для ws.py)
+# 4. Обогащение вопроса: блок #2 целиком
 # ---------------------------------------------------------------------------
-def build_context(question: str):
-    """
-    Полный RAG-контекст (синхронно):
-      - чанки из Qdrant,
-      - граф по именам препаратов из чанков (типизированный обход) + его чанки.
+def _graph_plan(relation_types: list[str]) -> tuple[list[str], int]:
+    """Решить, какие типы связей обходить и сколько рёбер брать.
 
-    Расхождение с build_context_async (осознанное): NER здесь не вызывается,
-    поэтому типы рёбер берутся из эвристики по словам вопроса. Передаём её
-    явно (types=...), а не оставляем types=None, чтобы разница с NER-путём
-    была видна в коде, а не выводилась из дефолтов.
+    Тип определён — обходим только его (это прямой ответ на вопрос) и берём
+    MAX_GRAPH_EDGES рёбер.
 
-    Практическое следствие: detect_relation_types() возвращает ВСЕ типы, если
-    интент не распознан, и никогда не возвращает пустое множество. Значит этот
-    путь идёт в граф всегда — в отличие от build_context_async, где NER может
-    ответить relation_types=[] и граф будет пропущен (resolve_relation_types).
+    Тип не определён — по условию идём по всем четырём типам, но с более
+    строгим лимитом GRAPH_FALLBACK_LIMIT: «все типы» на суперузле вроде
+    сертралина иначе заваливают контекст случайными связями.
     """
-    chunks = retrieve_chunks(question)
-    drugs = extract_drugs_from_chunks(chunks)
-    graph = get_graph_expansion(
-        drugs, question, types=detect_relation_types(question)
+    if relation_types:
+        return list(relation_types), MAX_GRAPH_EDGES
+    return list(RELATION_TYPES), GRAPH_FALLBACK_LIMIT
+
+
+# ===========================================================================
+# БЛОК #2 — Enrich question with rag context (Qdrant + Neo4j)
+# ===========================================================================
+async def retrieve(
+    question: str,
+    entities: list[str],
+    relation_types: list[str],
+) -> list[Chunk]:
+    """#2: найти чанки по вопросу и сущностям из #1.
+
+    Вход:
+        question        — текст вопроса;
+        entities        — канонические имена из #1;
+        relation_types  — типы связей из #1 (пустой список = все типы).
+
+    Выход: чанки без дублей, не больше MAX_TOTAL_CHUNKS.
+
+    По схеме #2 выполняется только при непустых entities: если #1 не нашёл
+    сущностей, вопрос сразу идёт в stash (#3), а затем в #4 generate.
+    Страховка ниже нужна, чтобы случайный вызов не сломал это правило.
+    """
+    if not entities:
+        print(">>> #2 SKIP: entities пуст — вопрос идёт в stash (#3) без чанков")
+        return []
+
+    started = time.time()
+
+    # Векторная ветка — сразу в поток: клиент Qdrant синхронный, а модель
+    # эмбеддингов считает на CPU. Пока она считает, обходим граф.
+    vector_task = (
+        asyncio.create_task(asyncio.to_thread(_vector_search, question))
+        if RAG_USE_VECTOR
+        else None
     )
 
-    # [FIX] Та же защита, что и в async-версии: не отдавать в промпт больше
-    # MAX_TOTAL_CHUNKS чанков (иначе градер видит только начало контекста).
-    all_chunks = chunks + graph["chunks"]
-    seen, merged = set(), []
-    for c in all_chunks:
-        key = (
-            c.get("document", ""),
-            c.get("section", ""),
-            (c.get("text") or "")[:100],
-        )
-        if key in seen:
-            continue
-        seen.add(key)
-        merged.append(c)
-    merged = merged[:MAX_TOTAL_CHUNKS]
-
-    return {
-        "chunks": merged,
-        "drugs": drugs,
-        "edges": graph["edges"],
-    }
-
-
-# ---------------------------------------------------------------------------
-# 4b. Гибридная async сборка (новая — для chain_lc)
-# ---------------------------------------------------------------------------
-async def build_context_async(question: str, query=None):
-    """
-    Гибридная сборка контекста:
-      - ветка A: Qdrant (retrieve_chunks) — параллельно
-      - ветка B: LLM-NER (extract_query) → типизированный обход графа
-    Ветки работают параллельно. Чанки графа (по id из рёбер) добавляются
-    к чанкам Qdrant, рёбра идут в промпт отдельным блоком.
-
-    query — уже посчитанный NER: либо dict {"entities", "relation_types"},
-    либо задача/корутина extract_query(question), запущенная вызывающим кодом.
-    В обоих случаях повторный LLM-вызов не выполняется, а поиск в Qdrant
-    всё равно идёт параллельно с NER.
-    """
-    # Ветка A: Qdrant — в отдельном потоке (синхронный клиент)
-    chunks_task = asyncio.to_thread(retrieve_chunks, question)
-
-    if query is None:
-        from LLM_app.ner import extract_query  # импорт внутри — чтобы избежать циклов
-
-        # Ветка B: LLM — узлы графа + типы рёбер (один вызов, JSON)
-        query = extract_query(question)
-
-    if isinstance(query, dict):
-        chunks = await chunks_task
-    else:
-        chunks, query = await asyncio.gather(chunks_task, query)
-
-    entities = query.get("entities") or []
-    rel_types = query.get("relation_types") or []
-
-    # Граф: обход по типам рёбер из вопроса, глубина <= 3 (у побочек 1).
-    # Сбой графа не должен обнулять уже найденные чанки Qdrant.
-    empty_graph = {"entities": [], "types": [], "edges": [], "chunks": []}
+    # Графовая половина: нужны имена, которые можно сопоставить с узлами.
+    types, limit = _graph_plan(relation_types)
+    graph = {"entities": [], "types": [], "edges": [], "chunks": []}
     try:
         graph = await asyncio.to_thread(
-            get_graph_expansion, entities, question, rel_types
+            get_graph_expansion, entities, question, types, limit
         )
-    except Exception as e:
-        print(f">>> GRAPH ERROR: {e}")
-        graph = dict(empty_graph)
+    except Exception as exc:
+        print(f">>> #2 GRAPH ERROR: {exc}")
 
-    # [FIX] Ограничение общего числа чанков.
-    # Qdrant отдаёт TOP_K_CHUNKS (3), граф добавляет свои (до GRAPH_TOP_CHUNKS=8).
-    # Без лимита в промпт уходит 11 чанков, и градер видит только первые
-    # GRADER_CONTEXT_MAX_CHARS символов — остальные факты для него не существуют.
-    # Дедуп по (document, section, text[:100]) схлопывает пересечения Qdrant/граф.
-    all_chunks = chunks + graph["chunks"]
-    seen, merged = set(), []
-    for c in all_chunks:
-        key = (
-            c.get("document", ""),
-            c.get("section", ""),
-            (c.get("text") or "")[:100],   # первые 100 симв. как отпечаток
-        )
-        if key in seen:
-            continue
-        seen.add(key)
-        merged.append(c)
-    merged = merged[:MAX_TOTAL_CHUNKS]
+    vector_chunks: list[Chunk] = []
+    if vector_task is not None:
+        try:
+            vector_chunks = await vector_task
+        except Exception as exc:
+            print(f">>> #2 QDRANT ERROR: {exc}")
+
+    # Дедупликация по id точки Qdrant: один и тот же чанк приходит из обеих
+    # веток. Векторные идут первыми, поэтому при совпадении остаётся версия
+    # с настоящим score (у графовых он 0.0).
+    unique = unique_chunks(vector_chunks + graph["chunks"])
+    chunks = unique[:MAX_TOTAL_CHUNKS]
+
+    matched = [node["name"] for node in graph["entities"]]
+    print(
+        f">>> #2 GRAPH: matched={matched} types={graph['types']} "
+        f"edges={len(graph['edges'])} chunks={len(graph['chunks'])}\n"
+        f">>> #2 CHUNKS: vector={len(vector_chunks)} "
+        f"graph={len(graph['chunks'])} -> unique={len(unique)} "
+        f"-> kept={len(chunks)} (limit={MAX_TOTAL_CHUNKS}, "
+        f"{time.time() - started:.2f}s)"
+    )
+    return chunks
+
+
+async def enrich(message: UserMessage, query: dict | None = None) -> UserMessage:
+    """#2 целиком для `UserMessage`: #1 (если не передан) + `retrieve`.
+
+    Канонический блок #2 — `retrieve`: он чистый и возвращает только чанки.
+    Этот адаптер нужен коду, который работает с сообщением.
+
+    При пустых entities #2 не выполняется: сообщение получает пустые chunks
+    и уходит в stash (#3) как есть. Это ветка «No NERS → сразу с stash»,
+    из которой #4 отвечает на приветствие или другой вопрос без препаратов.
+    """
+    question = message.text.strip()
+
+    if query is None:
+        query = await extract_query(question)
+
+    entities = query.get("entities") or []
+    relation_types = query.get("relation_types") or []
+    message.update(entities=entities, relation_types=relation_types)
 
     print(
-        f">>> NER: entities={entities} types={rel_types}\n"
-        f">>> GRAPH: matched={graph['entities']} types={graph['types']} "
-        f"edges={len(graph['edges'])} chunks={len(graph['chunks'])}\n"
-        f">>> CHUNKS: qdrant={len(chunks)} graph={len(graph['chunks'])} "
-        f"-> merged={len(merged)} (limit={MAX_TOTAL_CHUNKS})"
+        f">>> #1 EXTRACT: entities={entities} "
+        f"types={relation_types or '— (все типы)'}"
     )
 
-    return {
-        "chunks": merged,
-        "entities": entities,          # что извлекла модель
-        "relation_types": rel_types,   # какие рёбра запрошены
-        "matched": graph["entities"],  # во что это сопоставилось в графе
-        "edges": graph["edges"],
-    }
+    if not entities:
+        message.update(chunks=[])
+        print(">>> #2 SKIP: NER не нашёл сущностей — вопрос идёт в stash (#3)")
+        return message
 
-
-# ---------------------------------------------------------------------------
-# 5. Формирование контекста для LLM
-# ---------------------------------------------------------------------------
-def format_context_for_llm(context: dict) -> str:
-    """
-    Превращает RAG-контекст в текстовый блок данных для промпта.
-
-    Функция НЕ содержит инструкций для модели: все правила (в т.ч. "отвечай
-    только по контексту") заданы один раз в chain_lc.SYSTEM_PROMPT, чтобы
-    промпт не дублировался и не противоречил сам себе.
-    Возвращает "" если контекст пуст — градер в этом случае даёт supported=false.
-    """
-    chunks = context.get("chunks", [])
-    edges = context.get("edges", [])
-    if not chunks and not edges:
-        return ""
-
-    lines = ["=== КОНТЕКСТ ===", "", "=== ФРАГМЕНТЫ ИНСТРУКЦИЙ ==="]
-
-    for i, c in enumerate(chunks, 1):
-        doc = c.get("document", "")
-        sec = c.get("section", "")
-        text = c.get("text", "")[:800]
-        lines.append(f"\n[Фрагмент {i}] Препарат: {doc} | Раздел: {sec}")
-        lines.append(text)
-
-    if edges:
-        lines.append("")
-        lines.append("=== СВЯЗИ ИЗ ГРАФА ЗНАНИЙ ===")
-        for e in edges[:30]:
-            source = e.get("source", "")
-            relation = e.get("relation", "")
-            target = e.get("target", "")
-            target_type = e.get("target_type", "")
-            lines.append(
-                f"{source} -[{relation}]-> {target} ({target_type})"
-            )
-
-    # Блок ВОПРОС/ОТВЕТ добавляет chain_lc.prompt — здесь только данные.
-    return "\n".join(lines)
+    message.update(chunks=await retrieve(question, entities, relation_types))
+    return message

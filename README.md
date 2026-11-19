@@ -14,7 +14,7 @@ or larger for higher quality. The active model is selected via `MODEL` in `.env`
 no code changes required. All three pipeline roles (NER → answer → answer-grader)
 share that one model by default: **Ollama keeps one loaded copy per model name**,
 so three roles on one model cost one copy in RAM, while a separate
-`MODEL_NER`/`MODEL_GRADER` costs an extra copy plus a model reload on every switch.
+`MODEL_EXTRACT`/`MODEL_GRADER` costs an extra copy plus a model reload on every switch.
 
 Streaming WebSocket chat built on **FastAPI** and **LangChain**, fully containerized,
 with automatic database bootstrap from Hugging Face. The answer **streams smoothly
@@ -156,7 +156,7 @@ Make sure to check:
 
 - `NEO4J_PASSWORD` — at least 8 characters, Latin letters/digits/`_` only (no `$`, quotes, spaces).
   The password is applied to the downloaded database on first start.
-- `MODEL` / `MODEL_NER` — the models you pulled into Ollama.
+- `MODEL` / `MODEL_EXTRACT` — the models you pulled into Ollama.
 - `HF_TOKEN` — may be left empty for the public dataset.
 
 The file must be encoded as **UTF-8 without BOM** with **LF** line endings
@@ -187,9 +187,9 @@ cached in the `hf_cache` volume.
 |---|---|---|
 | `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | Ollama address (replaced with `host.docker.internal` in compose) |
 | `MODEL` | `qwen3:4b` | model for **all** roles: answers, NER, answer-grader |
-| `MODEL_NER` / `MODEL_GRADER` | empty → inherits `MODEL` | separate model per role (each extra name = an extra copy in RAM) |
+| `MODEL_EXTRACT` / `MODEL_GRADER` | empty → inherits `MODEL` | separate model per role (each extra name = an extra copy in RAM) |
 | `LLM_NUM_CTX` | `4096` | context window, **shared by all roles** — a different `num_ctx` per role forces Ollama to reload the model between steps |
-| `LLM_NUM_PREDICT` / `NER_NUM_PREDICT` / `GRADER_NUM_PREDICT` | `800` / `300` / `200` | max generated tokens per role |
+| `LLM_NUM_PREDICT` / `EXTRACT_NUM_PREDICT` / `GRADER_NUM_PREDICT` | `800` / `300` / `200` | max generated tokens per role |
 | `LLM_THINK` | `0` | `1` enables reasoning for thinking models (`qwen3`, `qwq`, `deepseek-r1`); on CPU reasoning is the most expensive part of a request |
 | `OLLAMA_KEEP_ALIVE` | `30m` | how long the loaded model stays in RAM (`0` = unload immediately) |
 | `LLM_MAX_CONCURRENT` | `1` | how many LLM **calls** may run at once (a slot is held for the whole stream of one call) |
@@ -218,7 +218,7 @@ Three models in RAM at once is the fastest way to make this project unusable on 
 machine without a GPU, so the app is built around **one** model:
 
 - **One model name = one copy in RAM.** NER, the answer and the answer-grader are
-  three *requests*, not three models. Keep `MODEL_NER`/`MODEL_GRADER` empty so they
+  three *requests*, not three models. Keep `MODEL_EXTRACT`/`MODEL_GRADER` empty so they
   inherit `MODEL`. Any extra model name adds its full weight to RSS and costs a
   disk reload every time the pipeline switches role.
 - **One `num_ctx` for all roles** (`LLM_NUM_CTX`). Ollama keys the loaded runner on
@@ -308,7 +308,7 @@ docker volume rm drug_llm_hf_cache   # optional: remove the model cache
 | `app` does not start, `qdrant` is unhealthy | check `docker compose logs qdrant`; the image version must match `QDRANT_VERSION` |
 | `app` does not start, `neo4j` is unhealthy | wrong password or Neo4j version older than the data format — see `NEO4J_VERSION` |
 | Empty answers, `Connection refused` to `11434` in logs | Ollama is not listening on `0.0.0.0` — see step 2 |
-| `model not found` | `ollama pull` was not run for the model in `MODEL` / `MODEL_NER` |
+| `model not found` | `ollama pull` was not run for the model in `MODEL` / `MODEL_EXTRACT` |
 | Slow first answer | the embedding model (~2 GB) is being downloaded into the `hf_cache` volume |
 | Port already in use | change `QDRANT_HTTP_PORT`, `NEO4J_HTTP_PORT`, etc. in `.env` |
 
@@ -319,11 +319,10 @@ docker volume rm drug_llm_hf_cache   # optional: remove the model cache
 ```
 LLM_app/
   main.py          # FastAPI, router and static mounting
-  chain_lc.py      # LangChain pipeline with dialogue memory
-  rag.py           # Qdrant + Neo4j + context assembly
-  ner.py           # entity extraction via Ollama
   routers/         # WebSocket and UI routers
   templates/       # HTML templates
+  langgraph/       # #0 intake, #1/#2 rag, #3 context, #4/#9 generate,
+                   # #5 grader, #7 web search, #10 stream
 static/            # CSS/JS/logo
 Dockerfile         # application image
 docker-compose.yml # storage-init + qdrant + neo4j + app

@@ -1,7 +1,7 @@
 # _tmp_rank_check.py — быстрый стенд для rank_edges без Neo4j/Qdrant.
 # Проверяет, что бюджет глубины делится между типами связи и не сгорает.
 
-from LLM_app.rag import rank_edges, DEPTH_QUOTA, MAX_GRAPH_EDGES
+from LLM_app.langgraph.rag import rank_edges, DEPTH_QUOTA, MAX_GRAPH_EDGES
 
 
 def edge(src, rel, dst, depth=1, evidence=1):

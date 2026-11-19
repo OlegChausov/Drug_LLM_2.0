@@ -1,5 +1,5 @@
 
-        const ws = new WebSocket(`ws://${location.host}/ws_lc`);
+        const ws = new WebSocket(`ws://${location.host}/ws_lg`);
 
         let lastLLMBlock = null;
         let llmBuffer = "";
@@ -47,16 +47,16 @@
             generationTimer = setTimeout(finishGeneration, 1500);
         };
 
-        ws.onopen = () => console.log("ws_lc connected");
+        ws.onopen = () => console.log("ws_lg connected");
 
         ws.onclose = () => {
-            console.log("ws_lc closed");
+            console.log("ws_lg closed");
             sendBtn.disabled = true;
             sendBtn.textContent = "Offline";
             promptInput.disabled = true;
         };
 
-        ws.onerror = (e) => console.error("ws_lc error", e);
+        ws.onerror = (e) => console.error("ws_lg error", e);
 
         // ========== КНОПКА «КОПИРОВАТЬ» ==========
         function addCopyButton(block) {

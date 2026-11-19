@@ -1,4 +1,4 @@
-# LLM_app/routers/ui_lc.py
+# LLM_app/routers/ui_lg.py
 
 from fastapi import APIRouter, Request
 from fastapi.responses import HTMLResponse
@@ -8,9 +8,9 @@ from LLM_app.config import templates
 router = APIRouter()
 
 
-@router.get("/ui_lc", response_class=HTMLResponse)
-def ui_lc(request: Request):
-    return templates.TemplateResponse(request, "index_lc.html")
+@router.get("/ui_lg", response_class=HTMLResponse)
+def ui_lg(request: Request):
+    return templates.TemplateResponse(request, "index_lg.html")
 
 
 router1 = APIRouter()

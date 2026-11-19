@@ -6,7 +6,7 @@
 
 ВАЖНО: скрипт УДАЛЯЕТ коллекцию "drugs" и создаёт её заново при каждом
 запуске. id точки = id чанка, поэтому chunk_ids из рёбер графа напрямую
-превращаются в тексты чанков (см. LLM_app/rag.py: get_chunks_by_ids).
+превращаются в тексты чанков (см. LLM_app/langgraph/rag.py: get_chunks_by_ids).
 
 Запуск: python Data_making/load_drugs.py
 """
