@@ -9,11 +9,9 @@ storage/
 backend_export/
 
 # ========== Скрипты подготовки данных ==========
-# Data_making/ теперь ВХОДИТ в репозиторий: это ETL графа, canonical_nodes.json
-# и edges.json — из них собирается вся база Neo4j. Игнорируются только кэши
-# ответов модели и рабочие выгрузки.
-Data_making/*_cache/
-Data_making/raw_and_json_data/
+# ETL графа и рабочие данные остаются локально: в репозиторий входит только
+# рантайм приложения и готовые базы на Hugging Face.
+Data_making/
 
 # ========== Python ==========
 __pycache__/
@@ -70,9 +68,8 @@ upload_to_hf.py
 ner_export.json
 mapping_ru_en.json
 mapping_en_ru.json
-# test_*.py игнорируется только в корне (разовые пробы), тесты пайплайна нужны
+# разовые локальные пробы в корне не публикуются
 /test_*.py
-!Data_making/test_*.py
 
 # ========== Node (если появится) ==========
 node_modules/

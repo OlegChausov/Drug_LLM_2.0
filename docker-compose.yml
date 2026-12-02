@@ -71,39 +71,41 @@ services:
       start_period: 60s
     restart: unless-stopped
 
-  # --- Сервис app закомментирован, так как вы запускаете uvicorn вручную на хосте ---
-  # app:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile
-  #   container_name: llm-app
-  #   ports:
-  #     - "127.0.0.1:8000:8000"
-  #   env_file:
-  #     - .env
-  #   environment:
-  #     - QDRANT_URL=http://qdrant:6333
-  #     - NEO4J_URI=bolt://neo4j:7687
-  #     - OLLAMA_BASE_URL=http://host.docker.internal:11434
-  #     - HF_HOME=/root/.cache/huggingface
-  #   extra_hosts:
-  #     - "host.docker.internal:host-gateway"
-  #   volumes:
-  #     - hf_cache:/root/.cache/huggingface
-  #   depends_on:
-  #     storage-init:
-  #       condition: service_completed_successfully
-  #     qdrant:
-  #       condition: service_healthy
-  #     neo4j:
-  #       condition: service_healthy
-  #   healthcheck:
-  #     test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/ui_lc >/dev/null || exit 1"]
-  #     interval: 30s
-  #     timeout: 10s
-  #     retries: 5
-  #     start_period: 60s
-  #   restart: unless-stopped
+  # Полный Docker-режим: `docker compose --profile full up -d --build`.
+  # Без профиля поднимаются только БД, а приложение запускается на хосте.
+  app:
+    profiles: ["full"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: llm-app
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      - QDRANT_URL=http://qdrant:6333
+      - NEO4J_URI=bolt://neo4j:7687
+      - OLLAMA_BASE_URL=http://host.docker.internal:11434
+      - HF_HOME=/root/.cache/huggingface
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    depends_on:
+      storage-init:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_started
+      neo4j:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/ui_lg >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
 
 volumes:
   hf_cache:
