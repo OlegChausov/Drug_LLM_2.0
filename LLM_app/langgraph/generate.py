@@ -13,9 +13,10 @@
 
     #4                                   #9
     ┌──────────────────────────┐         ┌──────────────────────────┐
-    │ SYSTEM_PROMPT            │         │ SYSTEM_PROMPT            │
+    │ SYSTEM: SYSTEM_PROMPT    │         │ SYSTEM: SYSTEM_PROMPT    │
     │                          │         │ + WEB_RULES              │
-    │ === КОНТЕКСТ ===         │         │ === КОНТЕКСТ ===         │
+    ├──────────────────────────┤         ├──────────────────────────┤
+    │ HUMAN: === КОНТЕКСТ ===  │         │ HUMAN: === КОНТЕКСТ ===  │
     │ [1] Сертралин | Побочки  │         │ [1] Сертралин | Побочки  │
     │ <текст чанка>            │         │ === ЧЕРНОВИК ===         │
     │                          │         │ <ответ #4>               │
@@ -66,6 +67,8 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
+
 from LLM_app.langgraph.context import Context
 from LLM_app.langgraph.message import (
     AssistantMessage,
@@ -95,6 +98,12 @@ WEB_DRAFT_MAX_CHARS = int(os.getenv("WEB_DRAFT_MAX_CHARS", "1000"))
 SYSTEM_PROMPT = """\
 Ты — медицинский ассистент по лекарственным препаратам. Отвечай по-русски.
 
+Как отвечать (важнее остальных правил):
+- Не рассуждай вслух. Запрещены фразы «Хм», «Хорошо», «Пользователь
+  спрашивает», «Мне нужно», «Сначала проверю», «Посмотрю», «Проверю».
+- Не объясняй, как ты выбираешь ответ, и не пересказывай эти правила.
+- Первое слово ответа — по существу вопроса.
+
 Правила:
 1. Источник фактов — блок "КОНТЕКСТ": фрагменты инструкций по применению и
    связи из графа знаний. Общие медицинские сведения (механизм действия,
@@ -113,10 +122,11 @@ SYSTEM_PROMPT = """\
    если их нет в КОНТЕКСТЕ, не используй.
 7. Не выдумывай дозировки, формы выпуска, названия аптек и адреса.
 8. Отвечай коротко: 3–6 предложений, списком — если пунктов несколько.
+   Короткая реплика (приветствие, благодарность) — 1–2 предложения.
    Не пересказывай вопрос и не начинай с "Конечно".
 """
 
-# Добавка только для #9: правила 9–11 продолжают нумерацию базовых.
+# Добавка только для #9: правила 9–12 продолжают нумерацию базовых.
 WEB_RULES = """\
 9. В блоке "ВЕБ-ИСТОЧНИКИ" — результаты поиска в интернете. Используй их там,
    где не хватает КОНТЕКСТА. Если веб противоречит инструкции — верь инструкции.
@@ -124,26 +134,133 @@ WEB_RULES = """\
 11. Блок "ЧЕРНОВИК" — предыдущая попытка ответа, признанная неполной. Сохрани
    из неё всё, что подтверждается КОНТЕКСТОМ, и добавь недостающее из
    ВЕБ-ИСТОЧНИКОВ. Если черновик расходится с КОНТЕКСТОМ — верь КОНТЕКСТУ.
+12. На вопрос «где купить / есть ли в аптеке» отвечай только аптеками и
+   адресами из ВЕБ-ИСТОЧНИКОВ. Название производителя (Лекфарм, КРКА,
+   Нобель Илач, Сан фармасьютикалс и т.п.) — это НЕ аптека, не указывай его
+   как место покупки. Если аптек в источниках нет — скажи, что список аптек
+   не найден, и приведи URL. Фразу "в предоставленных источниках ответа нет"
+   в #9 не пиши: веб-источники уже есть.
 """
 
 
 # Модель иногда повторяет маркер из промпта или ставит "Ответ:" перед текстом.
 _ECHO_RE = re.compile(r"^(?:={2,}\s*ОТВЕТ\s*={2,}|ОТВЕТ\s*:|Ответ\s*:)\s*", re.IGNORECASE)
+# Некоторые сборки qwen3 всё же кладут монолог в content, обрамляя его тегами
+# <think>…</think>. Это не ответ: вырезаем блок целиком.
+_THINK_OPEN_RE = re.compile(r"<think\b[^>]*>", re.IGNORECASE)
+_THINK_CLOSE_RE = re.compile(r"</think\s*>", re.IGNORECASE)
+
+# Служебные строки промпта, которые слабая модель копирует в ответ дословно:
+# «Готовый ответ:», «Готовый ответ пользователю, без рассуждений…», «Первое
+# слово — по существу». Это не факты и не ответ — такие строки выкидываем
+# целиком, иначе пользователь видит инструкцию вместо содержания.
+_SERVICE_LINE_RE = re.compile(
+    r"^(?:"
+    r"готовый\s+ответ\s*:?\s*$"
+    r"|готовый\s+ответ\s+пользователю"
+    r"|сразу\s+готовый\s+ответ"
+    r"|без\s+рассуждений"
+    r"|не\s+рассуждай"
+    r"|не\s+объясняй"
+    r"|первое\s+слово"
+    r"|(?:={2,}\s*[^=\n]{1,40}\s*={2,})"
+    r")",
+    re.IGNORECASE,
+)
+
+# Слова длиннее трёх букв: «где», «его», «в» — не в счёт, они есть в любом
+# вопросе и дали бы ложное совпадение.
+_WORD_RE = re.compile(r"\w+", re.UNICODE)
 
 
-def _clean_answer(text: str) -> str:
+def _content_words(text: str) -> set[str]:
+    return {w for w in _WORD_RE.findall((text or "").lower()) if len(w) > 3}
+
+
+def _strip_thinking(text: str) -> str:
+    """Убрать <think>…</think>, если модель вставила рассуждения в content.
+
+    Всё до последнего закрывающего тега — рассуждения: при think=true
+    Ollama отдаёт их отдельным полем, но при ошибке шаблона они попадают
+    в content перед ответом. Открывающий/закрывающий тег без пары тоже
+    убираем: пользователю не нужны служебные маркеры.
+    """
+    if _THINK_CLOSE_RE.search(text):
+        text = _THINK_CLOSE_RE.split(text)[-1]
+    text = _THINK_OPEN_RE.sub("", text)
+    return _THINK_CLOSE_RE.sub("", text)
+
+
+def _drop_service_lines(text: str) -> str:
+    """Убрать строки, дословно скопированные из служебной части промпта.
+
+    В отличие от `_strip_thinking`, это не про рассуждения, а про обвязку:
+    «=== ОТВЕТ ===», «Готовый ответ:», «Первое слово — по существу».
+    Пустые строки после вырезания схлопываем, чтобы ответ не начинался
+    с провала.
+    """
+    kept: list[str] = []
+    for line in text.split("\n"):
+        if _SERVICE_LINE_RE.match(line.strip()):
+            continue
+        kept.append(line)
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(kept)).strip()
+
+
+def _drop_question_echo(text: str, question: str) -> str:
+    """Снять строки-вопросы, повторяющие вопрос пользователя.
+
+    Слабая модель иногда начинает ответ с заголовка «Где купить X в Минске?»
+    и только потом отвечает. В #4 такое ловит градер (#5), но у #9 проверки
+    нет, поэтому чистим здесь. Снимаем только строку, которая кончается
+    вопросительным знаком и делит с вопросом хотя бы два значимых слова:
+    обычный вопрос внутри ответа («Что делать при передозировке?») остаётся.
+    """
+    lines = text.split("\n")
+    while lines and _is_question_echo_line(lines[0], question):
+        lines.pop(0)
+
+    # Частая форма — вопрос и ответ в одной строке: «Где купить X? В аптеке
+    # №1». Заголовок-вопрос снимаем, ответ после него оставляем.
+    if lines:
+        first = lines[0]
+        mark = first.find("?")
+        if mark != -1 and _is_question_echo_line(first[: mark + 1], question):
+            rest = first[mark + 1 :].lstrip(" .—–-")
+            if rest:
+                lines[0] = rest
+            else:
+                lines.pop(0)
+
+    return "\n".join(lines).strip()
+
+
+def _is_question_echo_line(line: str, question: str) -> bool:
+    stripped = line.strip()
+    if not stripped.endswith("?"):
+        return False
+    return len(_content_words(stripped) & _content_words(question)) >= 2
+
+
+def _clean_answer(text: str, question: str | None = None) -> str:
     """Убрать служебную обвязку, которую модель копирует из промпта.
 
-    Три типовые привычки 4B-модели: повторить "=== ОТВЕТ ===", начать с
-    "Ответ:" и дописать в конце ещё один заголовок блока. Всё это портит
-    и ответ пользователю, и проверку #5.
+    Привычки слабой модели: повторить "=== ОТВЕТ ===", начать с "Ответ:",
+    дописать в конце ещё один заголовок блока, а то и целую служебную фразу
+    («Готовый ответ пользователю, без рассуждений и пояснений…»). Всё это
+    портит и ответ пользователю, и проверку #5. Отдельно снимаются теги
+    <think> с монологом и повтор вопроса первой строкой.
     """
-    text = text.replace("\r\n", "\n").strip()
+    text = _strip_thinking(text.replace("\r\n", "\n")).strip()
     for _ in range(3):
         trimmed = _ECHO_RE.sub("", text).strip()
         if trimmed == text:
             break
         text = trimmed
+
+    text = _drop_service_lines(text)
+    if question:
+        text = _drop_question_echo(text, question)
 
     lines = text.split("\n")
     while lines and lines[-1].strip().startswith("==="):
@@ -161,14 +278,19 @@ def _compose(
     context: Context,
     web_context: str | None = None,
     draft: str | None = None,
-) -> tuple[str, dict[str, int]]:
-    """Собрать промпт и размеры блоков (для лога и тестов).
+) -> tuple[list[BaseMessage], dict[str, int]]:
+    """Собрать сообщения и размеры блоков (для лога и тестов).
 
     `web_context is None` — это #4, иначе #9. Именно `is None`, а не пустая
     строка: пустой веб-контекст — ошибка маршрутизации, её ловит generate_web.
 
     `draft` учитывается только в #9 и может быть пустым: #4 умеет вернуть
     «ответа нет», и тогда блока ЧЕРНОВИК просто нет.
+
+    Правила уходят отдельным SYSTEM-сообщением, а данные — HUMAN-сообщением.
+    Раньше всё было одной строкой, и 1.7B принимала служебную фразу перед
+    «=== ОТВЕТ ===» за начало ответа. Роль system модель копирует в разы
+    реже, чем последние строки пользовательского текста.
     """
     question = context.question_text()
     history = _history_block(context)
@@ -177,11 +299,11 @@ def _compose(
     chunk_budget = WEB_CHUNKS_MAX_CHARS if web_context is not None else GENERATE_CONTEXT_MAX_CHARS
     context_block, included = chunks_block(chunks, chunk_budget)
 
-    parts = [SYSTEM_PROMPT]
+    system = SYSTEM_PROMPT
     if web_context is not None:
-        parts.append(WEB_RULES)
+        system = f"{SYSTEM_PROMPT}\n{WEB_RULES}"
 
-    parts.append(context_block)
+    parts = [context_block]
 
     draft_chars = 0
     if web_context is not None and draft and draft.strip():
@@ -204,7 +326,15 @@ def _compose(
 
     parts.append(f"=== ИСТОРИЯ ДИАЛОГА ===\n{history}")
     parts.append(f"=== ВОПРОС ===\n{question}")
+    # Маркер — единственная затравка ответа. Никаких служебных фраз рядом:
+    # именно их слабая модель и копировала в готовый ответ.
     parts.append("=== ОТВЕТ ===")
+
+    human = "\n\n".join(parts)
+    messages: list[BaseMessage] = [
+        SystemMessage(content=system),
+        HumanMessage(content=human),
+    ]
 
     sizes = {
         "chunks": len(chunks),
@@ -213,8 +343,10 @@ def _compose(
         "draft": draft_chars,
         "history": len(history),
         "web": web_chars,
+        "system": len(system),
+        "prompt": len(system) + len(human),
     }
-    return "\n\n".join(parts), sizes
+    return messages, sizes
 
 
 def build_prompt(
@@ -222,8 +354,9 @@ def build_prompt(
     web_context: str | None = None,
     draft: str | None = None,
 ) -> str:
-    """Только промпт — без вызова модели. Нужен тестам и отладке."""
-    return _compose(context, web_context, draft)[0]
+    """Плоский текст промпта — без вызова модели. Нужен тестам и отладке."""
+    messages, _ = _compose(context, web_context, draft)
+    return "\n\n".join(str(m.content) for m in messages)
 
 
 async def generate(context: Context) -> AssistantMessage:
@@ -235,17 +368,17 @@ async def generate(context: Context) -> AssistantMessage:
     упавшая модель означает неудавшийся ход, и worker закроет его
     `AssistantMessage(text=None, source="error")`.
     """
-    prompt, sizes = _compose(context)
+    messages, sizes = _compose(context)
     started = time.time()
 
     async with llm_slot("main"):
-        response = await main_llm.ainvoke(prompt)
+        response = await main_llm.ainvoke(messages)
 
-    text = _clean_answer(content_to_text(response.content))
+    text = _clean_answer(content_to_text(response.content), context.question_text())
     print(
         f">>> #4 GEN: chunks={sizes['included']}/{sizes['chunks']} "
         f"context={sizes['context']} симв. history={sizes['history']} симв. "
-        f"prompt={len(prompt)} симв. answer={len(text)} симв. "
+        f"prompt={sizes['prompt']} симв. answer={len(text)} симв. "
         f"({time.time() - started:.2f}s)"
     )
     if not text:
@@ -276,18 +409,38 @@ async def generate_web(
             "как failed (route_after_web)"
         )
 
-    prompt, sizes = _compose(context, web_context.strip(), draft)
+    messages, sizes = _compose(context, web_context.strip(), draft)
+    question = context.question_text()
     started = time.time()
 
     async with llm_slot("main"):
-        response = await main_llm.ainvoke(prompt)
+        response = await main_llm.ainvoke(messages)
 
-    text = _clean_answer(content_to_text(response.content))
+    text = _clean_answer(content_to_text(response.content), question)
+
+    # Страховка от копирования служебной строки: если после чистки не осталось
+    # содержания, один раз просим ответить заново. Случай редкий, но у #9 нет
+    # градера, и без повтора пользователь получил бы пустоту.
+    if not text:
+        print(">>> #9 GEN-WEB RETRY: модель вернула только служебную строку")
+        retry = messages + [
+            HumanMessage(
+                content=(
+                    "Предыдущий ответ пуст: в нём была только служебная фраза. "
+                    "Ответь на ВОПРОС по ВЕБ-ИСТОЧНИКАМ и КОНТЕКСТУ. "
+                    "Только содержание ответа, без заголовков и без пересказа вопроса."
+                )
+            )
+        ]
+        async with llm_slot("main"):
+            response = await main_llm.ainvoke(retry)
+        text = _clean_answer(content_to_text(response.content), question)
+
     print(
         f">>> #9 GEN-WEB: chunks={sizes['included']}/{sizes['chunks']} "
         f"context={sizes['context']} симв. draft={sizes['draft']} симв. "
         f"web={sizes['web']} симв. history={sizes['history']} симв. "
-        f"prompt={len(prompt)} симв. answer={len(text)} симв. "
+        f"prompt={sizes['prompt']} симв. answer={len(text)} симв. "
         f"({time.time() - started:.2f}s)"
     )
     if not text:

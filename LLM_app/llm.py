@@ -22,10 +22,13 @@
    контекста (f16): 4096 ≈ 0.6 ГБ, 8192 ≈ 1.2 ГБ, 32768 ≈ 4.8 ГБ.
    На машине без GPU 4096 — разумный потолок.
 
-4. Думающие модели (qwen3, qwq, deepseek-r1) по умолчанию тратят сотни
-   токенов на рассуждения — на CPU это самая дорогая часть запроса.
-   Для разбора вопроса/grader (короткий JSON по шаблону) рассуждения бесполезны.
-   Управляется LLM_THINK (по умолчанию 0 = выключены).
+4. Думающие модели (qwen3, qwq, deepseek-r1) тратят токены на рассуждения.
+   Для qwen3 `think=false` НЕ убирает рассуждения: Ollama оставляет их в
+   `content`, и пользователь видит монолог «Хм, пользователь спрашивает…».
+   `think=true` наоборот отделяет рассуждения в отдельное поле, а `content`
+   содержит только готовый ответ. Поэтому основной модели рассуждения
+   ВКЛЮЧЕНЫ (`LLM_THINK=1` по умолчанию), а #1/#5 (короткий JSON) — всегда
+   с `reasoning=False`: там рассуждения только съедают лимит токенов.
 """
 
 from __future__ import annotations
@@ -58,15 +61,20 @@ MODEL_GRADER = os.getenv("MODEL_GRADER") or MODEL
 # --- Общий контекст для всех ролей (см. п.2 в docstring) ---
 NUM_CTX = _env_int("LLM_NUM_CTX", 4096)
 
-MAIN_NUM_PREDICT = _env_int("LLM_NUM_PREDICT", 800)     # основной ответ
+MAIN_NUM_PREDICT = _env_int("LLM_NUM_PREDICT", 1500)    # основной ответ
 EXTRACT_NUM_PREDICT = _env_int("EXTRACT_NUM_PREDICT", 300)  # JSON-ответ разбора вопроса
 GRADER_NUM_PREDICT = _env_int("GRADER_NUM_PREDICT", 200)  # JSON-вердикт градера
 
 # Сколько держать модель в памяти между запросами ("0" — выгружать сразу).
 KEEP_ALIVE = os.getenv("OLLAMA_KEEP_ALIVE", "30m")
 
-# Выключать рассуждения у думающих моделей.
-THINK = str(os.getenv("LLM_THINK", "0")).strip().lower() in ("1", "true", "yes", "on")
+# Рассуждения думающих моделей.
+# 1 — модель думает «про себя»: Ollama отдаёт рассуждения отдельным полем,
+#     а content содержит только готовый ответ.
+# 0 — попытка выключить рассуждения. Для qwen3 это НЕ работает: монолог
+#     остаётся в content и уходит пользователю. Оставлено для моделей,
+#     которые действительно умеют выключать thinking.
+THINK = str(os.getenv("LLM_THINK", "1")).strip().lower() in ("1", "true", "yes", "on")
 
 # Модели, у которых Ollama поддерживает флаг `think`.
 _THINKING_HINTS = ("qwen3", "qwq", "deepseek-r1", "magistral")
@@ -156,6 +164,7 @@ def _make_llm(
     num_predict: int,
     json_mode: bool = False,
     temperature: float | None = None,
+    reasoning: bool | None = None,
     role: str = "llm",
 ) -> ChatOllama:
     kwargs: dict = {
@@ -169,26 +178,32 @@ def _make_llm(
         kwargs["format"] = "json"
     if temperature is not None:
         kwargs["temperature"] = temperature
-    if not THINK and _is_thinking_model(model):
-        kwargs["reasoning"] = False       # Ollama: think=false
+    # Флаг передаём только думающим моделям: qwen2.5/phi3 его не поддерживают.
+    if reasoning is not None and _is_thinking_model(model):
+        kwargs["reasoning"] = reasoning       # Ollama: think=true/false
 
+    mode = "—" if reasoning is None else ("on" if reasoning else "off")
     print(
         f">>> LLM({role}): model={model} num_ctx={NUM_CTX} "
-        f"num_predict={num_predict} think={THINK}"
+        f"num_predict={num_predict} think={mode}"
     )
 
     return _build_chat_ollama(kwargs, role)
 
 
 # --- Экземпляры на роль (объекты langchain, модель в Ollama — одна) ---
-main_llm = _make_llm(MODEL, num_predict=MAIN_NUM_PREDICT, role="main")
+# Основной модели рассуждения нужны: иначе qwen3 вываливает их в content.
+# #1/#5 — наоборот: у них JSON по шаблону, рассуждения только мешают.
+main_llm = _make_llm(
+    MODEL, num_predict=MAIN_NUM_PREDICT, reasoning=THINK, role="main",
+)
 extract_llm = _make_llm(
     MODEL_EXTRACT, num_predict=EXTRACT_NUM_PREDICT, json_mode=True, temperature=0,
-    role="extract",
+    reasoning=False, role="extract",
 )
 grader_llm = _make_llm(
     MODEL_GRADER, num_predict=GRADER_NUM_PREDICT, json_mode=True,
-    temperature=0, role="grader",
+    temperature=0, reasoning=False, role="grader",
 )
 
 MODELS_IN_USE = sorted({MODEL, MODEL_EXTRACT, MODEL_GRADER})

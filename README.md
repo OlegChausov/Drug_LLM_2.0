@@ -189,8 +189,8 @@ cached in the `hf_cache` volume.
 | `MODEL` | `qwen3:4b` | model for **all** roles: answers, NER, answer-grader |
 | `MODEL_EXTRACT` / `MODEL_GRADER` | empty → inherits `MODEL` | separate model per role (each extra name = an extra copy in RAM) |
 | `LLM_NUM_CTX` | `4096` | context window, **shared by all roles** — a different `num_ctx` per role forces Ollama to reload the model between steps |
-| `LLM_NUM_PREDICT` / `EXTRACT_NUM_PREDICT` / `GRADER_NUM_PREDICT` | `800` / `300` / `200` | max generated tokens per role |
-| `LLM_THINK` | `0` | `1` enables reasoning for thinking models (`qwen3`, `qwq`, `deepseek-r1`); on CPU reasoning is the most expensive part of a request |
+| `LLM_NUM_PREDICT` / `EXTRACT_NUM_PREDICT` / `GRADER_NUM_PREDICT` | `1500` / `300` / `200` | max generated tokens per role; for the main answer this **includes** reasoning tokens |
+| `LLM_THINK` | `1` | `1` makes thinking models (`qwen3`, `qwq`, `deepseek-r1`) reason in a separate field, so only the finished answer reaches the user. `0` does **not** disable reasoning for `qwen3` — the monologue stays in `content`. NER/grader always run with reasoning off in code |
 | `OLLAMA_KEEP_ALIVE` | `30m` | how long the loaded model stays in RAM (`0` = unload immediately) |
 | `LLM_MAX_CONCURRENT` | `1` | how many LLM **calls** may run at once (a slot is held for the whole stream of one call) |
 | `LLM_REQUESTS_CONCURRENT` | `1` | how many **requests** (dialogues) are served at once as a whole: the steps of one question — NER → draft → grader → [web] → draft → grader — run back-to-back, so a foreign NER/grader cannot slip into the gaps. `0` disables it (only per-call serialization remains) |
@@ -227,9 +227,11 @@ machine without a GPU, so the app is built around **one** model:
 - **KV-cache is the real memory cost.** For `qwen3:4b` it is ~150 KB per context
   token: `4096` ≈ 0.6 GB, `8192` ≈ 1.2 GB, `32768` ≈ 4.8 GB. Add the weights
   (~2.5 GB for q4_K_M) and you get ~3.1 GB for the whole LLM at `LLM_NUM_CTX=4096`.
-- **Reasoning is off by default** (`LLM_THINK=0`). `qwen3` otherwise spends hundreds
-  of tokens "thinking" before the first visible token; for NER/grader JSON output it
-  is pure waste.
+- **Reasoning stays out of the answer** (`LLM_THINK=1`). For `qwen3`, `think=false`
+  does not remove reasoning: Ollama leaves the monologue in `content`, and the user
+  sees «Хм, пользователь спрашивает…». `think=true` moves it to a separate field and
+  keeps `content` clean. NER/grader JSON calls still run with reasoning off, because
+  there it only burns the token budget.
 - **Calls are serialized** (`LLM_MAX_CONCURRENT=1`): parallel requests on CPU do not
   go faster, they just split the cores and multiply KV-cache slots.
 - **Requests are serialized too** (`LLM_REQUESTS_CONCURRENT=1`). One question is

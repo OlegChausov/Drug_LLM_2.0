@@ -35,6 +35,7 @@
 from __future__ import annotations
 
 import asyncio
+import re
 from typing import Literal, TypedDict
 
 from langgraph.graph import END, START, StateGraph
@@ -42,7 +43,7 @@ from langgraph.graph import END, START, StateGraph
 from .context import Context
 from .generate import generate as _generate
 from .generate import generate_web as _generate_web
-from .grader import Verdict, grade as _grade
+from .grader import Verdict, grade as _grade, is_purchase_question
 from .message import AssistantMessage, Chunk, UserMessage
 from .rag import extract_query as _extract_query
 from .rag import retrieve as _retrieve
@@ -88,12 +89,106 @@ class TurnState(TypedDict, total=False):
 # ===========================================================================
 # Узлы: тонкие адаптеры. Ни один узел не решает, какой блок вызвать следующим.
 # ===========================================================================
+# Слова-отсылки: «где ЕГО купить», «а ОН помогает». Названия препарата в
+# вопросе нет, но ссылка на предыдущий ход явная. Без переноса сущностей
+# #1 вернёт пусто, #2 будет пропущен, и модель останется без чанков.
+_FOLLOWUP_WORDS = {
+    "его", "её", "ее", "ему", "ей", "им", "ним", "нем", "неё", "нее", "него",
+    "этот", "эта", "эти", "этого", "этому", "этом", "этим",
+    "такой", "такая", "такие", "такого", "таком",
+    "там", "тут", "ещё", "еще",
+}
+
+
+def _carry_entities(state: TurnState) -> tuple[list[str], list[str]] | None:
+    """Сущности прошлого вопроса, если новый — отсылка к нему."""
+    words = {
+        w.strip(".,!?;:()«»\"'—-")
+        for w in (state.get("question") or "").lower().split()
+    }
+    if not words & _FOLLOWUP_WORDS:
+        return None
+    session = state.get("session")
+    if session is None:
+        return None
+    previous = session.get_last_qw()
+    if previous is None or not previous.entities:
+        return None
+    return list(previous.entities), list(previous.relation_types or [])
+
+
+# Адрес в ответе: «ул. Минская», «проспект Независимости», «г. Логойск».
+# Проверяем только значимое слово — название улицы или города. Номер дома
+# не сверяем: в источнике он может быть записан иначе, а выдуманное название
+# улицы видно сразу.
+_ADDRESS_RE = re.compile(
+    r"(?i:(ул\.|улица|пр-т|просп\.|проспект|пер\.|переулок|г\.|город))\s+"
+    r"([A-ZА-ЯЁ][\w\-]+)"
+)
+_URL_LINE_RE = re.compile(r"^URL:\s*(\S+)", re.MULTILINE)
+# Для города сравниваем основу: «в г. Минске» и «Минск» — один город.
+# Для улицы — точное совпадение: «Минская» не должна проходить за счёт «Минск».
+_CITY_PREFIXES = {"г.", "город"}
+
+
+def _addresses_are_grounded(text: str, web_context: str) -> bool:
+    """Все улицы и города из ответа есть в веб-источниках."""
+    haystack = (web_context or "").casefold()
+    for prefix, token in _ADDRESS_RE.findall(text):
+        value = token.casefold()
+        if prefix.casefold() in _CITY_PREFIXES and len(value) > 5:
+            value = value[:-2]
+        if value not in haystack:
+            return False
+    return True
+
+
+def _purchase_fallback(web_context: str) -> str:
+    """Честный ответ, когда модель дописала адреса, которых нет в источниках."""
+    urls = _URL_LINE_RE.findall(web_context or "")
+    message = (
+        "В найденных источниках нет подтверждённого списка аптек с адресами, "
+        "поэтому конкретные аптеки не называю."
+    )
+    if urls:
+        message += f"\nПроверить наличие и цены: {urls[0]}"
+    return message
+
+
+# «В предоставленных источниках ответа нет» — фраза из правил #4. В #9 она
+# бессмысленна: веб-источники уже есть, и модель просто дописывает отказ в
+# конец ответа. Ловим только формы про ОТСУТСТВИЕ ОТВЕТА, а не про отсутствие
+# конкретных данных («нет информации о ценах» — это содержательная фраза).
+_NO_SOURCES_RE = re.compile(
+    r"(?im)"
+    r"(?:^\s*|(?<=[.!?])\s+)"
+    r"в\s+(?:пред[оа]?ставленных\s+)?источниках\s+"
+    r"(?:ответа\s+нет|нет\s+ответа|ответа\s+не\s+найдено|ответ\s+не\s+найден)"
+    r"\s*[.!]?\s*$"
+)
+
+
+def _strip_no_sources_claim(text: str) -> str:
+    """Убрать из веб-ответа фразу «в источниках ответа нет»."""
+    cleaned = _NO_SOURCES_RE.sub("", text)
+    return re.sub(r"\n{3,}", "\n\n", cleaned).strip()
+
+
 async def extract(state: TurnState) -> dict:
     """#1: разобрать вопрос на сущности и типы связей."""
     query = await _extract_query(state["question"])
+    entities = query.get("entities") or []
+    relation_types = query.get("relation_types") or []
+
+    if not entities:
+        carried = _carry_entities(state)
+        if carried:
+            entities, relation_types = carried
+            print(f">>> #1 FOLLOW-UP: сущности прошлого хода {entities}")
+
     return {
-        "entities": query.get("entities") or [],
-        "relation_types": query.get("relation_types") or [],
+        "entities": entities,
+        "relation_types": relation_types,
     }
 
 
@@ -158,6 +253,17 @@ async def web_search_node(state: TurnState) -> dict:
     verdict = state["verdict"]
     query = verdict.search_query or state["question"]
 
+    # Отсылка без названия препарата («где его купить») даст Tavily мусорный
+    # запрос. Если препарат известен по #1 — дописываем его к запросу.
+    entities = state.get("entities") or []
+    if entities and any(w in query.lower() for w in _FOLLOWUP_WORDS):
+        query = f"{query} {' '.join(entities)}"
+
+    # «купить сертралин Минск» у Tavily даёт инструкцию и российские аптеки;
+    # «… аптека» — страницу наличия по нужному городу.
+    if is_purchase_question(state["question"]) and "аптек" not in query.lower():
+        query = f"{query} аптека"
+
     try:
         results = await asyncio.to_thread(search_web, query)
     except Exception as exc:  # сеть/Tavily: это failed, а не падение хода
@@ -179,11 +285,42 @@ async def web_search_node(state: TurnState) -> dict:
 async def generate_web_node(state: TurnState) -> dict:
     """#9: ответ по веб-источникам, чанкам и черновику #4."""
     draft = state.get("draft")
+    draft_text = draft.text if draft is not None else None
+    purchase = is_purchase_question(state["question"])
+
+    # Инструкции на вопрос о покупке не отвечают, поэтому черновик #4 там —
+    # отказ или пересказ вопроса. Если отдать его в #9, слабая модель
+    # «сохраняет» его вместо списка аптек из веба.
+    if purchase:
+        draft_text = None
+
     answer = await _generate_web(
         state["snapshot"],
         state["web_context"],
-        draft.text if draft is not None else None,
+        draft_text,
     )
+
+    # Правило #4 «в источниках ответа нет» в #9 не имеет смысла: веб уже
+    # найден. Слабая модель всё равно дописывает отказ — вырезаем его.
+    if answer.text:
+        cleaned = _strip_no_sources_claim(answer.text)
+        if cleaned != answer.text:
+            print(">>> #9 CLEAN: убрана фраза «в источниках ответа нет»")
+            text = cleaned or None
+            if text is None and purchase:
+                text = _purchase_fallback(state["web_context"])
+            answer = AssistantMessage(text=text or answer.text, source=answer.source)
+
+    # У #9 нет градера, а 1.7B на вопросе «где купить» дописывает адреса,
+    # которых в источниках нет. Проверяем только адреса: улицы и города.
+    # Если хоть один выдуман — отдаём честную ссылку вместо вымысла.
+    if purchase and answer.text and not _addresses_are_grounded(answer.text, state["web_context"]):
+        print(">>> #9 GROUNDING: адреса аптек не найдены в веб-источниках -> ответ со ссылкой")
+        answer = AssistantMessage(
+            text=_purchase_fallback(state["web_context"]),
+            source="generate_web",
+        )
+
     return {"answer": answer, "outcome": "answered"}
 
 
