@@ -1,5 +1,7 @@
 # Drug LLM 2.0 — RAG Assistant for Antidepressants
 
+**English** | [Русский](README.ru.md)
+
 A local LLM chat for questions about antidepressants. Answers are built from
 **retrieved evidence**, not from the model's memory: vector fragments of drug
 leaflets (**Qdrant**) plus a typed knowledge graph of drug–ingredient–effect
@@ -14,6 +16,23 @@ RAM even on CPU-only machines.
 > ⚠️ **Not a substitute for a doctor.** For severe depression or suicidal
 > thoughts, contact emergency services. The assistant is designed to redirect
 > to professional help and to avoid unsupported medical claims.
+
+---
+
+## What's new in 2.0
+
+- **LangGraph instead of LangChain chains.** A turn is now an explicit state
+  machine (`#0–#10`) with declared nodes and routes. `langchain-ollama`
+  remains only as the Ollama client; orchestration is handled by LangGraph.
+- **Tavily web search.** When the draft is incomplete, `#7` searches the web
+  and `#9` builds an answer from the retrieved pages. Purchase questions are
+  routed to a pharmacy search.
+- **LLM-as-judge evaluation (LLM eval).** `#5` uses the LLM as a grader: it
+  checks the draft against the same chunks the generator saw and returns
+  `ok`, `incomplete`, or `hallucination`.
+- **Dynamic RAG scenarios.** The route depends on the question and the
+  verdict: vector + graph, graph-only, web fallback, or a safe refusal.
+  There is no single fixed chain anymore.
 
 ---
 
@@ -115,6 +134,9 @@ description is in [`New circuit langgraph.md`](New%20circuit%20langgraph.md).
 
 ### Full-page chat
 
+![Chat: drug overview](assets/images/circuit.png)
+![Chat: drug overview](assets/images/chat5.png)
+![Chat: drug overview](assets/images/chat6.png)
 ![Chat: drug overview](assets/images/chat.png)
 ![Chat: depression and treatment](assets/images/chat2.png)
 ![Chat: where to buy](assets/images/chat4.png)
