@@ -162,10 +162,10 @@ flowchart TD
 ## Требования
 
 - Docker Engine 24+ / Docker Desktop с Compose v2
-- **Ollama на хосте** (не в Docker): <https://ollama.com/download>
+- Ollama поднимается сервисом `ollama` в Docker Compose (устанавливать на хост не нужно)
 - RAM: минимум 8 ГБ, рекомендуется 16 ГБ
-- Диск: ~6 ГБ (базы ~0.8 ГБ + модели ~4 ГБ)
-- Свободные порты: `8000`, `6333`, `6334`, `7474`, `7687`
+- Диск: ~6 ГБ (базы ~0.8 ГБ + модели Ollama ~4 ГБ)
+- Свободные порты: `8000`, `11434`, `6333`, `6334`, `7474`, `7687`
 
 ---
 
@@ -178,29 +178,7 @@ git clone https://github.com/OlegChausov/Drug_LLM_2.0.git
 cd Drug_LLM_2.0
 ```
 
-### 2. Подготовить Ollama
-
-```bash
-ollama pull qwen3:4b
-```
-
-Разрешить доступ из Docker (нужно для полного Docker-режима):
-
-```bash
-# Linux
-sudo systemctl edit ollama
-# добавить:
-[Service]
-Environment="OLLAMA_HOST=0.0.0.0:11434"
-sudo systemctl restart ollama
-
-# Windows (PowerShell, затем перезапустить Ollama из трея)
-setx OLLAMA_HOST 0.0.0.0:11434
-```
-
-Проверка: `curl http://localhost:11434/api/tags`
-
-### 3. Создать `.env`
+### 2. Создать `.env`
 
 ```bash
 cp .env.example .env      # Windows: copy .env.example .env
@@ -210,28 +188,39 @@ cp .env.example .env      # Windows: copy .env.example .env
 
 - `NEO4J_PASSWORD` — не короче 8 символов, только латиница, цифры и `_`
   (без `$`, кавычек и пробелов).
-- `MODEL` — модель, которую вы скачали в Ollama.
+- `MODEL` — модель, которую вы скачаете в контейнер Ollama.
 - `TAVILY_API_KEY` — опционально; без него веб-ветка отключена.
 - `HF_TOKEN` — опционально для публичного датасета.
 
 Файл должен быть в **UTF-8 без BOM** с переводами строк **LF**. Если сохранить
 его в Notepad как CRLF, в пароль Neo4j может попасть `\r`.
 
-### 4. Запустить базы
+### 3. Запустить стек
 
 ```bash
 docker compose up -d
 ```
 
-Поднимаются `storage-init` (разовая загрузка), `qdrant` и `neo4j`. Первая
-загрузка — ~740 МБ; повторно она пропускается, пока существует
-`storage/.ready`.
+Поднимаются `storage-init` (разовая загрузка баз), `qdrant`, `neo4j` и
+`ollama`. Первая загрузка баз — ~740 МБ; повторно она пропускается, пока
+существует `storage/.ready`. Образ Ollama скачивается при первом старте.
 
 Прогресс:
 
 ```bash
 docker compose logs -f storage-init
 ```
+
+### 4. Скачать модель в Ollama
+
+Модель не входит в образ; скачайте её один раз в volume `ollama_models`:
+
+```bash
+docker compose exec ollama ollama pull qwen3:4b
+docker compose exec ollama ollama list
+```
+
+Если вы изменили `MODEL` в `.env`, скачивайте это имя.
 
 ### 5. Запустить приложение на хосте
 
@@ -258,8 +247,9 @@ uvicorn LLM_app.main:app --host 127.0.0.1 --port 8000
 docker compose --profile full up -d --build
 ```
 
-Контейнер приложения обращается к Ollama через `host.docker.internal`. На
-Linux это обеспечивает `extra_hosts` в `docker-compose.yml`.
+Контейнер приложения обращается к Ollama по имени сервиса
+`http://ollama:11434` внутри сети Compose; `docker-compose.yml` задаёт это
+автоматически. Модель скачивается той же командой из шага 4.
 
 ---
 
@@ -269,7 +259,9 @@ Linux это обеспечивает `extra_hosts` в `docker-compose.yml`.
 
 | Переменная | По умолчанию | Назначение |
 |---|---|---|
-| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | адрес Ollama (в Docker переопределяется) |
+| `OLLAMA_BASE_URL` | `http://127.0.0.1:11434` | адрес Ollama; в полном Docker-режиме переопределяется на `http://ollama:11434` |
+| `OLLAMA_PORT` | `11434` | порт контейнера Ollama на хосте |
+| `OLLAMA_VERSION` | `latest` | тег образа Ollama |
 | `MODEL` | `qwen3:4b` | модель для ответов, NER и градера |
 | `MODEL_EXTRACT` / `MODEL_GRADER` | пусто → наследует `MODEL` | отдельные модели на роли; каждое новое имя — ещё одна копия в RAM |
 | `LLM_NUM_CTX` | `4096` | общее окно контекста для всех ролей |
@@ -308,25 +300,32 @@ Linux это обеспечивает `extra_hosts` в `docker-compose.yml`.
   `LLM_REQUESTS_CONCURRENT=1`), чтобы два пользователя не делили ядра и
   слоты KV-cache.
 
-Настройте сам процесс Ollama (это переменные окружения `ollama`, а не
-приложения):
+Настройте контейнер Ollama через `.env` (Compose передаёт эти переменные
+сервису `ollama`), затем пересоздайте его:
 
 ```text
-setx OLLAMA_MAX_LOADED_MODELS 1
-setx OLLAMA_NUM_PARALLEL 1
-setx OLLAMA_CONTEXT_LENGTH 4096
-setx OLLAMA_KEEP_ALIVE 30m
-setx OLLAMA_NUM_THREADS 4
+OLLAMA_MAX_LOADED_MODELS=1
+OLLAMA_NUM_PARALLEL=1
+OLLAMA_CONTEXT_LENGTH=4096
+OLLAMA_KEEP_ALIVE=30m
 ```
 
-Проверка: `ollama ps`. Модель эмбеддингов живёт **внутри процесса FastAPI** и
-конкурирует с Ollama за память; на машинах с 8 ГБ это обычно самое узкое
-место.
+```bash
+docker compose up -d ollama
+```
+
+`OLLAMA_NUM_THREADS` по умолчанию не задан: Ollama сама определяет CPU. Чтобы
+зафиксировать число потоков, добавьте `OLLAMA_NUM_THREADS` в environment
+сервиса `ollama` в `docker-compose.yml`.
+
+Проверка: `docker compose exec ollama ollama ps`. Модель эмбеддингов живёт
+**внутри процесса FastAPI** и конкурирует с Ollama за память; на машинах с
+8 ГБ это обычно самое узкое место.
 
 Для очень малой RAM используйте `qwen3:1.7b`:
 
 ```bash
-ollama pull qwen3:1.7b
+docker compose exec ollama ollama pull qwen3:1.7b
 # .env
 MODEL=qwen3:1.7b
 ```
@@ -386,7 +385,7 @@ LLM_app/
 static/                # CSS, JS, логотип
 assets/images/         # скриншоты и схема архитектуры
 Dockerfile
-docker-compose.yml     # storage-init + qdrant + neo4j (+ app в профиле "full")
+docker-compose.yml     # storage-init + qdrant + neo4j + ollama (+ app в профиле "full")
 requirements.txt
 ```
 
@@ -400,10 +399,10 @@ requirements.txt
 | `NEO4J_PASSWORD must be set in .env` | пароль пустой или отсутствует |
 | `storage-init` завершился с ошибкой | нет интернета или лимит HF — задайте `HF_TOKEN`, затем `docker compose run --rm storage-init` |
 | `app` не стартует, `neo4j` unhealthy | неверный пароль или образ Neo4j старее формата данных — проверьте `NEO4J_VERSION` |
-| `Connection refused` к `11434` | Ollama не слушает `0.0.0.0` — см. шаг 2 |
-| `model not found` | не выполнен `ollama pull` для `MODEL` |
+| `Connection refused` к `11434` | контейнер `ollama` не запущен или порт занят Ollama на хосте — проверьте `docker compose ps` и `docker compose logs ollama`; при необходимости измените `OLLAMA_PORT` |
+| `model not found` | модель не скачана в контейнер — см. шаг 4 (`docker compose exec ollama ollama pull $MODEL`) |
 | Первый ответ долгий | скачивается модель эмбеддингов (~2 ГБ) |
-| Порт занят | измените `QDRANT_HTTP_PORT`, `NEO4J_HTTP_PORT` и т.п. в `.env` |
+| Порт занят | измените `OLLAMA_PORT`, `QDRANT_HTTP_PORT`, `NEO4J_HTTP_PORT` и т.п. в `.env` |
 | Веб-ответ без списка аптек | на странице не было списка; ассистент вернёт ссылку, а не выдуманные адреса |
 
 ---
